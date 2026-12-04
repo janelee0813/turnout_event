@@ -420,6 +420,11 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 .subpage :is(.sp-form,.sp-dialog) :is(input:not([type=radio]),select,textarea){width:100%;display:block;margin-top:5px;border:1px solid var(--sp-hair);border-radius:0;background:#fff;padding:11px 12px;font-size:14px;font-weight:450}
 .subpage .sp-form textarea{resize:vertical}
 .subpage .sp-form-pair{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+[data-sp-form] fieldset{min-width:0;margin:0;padding:18px 0 0;border:0;border-top:1px solid #bbcbe0;display:grid;gap:15px}
+[data-sp-form] legend{padding:0 13px 0 0;font-size:19px;line-height:1.3;font-weight:800;color:var(--sp-ink)}
+[data-sp-form] .sp-form-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+[data-sp-form] :is(label,input,select){min-width:0}
+@media(max-width:560px){[data-sp-form] .sp-form-pair{grid-template-columns:minmax(0,1fr)}}
 .subpage .sp-form>.sp-pill{align-self:flex-start}
 .subpage .sp-dialog{position:fixed;inset:0;box-sizing:border-box;border:0;border-radius:2px;padding:clamp(26px,4vw,54px);width:min(480px,calc(100vw - 32px));max-height:calc(100dvh - 40px);background:var(--sp-paper);color:var(--sp-ink);overflow-y:auto;margin:auto;box-shadow:0 30px 85px #101b303d}
 .subpage .sp-dialog::backdrop{background:#08132890;backdrop-filter:blur(4px)}
@@ -4057,10 +4062,42 @@ window.turnoutQR = value => {
   );
   const agencyPage = () => shell('agency', `
     <header class="sp-brief-head" data-sp-stage><div class="sp-brief-copy"><p class="sp-label">이벤트대행 접수</p><h1 class="sp-type" aria-label="Event Brief">Event<br><span>Brief<i>.</i></span></h1><h2>어떤 행사를 준비할까요?</h2><p>기획부터 현장 운영까지,<br>필요한 서비스와 행사 조건을 알려주세요.</p><button class="sp-text-btn" data-sp-jump="sp-agency-form">문의서 작성 ↓</button></div><div class="sp-paper-stage" aria-hidden="true"><div class="sp-sheet sp-sheet-back"></div><div class="sp-sheet sp-sheet-mid"></div><div class="sp-sheet sp-sheet-front"><div class="sp-sheet-corner"></div><div class="sp-print-lines"></div><span>행사<br>문의서</span><div class="sp-print-row">일정</div><div class="sp-print-row">장소</div><div class="sp-print-row">규모</div></div></div></header>
-    <section class="sp-agency-grid" data-sp-stage id="sp-agency-form"><div class="sp-section-heading sp-sticky"><p class="sp-label">이벤트대행 접수</p><h2>행사 문의서</h2><p>테스트 문의서를 작성하고 관리자 문의함에 접수해 봐. 실제 고객 정보 대신 예시 행사명과 일정만 입력해 줘.</p></div>
-    <form class="sp-form" data-sp-form><label>문의 분야<select name="service">${['행사 기획·대행','이벤트 프로그램','프로모터·행사 MC','물품 렌탈'].map(s=>'<option>'+s+'</option>').join('')}</select></label>
-    <label>행사명<input name="title" required maxlength="80" placeholder="예시 · 브랜드 신제품 팝업"></label><div class="sp-form-pair"><label>희망 일정<input name="date" type="date"></label><label>예상 인원<input name="size" inputmode="numeric" type="number" min="1" placeholder="명"></label></div>
-    <label>행사 장소<input name="place" maxlength="100" placeholder="예시 · 서울 성수동"></label><label>예산 및 요청 사항<textarea name="description" rows="3" maxlength="1500" placeholder="예산 범위와 필요한 기획·운영 범위를 알려주세요."></textarea></label><button type="submit" class="sp-pill">작성 내용 확인 ${direction}</button></form></section>`
+    <section class="sp-agency-grid" data-sp-stage id="sp-agency-form"><div class="sp-section-heading sp-sticky"><p class="sp-label">이벤트대행 접수</p><h2>행사 문의서</h2><p>테스트용 문의서입니다. 예시 행사와 가상의 연락처로 작성해 주세요. 일정과 장소가 정해지기 전에도 작성할 수 있어요.</p></div>
+    <form class="sp-form" data-sp-form>
+      <fieldset><legend>행사 정보</legend>
+        <label>문의 분야<select name="service">${['행사 기획·대행','이벤트 프로그램','프로모터·행사 MC','물품 렌탈'].map(s=>'<option>'+s+'</option>').join('')}</select></label>
+        <label>행사명 (필수)<input name="title" required maxlength="80" placeholder="예: 브랜드 신제품 팝업"></label>
+        <div class="sp-form-pair">
+          <label>행사 일정<select name="schedule"><option>미정</option><option>날짜 확정</option><option>대략적인 시기</option></select></label>
+          <label hidden>행사 날짜 (필수)<input name="date" type="date" required disabled></label>
+          <label hidden>예상 시기 (필수)<input name="period" maxlength="80" placeholder="예: 5월 중순 또는 6월 첫째 주" required disabled></label>
+        </div>
+        <div class="sp-form-pair">
+          <label>운영 시간 (선택)<input name="hours" maxlength="60" placeholder="예: 오후 1~5시 또는 약 4시간"></label>
+          <label>예상 참여 인원<select name="size"><option>미정</option><option>50명 이하</option><option>51~100명</option><option>101~300명</option><option>301명 이상</option></select></label>
+        </div>
+        <div class="sp-form-pair">
+          <label>행사 장소<select name="locationStatus"><option>미정</option><option>지역 입력</option></select></label>
+          <label hidden>개최 지역 (필수)<input name="place" maxlength="100" placeholder="예: 서울 성수동" required disabled></label>
+        </div>
+        <div class="sp-form-pair">
+          <label hidden>행사장명 (선택)<input name="venue" maxlength="100" placeholder="예: 성수 행사장 1층" disabled></label>
+          <label>행사 공간<select name="setting"><option>미정</option><option>실내</option><option>야외</option><option>실내·야외</option></select></label>
+        </div>
+        <label>예산 및 요청 사항 (선택)<textarea name="description" rows="3" maxlength="1500" placeholder="예산 범위와 필요한 서비스, 현장 조건을 알려주세요."></textarea></label>
+      </fieldset>
+      <fieldset><legend>담당자 정보</legend>
+        <div class="sp-form-pair">
+          <label>담당자명 (필수)<input name="contactName" required maxlength="50" pattern=".*[^ ].*" placeholder="예: 김민지"></label>
+          <label>회사·단체명 (선택)<input name="organization" maxlength="80" placeholder="예: ○○대학교 학생회"></label>
+        </div>
+        <div class="sp-form-pair">
+          <label>선호 연락 방법<select name="replyMethod"><option>전화</option><option>문자</option><option>이메일</option></select></label>
+          <label>휴대폰 번호 (필수)<input name="phone" type="tel" required maxlength="25" pattern="[+]?[0-9](?:[ \\-]?[0-9]){7,14}" placeholder="010-0000-0000"></label>
+          <label hidden>이메일 주소 (필수)<input name="email" type="email" required maxlength="150" placeholder="name@example.com" disabled></label>
+        </div>
+      </fieldset>
+      <button type="submit" class="sp-pill">작성 내용 확인 ${direction}</button></form></section>`
   );
   window.epPage = key => ({program, people:peoplePage, rental:rentalPage, agency:agencyPage})[key]?.() || '';
   function showDialog(page, html) {
@@ -4181,6 +4218,24 @@ window.turnoutQR = value => {
       if(previewId()) openDemo();
     }
     if(key==='people'||key==='rental') paintDirectory(page,key,currentFilter);
+    if(key==='agency'){
+      const form = page.querySelector('[data-sp-form]');
+      const {schedule,locationStatus,replyMethod} = form.elements;
+      function syncFields(){
+        const knownPlace = locationStatus.value === '지역 입력';
+        const byEmail = replyMethod.value === '이메일';
+        const visible = {date:schedule.value === '날짜 확정', period:schedule.value === '대략적인 시기',
+          place:knownPlace, venue:knownPlace, phone:!byEmail, email:byEmail};
+        for(const [name,show] of Object.entries(visible)){
+          const input = form.elements.namedItem(name);
+          input.disabled = !show;
+          input.closest('label').hidden = !show;
+        }
+      }
+      form.addEventListener('change',syncFields);
+      form.addEventListener('reset',()=>queueMicrotask(syncFields));
+      syncFields();
+    }
     if(key==='agency'&&requestContext){
       const [service,...detail]=requestContext.split('|');
       page.querySelector('[name="service"]').value=service;
@@ -4246,7 +4301,19 @@ window.turnoutQR = value => {
       if(f.matches('[data-sp-form]')){
         const draft = Object.fromEntries(['service','title','date','size','place','description'].map(key=>[key,String(fields.get(key)||'')]));
         if(!inquiryDraft || Object.keys(draft).some(key=>draft[key]!==inquiryDraft[key])) inquiryDraft={...draft,id:window.crypto.randomUUID()};
-        showDialog(page,'<p class="sp-label">문의서 미리보기</p><h2 id="sp-dlg-title">작성 내용을<br>확인하세요.</h2><dl class="sp-review">'+[['문의 분야','service'],['행사명','title'],['희망 일정','date'],['예상 인원','size'],['행사 장소','place'],['예산·요청 사항','description']].filter(([,k])=>fields.get(k)).map(([label,k])=>'<div><dt>'+label+'</dt><dd>'+escapeText(fields.get(k))+(k==='size'?'명':'')+'</dd></div>').join('')+'</dl><p data-sp-inquiry-note role="status">접수하면 이 테스트 공간의 관리자 문의함에 저장돼.</p><button class="sp-pill" type="button" data-sp-inquiry-send>테스트 문의 접수</button> <button class="sp-text-btn" type="button" data-sp-close>돌아가기 '+direction+'</button>');
+        // Contact details and additional planning fields belong only to the on-screen preview.
+        const rows = [
+          ['문의 분야',draft.service],['행사명',draft.title],
+          ['행사 일정',draft.date || fields.get('period') || '미정'],['운영 시간',fields.get('hours')],
+          ['개최 지역',draft.place || '미정'],['행사장명',fields.get('venue')],['행사 공간',fields.get('setting')],
+          ['예상 인원',draft.size],['예산·요청 사항',draft.description],['담당자명',fields.get('contactName')],
+          ['회사·단체명',fields.get('organization')],['선호 연락 방법',fields.get('replyMethod')],
+          ['휴대폰 번호',fields.get('phone')],['이메일 주소',fields.get('email')]
+        ];
+        const review = rows.filter(([,value])=>value).map(([label,value])=>
+          '<div><dt>'+label+'</dt><dd>'+escapeText(value)+'</dd></div>'
+        ).join('');
+        showDialog(page,'<p class="sp-label">문의서 미리보기</p><h2 id="sp-dlg-title">작성 내용을<br>확인하세요.</h2><dl class="sp-review">'+review+'</dl><p data-sp-inquiry-note role="status">테스트 접수 시 문의 분야, 행사명, 확정 날짜, 지역, 인원, 요청 사항만 저장합니다. 담당자 정보와 추가 행사 조건은 미리보기에서만 확인할 수 있어요.</p><button class="sp-pill" type="button" data-sp-inquiry-send>테스트 문의 접수</button> <button class="sp-text-btn" type="button" data-sp-close>돌아가기 '+direction+'</button>');
       }
     });
   };
