@@ -1324,8 +1324,47 @@ html:has(.sp-beta-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
 }
 @media(prefers-reduced-motion:reduce){.tf-field .tf-action{transition:none}}
 </style>
+<!-- Temporary mobile access notice -->
+<script>
+(() => {
+  const { userAgent, userAgentData, maxTouchPoints } = navigator;
+  const isMobileDevice = /Android|iPhone|iPad|iPod|Windows Phone|BlackBerry|BB10|Opera Mini|Opera Mobi|Silk/i.test(userAgent)
+    || userAgentData?.mobile
+    || userAgentData?.platform === 'Android';
+  // iPadOS Safari can present a Mac user agent in desktop mode.
+  const isDesktopModeIPad = /Macintosh/.test(userAgent) && maxTouchPoints > 1;
+  if (isMobileDevice || isDesktopModeIPad) {
+    document.documentElement.setAttribute('data-mobile-access', 'blocked');
+  }
+})();
+</script>
+<style>
+#mobile-access-notice { display: none; }
+html[data-mobile-access="blocked"] body > :not(#mobile-access-notice) { display: none !important; }
+html[data-mobile-access="blocked"] #mobile-access-notice {
+  display: grid;
+  align-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  max-width: 34rem;
+  margin-inline: auto;
+  padding: 2rem 1.5rem;
+}
+#mobile-access-notice .wordmark { color: var(--blue); }
+#mobile-access-notice h1 {
+  margin: 1.25rem 0 .5rem;
+  font-size: clamp(1.625rem, 6vw, 2.5rem);
+  line-height: 1.2;
+}
+#mobile-access-notice p { margin: 0; line-height: 1.6; }
+</style>
 </head>
 <body>
+<main id="mobile-access-notice" aria-labelledby="mobile-access-title">
+  <p class="wordmark" lang="en">TURN OUT</p>
+  <h1 id="mobile-access-title">PC에서 이용해 주세요</h1>
+  <p>모바일과 태블릿에서는 준비 중입니다.</p>
+</main>
 <a class="skip" href="#main">본문으로 이동</a>
 <header class="site-bar">
   <a class="wordmark" href="#home" aria-label="TURN OUT 홈" lang="en">TURN OUT</a>
@@ -5055,6 +5094,8 @@ window.turnoutQR = value => {
 })();
 
 (() => {
+  if (document.documentElement.getAttribute('data-mobile-access') === 'blocked') return;
+
   const main = document.querySelector('#main');
   const nav = document.querySelector('#site-nav');
   const menu = document.querySelector('.menu-toggle');
