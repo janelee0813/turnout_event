@@ -218,7 +218,6 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 .ep-hero .th-actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px;margin-top:clamp(18px,3.6cqh,34px)}
 .ep-hero .th-link{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;gap:17px;padding:13px 17px 13px 20px;background:#16171b;color:#fff;border:none;border-radius:999px;text-decoration:none;white-space:nowrap;font-family:'Turn Korean',sans-serif;font-weight:650;font-size:clamp(13px,1.12cqw,17px);line-height:1.4;animation:th-detail-in .72s .24s backwards;transition:background .2s ease,transform .2s ease}
 .ep-hero .th-link.th-brochure{background:#2145ed}
-.ep-hero .th-brochure b{font-size:.82em;letter-spacing:.03em}
 .ep-hero .th-link b{font-family:'Turn Mono',monospace;font-weight:700;color:inherit}
 .ep-hero .th-link:hover,.ep-hero .th-link:focus-visible{transform:translateY(-2px)}
 .ep-hero .th-art{--leave:var(--sp);position:absolute;left:72.8%;top:49.5%;width:min(44cqw,76cqh);aspect-ratio:1;z-index:2;pointer-events:none;transform:translate3d(calc(-50% + var(--px)*.27),calc(-50% + var(--py)*.29 + var(--scrollpx)*-.075),0)}
@@ -1919,7 +1918,7 @@ html[data-mobile-access="blocked"] #mobile-access-notice {
     releasePrevious();
     element.classList.add('ep-hero');
     element.setAttribute('aria-label','TURN OUT 현장 이벤트 서비스');
-    element.innerHTML = '<div class="th-copy"><h1 class="th-name" aria-label="TURN OUT"><span aria-hidden="true">'+nameLine('TURN',0)+nameLine('OUT',1)+'</span></h1><p class="th-lead">돌리는 순간, 모두가 참여한다</p><div class="th-actions"><a class="th-link" href="#program">이벤트 프로그램 보기 <b aria-hidden="true">↗</b></a><a class="th-link th-brochure" href="turn-out-services.pdf" type="application/pdf" target="_blank" rel="noopener" aria-label="서비스 소개서 PDF 새 탭에서 열기">서비스 소개서 <b aria-hidden="true">PDF</b></a></div></div>'+wheel()+ball('12')+ball('07')+ball('24');
+    element.innerHTML = '<div class="th-copy"><h1 class="th-name" aria-label="TURN OUT"><span aria-hidden="true">'+nameLine('TURN',0)+nameLine('OUT',1)+'</span></h1><p class="th-lead">돌리는 순간, 모두가 참여한다</p><div class="th-actions"><a class="th-link" href="#program">이벤트 프로그램 보기 <b aria-hidden="true">↗</b></a><a class="th-link th-brochure" href="turn-out-services.pdf" type="application/pdf" download="TURN OUT 서비스 소개서.pdf" aria-label="서비스 소개서 다운로드">서비스 소개서</a></div></div>'+wheel()+ball('12')+ball('07')+ball('24');
     const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
     const releaseWheel=mountWheelCycle(element,reduce);
     const releaseTactile=window.mountTurnTactile(element);
