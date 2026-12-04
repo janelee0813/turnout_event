@@ -246,3 +246,11 @@ revoke all on function public.turnout_workspace(text,jsonb,text),public.turnout_
 grant usage on schema turnout_test to anon, authenticated;
 grant execute on function turnout_test.workspace_api(text,jsonb,text),turnout_test.public_api(text,jsonb),public.turnout_workspace(text,jsonb,text),public.turnout_public(text,jsonb) to anon,authenticated;
 notify pgrst,'reload schema';
+
+-- Supabase's RLS event trigger runs on DDL. Client roles only need the app RPCs.
+do $$
+begin
+  if to_regprocedure('public.rls_auto_enable()') is not null then
+    revoke execute on function public.rls_auto_enable() from public, anon, authenticated;
+  end if;
+end $$;

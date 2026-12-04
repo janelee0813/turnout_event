@@ -1,0 +1,103 @@
+/* Small touch-screen subsets cover the site copy. Other characters use the full faces in index.html. */
+@media (hover:none) and (pointer:coarse) {
+  @font-face {
+    font-family:'Turn Display';
+    font-style:normal;
+    font-weight:700 900;
+    font-display:swap;
+    src:url('fonts/turn-display-ui.woff2') format('woff2');
+    unicode-range:U+20-7E, U+B7, U+D7, U+2013-2014, U+2026, U+2161, U+2191-2193, U+2197, U+25B6, U+25CB, U+25CF;
+  }
+  @font-face {
+    font-family:'Turn Korean';
+    font-style:normal;
+    font-weight:100 900;
+    font-display:swap;
+    src:url('fonts/turn-korean-ui.woff2') format('woff2');
+    unicode-range:U+20-7E, U+A0, U+B7, U+D7, U+2013-2014, U+2026, U+2161, U+2191-2193, U+2197, U+2212, U+25B6, U+25CB, U+25CF, U+AC00-AC01, U+AC04, U+AC11, U+AC19, U+AC1C-AC1D, U+AC70, U+AC74, U+AC80, U+AC83, U+AC8C, U+ACA8, U+ACAC, U+ACB0, U+ACBD, U+ACC4, U+ACE0, U+ACF5, U+ACFC, U+AD00, U+AD11, U+AD50, U+AD6C-AD6D, U+AD8C, U+ADDC, U+ADF8, U+AE00, U+AE08-AE09, U+AE30, U+AE38, U+AE40, U+AE4C, U+AED8, U+B044, U+B04C, U+B098, U+B0A0, U+B0A8, U+B0B4, U+B110, U+B118, U+B137, U+B150, U+B178, U+B193, U+B204, U+B208, U+B20C, U+B274, U+B294, U+B298, U+B2A5, U+B2C8, U+B2E4, U+B2E8, U+B2EB-B2EC, U+B2F4-B2F5, U+B2F9, U+B300, U+B370, U+B3C4, U+B3CC, U+B3D5, U+B3D9, U+B3FC, U+B410, U+B418, U+B41C, U+B429, U+B450, U+B4A4, U+B4DC, U+B4E0, U+B4E4, U+B4F1, U+B514, U+B530-B531, U+B5A4, U+B610, U+B744, U+B77C-B77D, U+B78C, U+B79C, U+B7A8, U+B7AB, U+B7B5, U+B7C9, U+B7EC, U+B7F0, U+B7FD, U+B800, U+B808, U+B80C, U+B818, U+B81B, U+B824-B825, U+B839, U+B85C-B85D, U+B860, U+B8CC, U+B8E8, U+B8F0, U+B958, U+B978, U+B97C, U+B984, U+B9AC, U+B9BF, U+B9C1, U+B9C8-B9C9, U+B9CC, U+B9DB, U+B9DE, U+B9E1, U+B9E4, U+B9E8, U+BA3C, U+BA54, U+BA70, U+BA74, U+BA85, U+BAA8-BAA9, U+BABB, U+BB34, U+BB38, U+BB3C, U+BBF8, U+BBFC, U+BC00, U+BC0F, U+BC14-BC15, U+BC18, U+BC1B-BC1C, U+BC29, U+BC30-BC31, U+BC84, U+BC88, U+BC94-BC95, U+BCA0, U+BCA4, U+BCC0, U+BCC4, U+BCF4-BCF5, U+BCF8, U+BCFC, U+BD80-BD81, U+BD84, U+BD88, U+BE0C, U+BE14, U+BE44, U+BE48, U+C0AC-C0AD, U+C0B0, U+C0B4, U+C0C1, U+C0C8-C0C9, U+C0D8, U+C0DD, U+C11C-C11D, U+C120, U+C124, U+C12D, U+C12F, U+C131, U+C138, U+C158, U+C18C, U+C194, U+C1A1, U+C1C4, U+C218, U+C21C, U+C2A4, U+C2B5, U+C2DC-C2DD, U+C2E0, U+C2E4, U+C2EC, U+C368, U+C4F0, U+C544, U+C548, U+C54A, U+C54C, U+C558, U+C57C-C57D, U+C5B4, U+C5C5-C5C8, U+C5D0, U+C5D4, U+C5EC-C5ED, U+C5F0, U+C5F4, U+C601, U+C608, U+C624, U+C628, U+C635, U+C640, U+C644, U+C678, U+C694, U+C6A9, U+C6B0, U+C6B4, U+C6B8, U+C6C0, U+C6C3, U+C6D0, U+C6D4, U+C6F9, U+C704, U+C717, U+C720-C721, U+C724, U+C728, U+C73C, U+C740, U+C744, U+C74C, U+C751, U+C758, U+C774-C775, U+C778, U+C77C, U+C784-C785, U+C788, U+C790-C791, U+C7A0, U+C7A5, U+C7AC, U+C800-C801, U+C804, U+C811, U+C815, U+C81C, U+C870-C871, U+C874, U+C885, U+C8FC, U+C900, U+C904, U+C911, U+C918, U+C9C0-C9C1, U+C9C4, U+C9C8, U+C9DC, U+C9E7, U+CC28, U+CC38, U+CC3E, U+CC44, U+CC98, U+CC9C, U+CCA8, U+CCAB, U+CCAD, U+CCB4, U+CD5C, U+CD94-CD95, U+CD9C, U+CDE8, U+CE20, U+CE58-CE59, U+CE68, U+CE6D, U+CE74, U+CE94, U+CEE4, U+CEE8, U+CF54, U+CF58, U+CFE0, U+D06C, U+D070, U+D0A4, U+D0C0, U+D0C8, U+D0DC-D0DD, U+D0E0, U+D130, U+D138, U+D140, U+D14C, U+D150, U+D1A0, U+D22C, U+D2B8, U+D2F0, U+D300, U+D305, U+D310, U+D31D, U+D328-D329, U+D37C, U+D398, U+D3B4, U+D3EC, U+D3F0, U+D45C, U+D488, U+D504, U+D50C, U+D53C, U+D544, U+D558-D559, U+D55C, U+D560, U+D568-D569, U+D56D, U+D574, U+D588-D589, U+D5A5, U+D5C8, U+D5D8, U+D604, U+D615, U+D638, U+D648, U+D654-D655, U+D658, U+D65C, U+D669, U+D68C-D68D, U+D6C4, U+D734, U+D78C, U+D7A3, U+FF0B;
+  }
+  @font-face {
+    font-family:'Turn Mono';
+    font-style:normal;
+    font-weight:400 900;
+    font-display:swap;
+    src:url('fonts/turn-mono-ui.woff2') format('woff2');
+    unicode-range:U+20-7E, U+A0, U+B7, U+D7, U+2013-2014, U+2026, U+2191-2193, U+2197, U+2212, U+25B6, U+25CB, U+25CF;
+  }
+}
+
+/* Apply touch layouts only to phones and tablets, including iPadOS in desktop mode. */
+html[data-touch-layout] .site-bar :is(.menu-toggle,.motion-toggle),
+html[data-touch-layout] :is(.ep-hero .th-link,.g-link,.action-link,.sp-pill,.sp-text-btn,.sp-filters button,.sp-qty button,.tg-nav button,.beta-dismiss) {
+  min-height:44px;
+}
+html[data-touch-layout] :is(.motion-toggle,.sp-qty button,.subpage .sp-close) {
+  min-width:44px;
+  min-height:44px;
+}
+html[data-touch-layout] #site-nav a {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+}
+html[data-touch-layout] :is(#site-nav,.sp-dialog,.beta-layout) { overscroll-behavior-y:contain; }
+html[data-touch-layout] :is(.sp-form,.tf-field,.to-admin) :is(input:not([type=checkbox]),textarea,select) { font-size:16px; }
+html[data-touch-layout] :is(input,textarea,select,.tf-voucher h2) { scroll-margin-block:calc(var(--bar) + 16px) 20px; }
+html[data-touch-layout] :is(.gl-photo,.sp-portrait,.th-item) img { -webkit-touch-callout:none; }
+html[data-touch-layout] .ep-hero .th-name { touch-action:pan-y pinch-zoom; }
+
+@media (max-width:850px) {
+  html[data-touch-layout] #site-nav {
+    max-height:calc(100dvh - var(--bar));
+    overflow-y:auto;
+    padding-bottom:max(16px,env(safe-area-inset-bottom));
+  }
+}
+@media (max-width:760px) {
+  html[data-touch-layout] .subpage .sp-brief-row { gap:12px; }
+  html[data-touch-layout] .tf-survey :is(.tf-action,.tf-code) { width:100%; }
+  html[data-touch-layout] .tf-field {
+    padding-bottom:max(32px,env(safe-area-inset-bottom));
+  }
+  html[data-touch-layout] .tf-survey .tf-form { gap:20px; padding:20px 16px; }
+  html[data-touch-layout] .tf-survey .tf-label { gap:6px; }
+  html[data-touch-layout] .tf-survey .tf-code { font-size:clamp(22px,6.2vw,36px); }
+  html[data-touch-layout] .sp-program .sp-dialog.sp-beta-dialog {
+    width:calc(100% - 16px);
+    height:min(92dvh,820px);
+    max-height:calc(100dvh - 12px);
+  }
+  html[data-touch-layout] .sp-beta-dialog .beta-controls { align-self:stretch; }
+  html[data-touch-layout] .sp-beta-dialog .beta-stage { padding:10px 8px; }
+  html[data-touch-layout] .sp-beta-dialog .beta-wheel-mount { width:min(100%,34dvh,330px); }
+  html[data-touch-layout] .sp-beta-dialog .beta-layout { padding-bottom:max(14px,env(safe-area-inset-bottom)); }
+  html[data-touch-layout] .subpage .sp-selection { align-items:stretch; }
+  html[data-touch-layout] .subpage .sp-filters { gap:6px; }
+  html[data-touch-layout] .subpage .sp-directory-top { align-items:stretch; }
+  html[data-touch-layout] .sp-directory .sp-person-name { align-items:baseline; }
+}
+@media (max-width:760px) and (orientation:portrait) {
+  html[data-touch-layout] .ep-hero { height:clamp(530px,calc(100svh - var(--bar)),830px); }
+  html[data-touch-layout] .ep-hero .th-copy { top:clamp(26px,6svh,55px); }
+  html[data-touch-layout] .ep-hero .th-actions { margin-top:16px; }
+  html[data-touch-layout] .ep-hero .th-art { top:66%;width:min(80cqw,47cqh); }
+  html[data-touch-layout] .ep-hero .th-12 { top:39%;right:5%;left:auto; }
+}
+@media (min-width:761px) and (max-width:1100px) and (orientation:portrait) {
+  html[data-touch-layout] .ep-hero { height:clamp(560px,74vw,740px); }
+  html[data-touch-layout] .subpage .sp-agency-grid { padding-block:48px; }
+}
+@media (max-height:540px) and (max-width:1000px) and (orientation:landscape) {
+  html[data-touch-layout] .ep-hero { height:max(310px,calc(100svh - var(--bar))); }
+  html[data-touch-layout] .ep-hero .th-copy { left:5%;top:50%;width:47%;transform:translateY(-50%); }
+  html[data-touch-layout] .ep-hero .th-name { font-size:clamp(44px,7.2vw,74px); }
+  html[data-touch-layout] .ep-hero .th-line { display:block; }
+  html[data-touch-layout] .ep-hero .th-name>span { display:block; }
+  html[data-touch-layout] .ep-hero .th-lead { margin-top:10px;font-size:18px; }
+  html[data-touch-layout] .ep-hero .th-actions { margin-top:12px;gap:6px; }
+  html[data-touch-layout] .ep-hero .th-link { font-size:12px;padding:9px 12px;gap:7px; }
+  html[data-touch-layout] .ep-hero .th-art { left:74%;top:49%;width:min(39cqw,76cqh); }
+  html[data-touch-layout] .ep-hero .th-07 { width:9cqw;min-width:52px;bottom:5%; }
+  html[data-touch-layout] .ep-hero .th-24 { left:52%;right:auto;width:7cqw;min-width:36px;bottom:10%; }
+  html[data-touch-layout] .ep-hero .th-12 { left:56%;top:6%;width:5cqw;min-width:26px; }
+}
