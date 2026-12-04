@@ -95,9 +95,13 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 }
 /* Each row opens like a fan of prints. The resting layout is the static, full-size grid. */
 @media screen and (min-width:761px) and (prefers-reduced-motion:no-preference){
- .visual-grid{position:relative;isolation:isolate}
- .gl-item{
-   --fold:0;--row-direction:1;
+ .visual-grid,.sp-people-grid{position:relative;isolation:isolate}
+ .gl-item{--fold:0;--row-direction:1}
+ .sp-fan-photo{
+   --gather:calc(var(--fan-slot) * 79%);--fan-angle:calc(var(--fan-slot) * -13deg);
+   isolation:isolate;
+ }
+ .gl-item,.sp-fan-photo{
    --turn:calc(var(--fan-angle) * var(--fold) * var(--row-direction));
    position:relative;transform-origin:50% 65%;
    transform:translate(calc(var(--gather) * var(--fold)),calc(7% * var(--fold)))
@@ -108,20 +112,21 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
  .gl-item:nth-child(4n + 3){--gather:-39%;--fan-angle:7deg}
  .gl-item:nth-child(4n){--gather:-118%;--fan-angle:20deg}
  .gl-item:nth-child(n + 5){--row-direction:-1}
- .gl-photo::before,.gl-photo::after{
+ :is(.gl-photo,.sp-fan-photo)::before,:is(.gl-photo,.sp-fan-photo)::after{
    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
    transform-origin:50% 85%;
  }
- .gl-photo::before{
+ :is(.gl-photo,.sp-fan-photo)::before{
    background:#173eea;
    transform:translate(calc(6% * var(--fold) * var(--row-direction)),calc(3% * var(--fold))) rotate(calc(9deg * var(--fold) * var(--row-direction)));
  }
- .gl-photo::after{
+ :is(.gl-photo,.sp-fan-photo)::after{
    background:#86cfff;
    transform:translate(calc(3% * var(--fold) * var(--row-direction)),calc(1.5% * var(--fold))) rotate(calc(4deg * var(--fold) * var(--row-direction)));
  }
  .gl-cap{opacity:calc(1 - var(--fold));transform:translateY(calc(-.65em * var(--fold)))}
- .motion-off .gl-item,.visual-grid:has(:focus-visible) .gl-item{--fold:0!important;transform:none}
+ .motion-off .gl-item,.visual-grid:has(:focus-visible) .gl-item,
+ .motion-off .sp-fan-photo,.sp-people-grid:has(:focus-visible) .sp-fan-photo{--fold:0!important;transform:none}
 }
 @media print{.gl-item{break-inside:avoid}.g-actions{display:none}}
 .hp-agency{position:relative;background:#2547f5;color:white;--cta:0;--inquiry-height:calc(100svh - var(--bar));padding-bottom:0}
@@ -458,9 +463,6 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 .subpage .sp-filters button{border-radius:2px}
 .subpage .sp-filters button:hover:not([aria-pressed=true]){color:var(--sp-blue);border-color:var(--sp-blue)}
 .subpage .sp-people-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:clamp(14px,2.9vw,65px);padding:4px 0 clamp(45px,7vw,121px)}
-.subpage :is(.sp-person,.sp-product){--lift:60px;--tilt:-3deg;--side:13px;transform-origin:center 20%;transform:translate(calc((1 - var(--open)) * var(--side)),calc((1 - var(--open)) * var(--lift))) rotate(calc((1 - var(--open)) * var(--tilt)))}
-.subpage :is(.sp-person,.sp-product):nth-child(3n + 2){--lift:7px;--tilt:2deg;--side:-7px}
-.subpage :is(.sp-person,.sp-product):nth-child(3n){--lift:100px;--tilt:-1deg;--side:-8px}
 .subpage .sp-portrait>span{color:white;background:var(--sp-blue);border-radius:0;bottom:0;right:0;width:40px;height:40px}
 .subpage .sp-person:hover .sp-person-name h2{color:var(--sp-blue)}
 .subpage .sp-selection{background:var(--sp-ink);color:white;padding:clamp(20px,2.2vw,42px)}
@@ -526,8 +528,6 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
  .subpage .sp-directory-top{align-items:flex-start;flex-direction:column;gap:9px;padding:11px 0 15px}
  .subpage .sp-filters{gap:4px}.subpage .sp-filters button{font-size:11px;padding:7px 9px}
  .subpage .sp-people-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
- .subpage :is(.sp-person,.sp-product):nth-child(odd){--lift:20px;--tilt:-1deg;--side:1px}
- .subpage :is(.sp-person,.sp-product):nth-child(even){--lift:0px;--tilt:1deg;--side:0px}
  .subpage .sp-person-name{flex-wrap:wrap;gap:4px;padding:9px 0 7px}
  .subpage .sp-person-name b{font-size:10px}.subpage .sp-person-name h2{font-size:22px}.subpage :is(.sp-person,.sp-product)>p{font-size:11px}
  .subpage .sp-portrait>span{width:28px;height:28px;font-size:16px}
@@ -554,6 +554,8 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 /* Square studio photographs retain the whole product in the same 4:5 frame as the cast portraits.
    The outer strips repeat the photograph's own edge against the studio background. */
 .subpage .sp-product{min-width:0}
+.sp-directory-photo{position:relative}
+.sp-people-grid{--fold:0}
 .subpage .sp-product-frame::before,.subpage .sp-product-frame::after{
   content:"";position:absolute;left:0;right:0;height:10.2%;pointer-events:none;
   background-image:var(--sp-product-image);background-repeat:no-repeat;background-size:100% 5000%;transform:scaleY(-1)
@@ -4049,15 +4051,17 @@ window.turnoutQR = value => {
     if(key==='people'){
       const profiles = Array.from(people.entries()).filter(([, person]) => filter==='전체' || person.job===filter);
       page.querySelector('[data-sp-people-count]').textContent=profiles.length+'명 · 가상 프로필 · AI 이미지';
-      page.querySelector('[data-sp-people]').innerHTML=profiles.map(([i,p])=>'<button class="sp-person" data-sp-profile="'+i+'"><div class="sp-portrait"><img alt="'+p.name+' 샘플 프로필" src="'+p.image+'"><span>'+arrow+'</span></div><div class="sp-person-name"><h2>'+p.name+'</h2><b>'+p.job+'</b></div><p>'+p.tags.join(' · ')+'</p></button>').join('');
+      page.querySelector('[data-sp-people]').innerHTML=profiles.map(([i,p])=>'<button class="sp-person" data-sp-profile="'+i+'"><div class="sp-fan-photo"><div class="sp-portrait"><img alt="'+p.name+' 샘플 프로필" src="'+p.image+'"><span>'+arrow+'</span></div></div><div class="sp-person-name"><h2>'+p.name+'</h2><b>'+p.job+'</b></div><p>'+p.tags.join(' · ')+'</p></button>').join('');
     }else{
       const products = Array.from(equipment.entries()).filter(([, item]) => filter==='전체' || item.group===filter);
       page.querySelector('[data-sp-rental-count]').textContent = products.length+'개 품목 · 샘플 카탈로그';
       page.querySelector('[data-sp-rentals]').innerHTML = products.map(([i,p]) => {
         const quantity = rentalSelection.get(i) || 0;
         return `<article class="sp-product">
-          <div class="sp-portrait sp-product-frame" style="--sp-product-image:url('${p.image}')">
-            <img alt="${p.name} 예시" src="${p.image}">
+          <div class="sp-directory-photo">
+            <div class="sp-fan-photo"><div class="sp-portrait sp-product-frame" style="--sp-product-image:url('${p.image}')">
+              <img alt="${p.name} 예시" src="${p.image}">
+            </div></div>
             <div class="sp-qty" role="group" aria-label="${p.name} 대여 수량">
               <button type="button" aria-label="${p.name} 수량 줄이기" data-sp-qty="${i}" data-sp-delta="-1" ${quantity===0?'disabled':''}>−</button>
               <span aria-label="${quantity}개">${quantity}</span>
@@ -4070,6 +4074,14 @@ window.turnoutQR = value => {
       const entries=Array.from(rentalSelection.entries());
       page.querySelector('[data-sp-selection]').textContent=entries.length ? entries.map(([i,n])=>equipment[i].name+' '+n+'개').join(' · ') : '아직 선택한 품목이 없어요.';
       page.querySelector('[data-sp-rent-inquire]').disabled=!entries.length;
+    }
+    // At fan-enabled widths both directories have three columns. Centre a partial row on its own slots.
+    const cards = page.querySelector('.sp-people-grid').children;
+    for (let i = 0; i < cards.length; i++) {
+      const column = i % 3;
+      const rowSize = Math.min(3, cards.length - i + column);
+      cards[i].style.setProperty('--fan-slot', (rowSize - 1) / 2 - column);
+      cards[i].style.setProperty('--row-direction', Math.floor(i / 3) % 2 ? -1 : 1);
     }
   }
   function mountProgramWheel(page, stage, media) {
@@ -4208,6 +4220,28 @@ window.turnoutQR = value => {
       }
     });
   };
+  // Read positions from the stationary grid cells, independent of the photos' transforms.
+  window.updatePrintFan = (grid, columns, height, bar, remainingScroll) => {
+    const cards = grid.children;
+    const gridTop = grid.getBoundingClientRect().top;
+    const rowTops = [];
+    for (let i = 0; i < cards.length; i += columns) rowTops.push(gridTop + cards[i].offsetTop);
+    rowTops.forEach((top, row) => {
+      const first = row * columns;
+      const count = Math.min(columns, cards.length - first);
+      const distance = height * .80 - top;
+      const travel = Math.max(1, Math.min((height - bar) * .56, distance + remainingScroll));
+      const progress = remainingScroll <= 1 ? 1 : distance / travel;
+      for (let col = 0; col < count; col++) {
+        const order = row % 2 ? count - 1 - col : col;
+        const t = Math.max(0, Math.min(1, (progress - order * .075) / (1 - (count - 1) * .075)));
+        const fold = (1 - t * t * (3 - 2 * t)).toFixed(3);
+        const style = cards[first + col].style;
+        if (style.getPropertyValue('--fold') !== fold) style.setProperty('--fold', fold);
+      }
+    });
+  };
+
   window.bindEpMotion = (root = document) => {
     const page = root.matches?.('.subpage') ? root : root.querySelector('.subpage');
     if (!page) return () => {};
@@ -4215,6 +4249,8 @@ window.turnoutQR = value => {
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
     const isProgram = page.matches?.('.sp-program');
     const wheelStage = isProgram ? page.querySelector('.sp-wheel-stage') : null;
+    const directoryGrid = page.querySelector('.sp-people-grid');
+    const siteBar = document.querySelector('.site-bar');
     const ticket = page.querySelector('.sp-fare-ticket');
     const fareObserver = ticket && new IntersectionObserver(([entry]) => {
       ticket.toggleAttribute('data-in-view',entry.isIntersecting);
@@ -4240,12 +4276,17 @@ window.turnoutQR = value => {
         if (stage.style.getPropertyValue('--leave') !== exit) stage.style.setProperty('--leave', exit);
         if (stage.style.getPropertyValue('--open') !== enter) stage.style.setProperty('--open', enter);
       });
+      if (directoryGrid && !quiet && window.innerWidth > 760) {
+        const remaining = document.documentElement.scrollHeight - height - window.scrollY;
+        window.updatePrintFan(directoryGrid, 3, height, siteBar.offsetHeight, remaining);
+      }
       if (quiet) page.setAttribute('data-sp-quiet', '');
       else page.removeAttribute('data-sp-quiet');
     };
     const schedule = () => { if (!raf) raf = window.requestAnimationFrame(update); };
     const observer = new MutationObserver(schedule);
     observer.observe(document.documentElement, {attributes:true, attributeFilter:['class']});
+    if (directoryGrid) observer.observe(directoryGrid, {childList:true});
     window.addEventListener('scroll', schedule, {passive:true});
     window.addEventListener('resize', schedule, {passive:true});
     media.addEventListener('change', schedule);
@@ -5276,17 +5317,7 @@ window.turnoutQR = value => {
       });
     }
     if (!motionOff && window.innerWidth > 760) {
-      const gridTop = home.grid.getBoundingClientRect().top;
-      // Use layout offsets so transforms cannot change the scroll distance that drives them.
-      const rowOffsets = [0, home.cards[4].offsetTop - home.cards[0].offsetTop];
-      const travel = Math.max(1, (h - bar) * .56);
-      home.cards.forEach((card, index) => {
-        const row = Math.floor(index / 4);
-        const order = row === 0 ? index : 7 - index;
-        const progress = (h * .80 - gridTop - rowOffsets[row]) / travel;
-        const fold = (1 - smooth((progress - order * .075) / .775)).toFixed(3);
-        if (card.style.getPropertyValue('--fold') !== fold) card.style.setProperty('--fold', fold);
-      });
+      window.updatePrintFan(home.grid, 4, h, bar, scrollable - scrollTop);
     }
     const panel=home.contactPin.getBoundingClientRect();
     const inquiry=home.agency.getBoundingClientRect();
@@ -5321,7 +5352,7 @@ window.turnoutQR = value => {
       caption.className='gl-cap';number.textContent='0'+(index+1);caption.append(number,document.createTextNode(label));link.append(photo,caption);grid.appendChild(link);
     });
     releaseWake=window.mountHomeWake(main);
-    home={dwell:main.querySelector('.j-dwell'),cards:Array.from(grid.children),contactPin:main.querySelector('.contact-pin'),story:main.querySelector('.journey'),storyPin:main.querySelector('.journey-pin'),grid,agency:main.querySelector('.hp-agency'),steps,counter:main.querySelector('.j-counter b'),stage:-1};
+    home={dwell:main.querySelector('.j-dwell'),contactPin:main.querySelector('.contact-pin'),story:main.querySelector('.journey'),storyPin:main.querySelector('.journey-pin'),grid,agency:main.querySelector('.hp-agency'),steps,counter:main.querySelector('.j-counter b'),stage:-1};
   }
   function render() {
     const wanted=location.hash.slice(1).split('?')[0]||'home';
