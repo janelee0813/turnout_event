@@ -277,13 +277,6 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 .subpage .sp-band{margin:0 var(--sp-pad);border-top:1px solid var(--sp-ink);display:grid;grid-template-columns:1fr 1.14fr;gap:clamp(28px,7vw,130px);padding:clamp(40px,5.8vw,86px) 0}
 .subpage .sp-section-heading h2,.subpage .sp-price h2{font-size:clamp(34px,3.9vw,69px);font-weight:800;letter-spacing:-.075em;line-height:1.13;margin:19px 0}
 .subpage .sp-section-heading>p:last-child,.subpage .sp-price p:not(.sp-label){font-size:15px;line-height:1.7;color:#47546a;max-width:32em;letter-spacing:-.025em}
-.subpage .sp-step-list{list-style:none;margin:0;padding:0}
-.subpage .sp-step-list li{display:grid;grid-template-columns:37px 1fr;gap:7px;border-top:1px solid var(--sp-hair);padding:16px 0}
-.subpage .sp-step-list li:first-child{border-top:none;padding-top:0}
-.subpage .sp-step-no{font-size:12px;font-weight:750;color:var(--sp-blue);margin-top:4px;font-variant-numeric:tabular-nums}
-.subpage .sp-line-icon{float:right;width:28px;height:28px;margin-left:10px;color:var(--sp-ink)}
-.subpage .sp-step-list h3{font-size:21px;font-weight:750;line-height:1.35;letter-spacing:-.05em}
-.subpage .sp-step-list p{font-size:14px;color:#48546b;line-height:1.65;margin-top:7px;letter-spacing:-.025em}
 .subpage .sp-ledger{background:#eef3fb;padding:clamp(18px,2.8vw,40px);align-self:start}
 .subpage .sp-ledger-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;gap:10px}
 .subpage .sp-ledger-h h3{font-weight:750;font-size:22px;letter-spacing:-.055em}
@@ -330,14 +323,6 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 .subpage .sp-close{position:absolute;right:13px;top:11px;background:transparent;border:0;width:34px;height:34px;font-size:28px;line-height:1;color:var(--sp-ink)}
 .subpage .sp-dialog-body h2{font-size:clamp(30px,4vw,47px);font-weight:800;margin:16px 0;letter-spacing:-.075em}
 .subpage .sp-dialog-body>p:not(.sp-label){margin:12px 0 18px}
-.subpage .sp-radios{border:none;padding:0;margin:18px 0}
-.subpage .sp-radios legend{font-size:12px;color:#505d73;font-weight:650;padding:0 0 4px}
-.subpage .sp-radios label{display:flex;gap:8px;align-items:center;padding:8px 0;font-size:14px}
-.subpage .sp-radios input{accent-color:var(--sp-blue)}
-.subpage .sp-ticket{background:#e8efff;color:#113ac9;display:flex;flex-direction:column;gap:5px;padding:17px 22px;border:1px dashed #7891c7;margin-top:15px}
-.subpage .sp-ticket strong,.subpage .sp-ticket b{font:700 38px/1 "Turn Mono",monospace;letter-spacing:.02em}
-.subpage .sp-ticket small{font-size:12px;font-weight:650}
-.subpage .sp-error{color:#a51e43;font-size:12px;margin:5px 0 12px}
 .subpage .sp-review{margin:20px 0;border-top:1px solid var(--sp-ink);max-height:35vh;overflow:auto;font-size:14px}
 .subpage .sp-review>div{padding:10px 0;border-bottom:1px solid var(--sp-hair);display:grid;grid-template-columns:80px 1fr;gap:10px}
 .subpage .sp-review dt{font-weight:650}
@@ -361,7 +346,7 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 .subpage .sp-text-btn{color:var(--sp-blue);font-weight:700;font-size:14px}
 .subpage .sp-sticky{position:sticky;top:clamp(74px,13vh,135px);align-self:start}
 .subpage .sp-section-heading>p:not(.sp-label){max-width:32em;line-height:1.75;font-size:15px;color:#45536a}
-.subpage .sp-step-no,.subpage .sp-step-progress,.subpage .sp-stage-top>span{font-family:"Turn Mono",monospace;font-variant-numeric:tabular-nums}
+.subpage .sp-stage-top>span{font-family:"Turn Mono",monospace;font-variant-numeric:tabular-nums}
 .subpage .sp-draw-hero,.subpage .sp-brief-head{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;column-gap:clamp(24px,4.2vw,90px);padding:clamp(30px,3.5vw,66px) var(--sp-pad) clamp(45px,5vw,88px)}
 .subpage .sp-draw-title,.subpage .sp-brief-copy{display:flex;flex-flow:column;justify-content:center;align-items:flex-start}
 .subpage .sp-draw-title .sp-type,.subpage .sp-brief-copy .sp-type{margin:clamp(24px,2.3vw,41px) 0 clamp(25px,2.6vw,44px)}
@@ -380,16 +365,6 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 .subpage .sp-stage-top>span{font-size:11px;letter-spacing:.035em;font-weight:500}
 .subpage .sp-band{grid-template-columns:.87fr 1.13fr;gap:clamp(26px,6.6vw,125px);padding:clamp(48px,6vw,100px) 0}
 .subpage .sp-section-heading h2,.subpage .sp-price h2{font-size:clamp(34px,4vw,78px);letter-spacing:-.085em}
-.subpage .sp-step-progress{display:flex;align-items:baseline;gap:8px;margin-top:clamp(28px,4vw,60px);color:var(--sp-blue);letter-spacing:-.055em}
-.subpage .sp-step-progress b{font-size:clamp(48px,6vw,100px);line-height:1;font-weight:500}
-.subpage .sp-step-progress span{font-size:13px;color:#50617a;letter-spacing:0}
-.subpage .sp-step-list li{position:relative;grid-template-columns:44px 1fr;padding:clamp(22px,2.5vw,42px) 0}
-.subpage .sp-step-list li:first-child{padding-top:clamp(22px,2.5vw,42px);border-top:1px solid var(--sp-hair)}
-.subpage .sp-step-list li:before{content:"";position:absolute;top:-1px;left:0;width:100%;height:2px;background:var(--sp-blue);transform:scaleX(0);transform-origin:left;transition:transform .35s}
-.subpage .sp-step-list li[data-current]:before{transform:scaleX(1)}
-.subpage .sp-step-list li[data-current] h3,.subpage .sp-step-list li[data-current] .sp-line-icon{color:var(--sp-blue)}
-.subpage .sp-step-list h3{font-size:clamp(21px,2.25vw,42px)}
-.subpage .sp-step-list p{max-width:35em}
 .subpage .sp-ledger{background:#edf3ff;transform:translateY(calc((1 - var(--open)) * 38px));border-top:3px solid var(--sp-blue)}
 .subpage .sp-price{background:#1643e9}
 .subpage .sp-price .sp-label{color:#fff}
@@ -441,8 +416,6 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 .subpage .sp-form input::placeholder,.subpage .sp-form textarea::placeholder{color:#68758a;opacity:1}
 .subpage .sp-form :is(input,textarea,select):focus-visible{outline:0;box-shadow:0 2px 0 var(--sp-blue)}
 .subpage .sp-dialog{border-top:4px solid var(--sp-blue)}
-.subpage .sp-ticket{position:relative;background:#eaf1ff;border:0;border-left:4px solid var(--sp-blue);overflow:hidden}
-.subpage .sp-ticket:after{content:"";position:absolute;right:13px;top:0;bottom:0;border-left:1px dashed #96a9c9}
 .subpage [id^=sp-]{scroll-margin-top:85px}
 
 @media(max-width:900px){
@@ -469,10 +442,6 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
  .subpage .sp-band,.subpage .sp-agency-grid{padding:38px 0;gap:22px}
  .subpage .sp-section-heading h2,.subpage .sp-price h2{margin:13px 0;font-size:34px}
  .subpage .sp-section-heading>p:not(.sp-label){font-size:14px}
- .subpage .sp-step-progress{display:none}
- .subpage .sp-step-list li,.subpage .sp-step-list li:first-child{padding:17px 0}
- .subpage .sp-line-icon{width:22px;height:22px}
- .subpage .sp-step-list p{font-size:13px}
  .subpage .sp-price{gap:20px;padding:35px var(--sp-pad)}
  .subpage .sp-ledger-h{margin-bottom:12px}
  .subpage .sp-cast-head{padding:28px 0 23px;gap:17px}
@@ -624,6 +593,217 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
     transform: none;
     color: inherit;
   }
+}
+
+/* The static document is the baseline. When all four plates fit, the
+   enhanced desktop layout holds one composition while the page scrolls. */
+.subpage .tg-guide {
+  margin:0 var(--sp-pad);
+  border-top:1px solid var(--sp-ink);
+  --tg-top:var(--bar,64px);
+  --tg-panel:calc(100svh - var(--tg-top));
+  --tg-line:#cbd5e5;
+}
+.tg-layout {
+  display:grid;
+  grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);
+  align-items:start;
+  gap:clamp(26px,4.5vw,84px);
+  padding:clamp(30px,3.8vw,64px) 0;
+}
+.tg-intro { min-width:0; align-self:start; }
+.tg-intro .sp-label { color:#2451ff; }
+.subpage .tg-intro h2 {
+  margin:clamp(16px,1.6vw,28px) 0 0;
+  font-weight:800;
+  font-size:clamp(31px,3.05vw,59px);
+  line-height:1.17;
+  letter-spacing:-.08em;
+}
+.tg-nav { display:none; margin-top:clamp(30px,5vw,86px); }
+.tg-guide[data-guide-ready] .tg-nav { display:block; }
+.tg-nav ol { list-style:none; padding:0; margin:0; }
+.tg-nav li:last-child { border-bottom:1px solid var(--tg-line); }
+.tg-nav button {
+  width:100%; min-height:45px; padding:13px 3px;
+  border:0; border-top:1px solid var(--tg-line);
+  background:transparent; color:#52617a; font-weight:650;
+  display:grid; grid-template-columns:28px 1fr auto; align-items:center;
+  gap:8px; text-align:left; letter-spacing:-.045em; font-size:clamp(14px,1.1vw,19px);
+}
+.tg-nav-short { display:none; }
+.tg-nav-index,.tg-step-label {
+  font-family:var(--mono,monospace); font-variant-numeric:tabular-nums;
+}
+.tg-nav-index { font-size:11px; font-weight:600; letter-spacing:.025em; }
+.tg-nav i { visibility:hidden; color:var(--sp-blue); font-weight:500; font-style:normal; font-size:18px; line-height:1; }
+.tg-nav button[aria-current] { border-color:var(--sp-blue); color:#163dd7; }
+.tg-nav button[aria-current] i,.tg-nav button:focus-visible i { visibility:visible; }
+@media (hover:hover) {
+  .tg-nav button:hover { color:#163dd7; }
+}
+.tg-pages { display:grid; gap:22px; min-width:0; }
+.tg-page {
+  --tg-bg:#e6efff; --tg-fg:#101c36; --tg-muted:#394d6c; --tg-code:#244bd6;
+  --tg-pad:clamp(21px,2.4vw,52px);
+  background:var(--tg-bg); color:var(--tg-fg);
+  display:flex; flex-direction:column; justify-content:space-between;
+  min-width:0; min-height:0; padding:var(--tg-pad);
+}
+.tg-page-2 { --tg-bg:#244edb; --tg-fg:#fff; --tg-muted:#eef3ff; --tg-code:#d8e5ff; }
+.tg-page-3 { --tg-bg:#0b1b46; --tg-fg:#fff; --tg-muted:#dbe6ff; --tg-code:#a6c3ff; }
+.tg-page-4 { --tg-bg:#eef3fb; --tg-muted:#3b4b66; }
+.tg-visual {
+  min-height:0; flex:1 1 auto;
+  display:flex; align-items:center; justify-content:center;
+  margin:auto calc(var(--tg-pad)*-.40);
+}
+.tg-illustration { display:block; width:100%; height:auto; max-height:min(48vh,510px); }
+.tg-description { flex:none; width:100%; padding-top:clamp(12px,2vh,24px); }
+.subpage .tg-description .tg-step-label {
+  margin:0 0 9px; color:var(--tg-code); font-weight:650; font-size:12px; letter-spacing:.09em;
+}
+.subpage .tg-description h3 {
+  margin:0; max-width:19em; color:var(--tg-fg);
+  font-size:clamp(25px,2.55vw,50px); letter-spacing:-.073em; font-weight:800; line-height:1.22;
+}
+.subpage .tg-description h3+p {
+  margin:clamp(9px,1.1vw,19px) 0 0; max-width:43em; color:var(--tg-muted);
+  font-size:clamp(14px,1.02vw,19px); line-height:1.64; letter-spacing:-.035em;
+}
+.tg-guide[data-guide-mode=paged] { height:calc(var(--tg-panel)*4.8); }
+.tg-guide[data-guide-mode=paged] .tg-layout {
+  position:sticky; top:var(--tg-top); height:var(--tg-panel);
+  align-items:stretch; padding-block:clamp(24px,4.5vh,62px);
+}
+.tg-guide[data-guide-mode=paged] .tg-intro { align-self:center; padding-bottom:4%; }
+.tg-guide[data-guide-mode=paged] .tg-pages { position:relative; overflow:hidden; display:block; }
+.tg-guide[data-guide-mode=paged] .tg-page {
+  position:absolute; inset:0; opacity:0; z-index:0; pointer-events:none;
+  transition:opacity .28s ease;
+}
+.tg-guide[data-guide-mode=paged] .tg-page.tg-current { opacity:1; z-index:1; pointer-events:auto; }
+.tg-guide[data-guide-mode=paged] .tg-page.tg-current .tg-description { animation:tg-page-copy .50s both; }
+.tg-guide[data-guide-mode=paged] .tg-page.tg-current .tg-illustration { animation:tg-page-art .53s both; }
+.tg-guide[data-guide-mode=paged] .tg-page-2.tg-current .tg-ticket { animation:tg-ticket-enter .68s both; }
+.tg-guide[data-guide-mode=paged] .tg-page-3.tg-current .tg-wheel-face { animation:tg-draw-turn .86s cubic-bezier(.22,.7,.22,1) both; }
+.tg-guide[data-guide-mode=paged] .tg-page-4.tg-current .tg-record-row { animation:tg-record-enter .38s both; animation-delay:calc(.12s + var(--row)*.06s); }
+@keyframes tg-page-copy { from {opacity:0;transform:translateY(10px)} to {opacity:1;transform:none} }
+@keyframes tg-page-art { from {opacity:.25;transform:translateY(15px)} to {opacity:1;transform:none} }
+@keyframes tg-ticket-enter { from {opacity:0;transform:translate(-25px,6px)} to {opacity:1;transform:none} }
+@keyframes tg-draw-turn { from {transform:rotate(-72deg)} to {transform:rotate(0)} }
+@keyframes tg-record-enter { from {opacity:0;transform:translateX(12px)} to {opacity:1;transform:none} }
+@media (min-width:900px) and (min-height:650px) {
+  .tg-guide:not([data-guide-mode=paged]) .tg-intro { position:sticky; top:calc(var(--tg-top) + 32px); }
+}
+@media (max-width:899px) {
+  .tg-layout { grid-template-columns:1fr; gap:24px; padding:34px 0; }
+  .subpage .tg-intro h2 { font-size:clamp(31px,6vw,48px); }
+  .tg-nav { margin-top:20px; }
+  .tg-nav ol { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:20px; }
+  .tg-nav button { grid-template-columns:20px 1fr auto; font-size:14px; gap:4px; min-height:44px; padding:9px 1px; }
+  .tg-nav li:nth-last-child(2) { border-bottom:1px solid var(--tg-line); }
+  .tg-pages { gap:14px; }
+  .tg-page { min-height:0; padding:clamp(20px,4.1vw,36px); }
+  .tg-illustration { max-height:310px; }
+  .subpage .tg-description h3 { font-size:clamp(24px,4.4vw,34px); }
+  .tg-description { padding-top:13px; }
+}
+@media (max-width:400px) {
+  .tg-nav ol { column-gap:9px; }
+  .tg-nav button { gap:3px; font-size:12px; }
+}
+@media (max-width:899px) {
+  .tg-guide[data-guide-mode=paged] .tg-layout {
+    grid-template-rows:auto minmax(0,1fr); gap:12px; padding:12px 0 16px;
+  }
+  .tg-guide[data-guide-mode=paged] .tg-intro { position:static; align-self:start; padding:0; }
+  .tg-guide[data-guide-mode=paged] .tg-intro .sp-label { font-size:11px; }
+  .subpage .tg-guide[data-guide-mode=paged] .tg-intro h2 {
+    font-size:clamp(17px,4.35vw,28px); margin:5px 0 0; line-height:1.24;
+  }
+  .tg-guide[data-guide-mode=paged] .tg-intro h2 br { display:none; }
+  .tg-guide[data-guide-mode=paged] .tg-nav { margin-top:10px; }
+  .tg-guide[data-guide-mode=paged] .tg-nav ol { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; }
+  .tg-guide[data-guide-mode=paged] .tg-nav li { border:0; }
+  .tg-guide[data-guide-mode=paged] .tg-nav button {
+    display:flex; align-items:center; justify-content:center; min-height:44px; padding:4px 0;
+    font-size:12px; white-space:nowrap; border-top:2px solid var(--tg-line);
+  }
+  .tg-guide[data-guide-mode=paged] .tg-nav button[aria-current] { border-color:#2451ff; color:#1739bb; }
+  .tg-guide[data-guide-mode=paged] :is(.tg-nav-name,.tg-nav-index,.tg-nav i) { display:none; }
+  .tg-guide[data-guide-mode=paged] .tg-nav-short { display:inline; }
+  .tg-guide[data-guide-mode=paged] .tg-illustration { max-height:100%; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .tg-guide *, .tg-guide *::before, .tg-guide *::after { animation:none!important; transition:none!important; }
+}
+@media print {
+  .tg-guide[data-guide-mode] { height:auto; }
+  .tg-guide[data-guide-mode] .tg-layout,.tg-guide[data-guide-mode] .tg-pages { position:static; height:auto; display:block; overflow:visible; }
+  .tg-guide[data-guide-mode] .tg-page { position:static; opacity:1; display:block; margin:12px 0; break-inside:avoid; }
+  .tg-guide[data-guide-mode] .tg-nav { display:none; }
+}
+
+.sp-program .sp-dialog.sp-beta-dialog {
+  width: min(890px, calc(100vw - 36px)); max-width: none;
+  max-height: calc(100dvh - 40px); padding: 0; overflow: auto; overscroll-behavior: contain;
+  background: #fff; border: 1px solid #b7c4d8; border-radius: 5px;
+  box-shadow: 0 24px 100px #101b3047;
+}
+.sp-program .sp-beta-dialog::backdrop { background: #07142aa8; backdrop-filter: blur(5px); }
+.sp-program .sp-beta-dialog .sp-close {
+  top: clamp(12px, 2vw, 21px); right: clamp(13px, 2vw, 23px); z-index: 2;
+  width: 36px; height: 36px; border: 1px solid #aab5c6; border-radius: 50%;
+  display: grid; place-items: center; padding: 0 0 3px; background: #fff; color: #10192b;
+}
+.sp-beta-dialog .beta-header { padding: clamp(17px, 2.5vw, 30px) 65px clamp(14px, 2vw, 23px) clamp(18px, 2.8vw, 34px); }
+.sp-program .sp-beta-dialog .beta-header h2 { margin: 0; font: 820 clamp(23px, 3.8vw, 40px)/1.14 var(--type); letter-spacing: -.065em; }
+.sp-beta-dialog .beta-layout { display: grid; grid-template-columns: minmax(0,1.28fr) minmax(0,1fr); border-top: 1px solid #d1dbe7; }
+.sp-beta-dialog .beta-stage {
+  display: grid; place-items: center; min-width: 0; padding: clamp(22px, 3.1vw, 43px);
+  background: radial-gradient(ellipse at 42% 34%, #fcfdff 0, #ecf2ff 54%, #cfdcf1 100%);
+}
+.sp-beta-dialog .beta-wheel-mount { width: min(100%, 430px); aspect-ratio: 1; position: relative; }
+.sp-program .sp-beta-dialog .sp-wheel-wrap { width: 100%; height: 100%; margin: 0; transform: none; }
+.sp-program .sp-beta-dialog .sp-wheel-disc { height: 100%; transition: none; transform-origin: 50% 50%; }
+.sp-beta-dialog .beta-wheel-target {
+  display: block; position: absolute; inset: 0; padding: 0; border: 0; border-radius: 50%; background: transparent;
+  z-index: 4; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.sp-beta-dialog .beta-wheel-target:disabled { cursor: default; }
+.sp-beta-dialog .beta-wheel-target:focus-visible { outline: 3px solid #2152ff; outline-offset: 4px; }
+.sp-beta-dialog .beta-prizes { min-width: 0; padding: clamp(20px, 2.6vw, 34px); }
+.sp-beta-dialog .beta-prizes h3 { margin: 0 0 12px; font: 760 clamp(17px, 2vw, 22px)/1.2 var(--type); letter-spacing: -.04em; }
+.sp-beta-dialog .beta-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid #45546a; }
+.sp-beta-dialog .beta-list li {
+  display: flex; align-items: center; gap: 10px; padding: 8px 4px; border-bottom: 1px solid #dde3ec;
+  color: #1a263b; font: 650 clamp(14px,1.25vw,16px)/1.3 var(--type); overflow-wrap: anywhere;
+}
+.sp-beta-dialog .beta-list li::before {
+  content: ''; flex: none; width: 11px; height: 11px; border: 1px solid #65728c; border-radius: 50%; background: var(--beta-swatch);
+}
+.sp-beta-dialog .beta-list li[data-beta-winner] { background: #eaf0ff; color: #143cb5; font-weight: 800; }
+.sp-beta-dialog .beta-list li[data-beta-winner]::after { content: '✓'; margin-left: auto; padding: 0 6px; font-weight: 900; }
+.sp-program .sp-beta-dialog .beta-result { margin: 17px 0 9px; color: #4c5c72; font-size: 13px; line-height: 1.4; }
+.sp-program .sp-beta-dialog .beta-result[data-has-result] { color: #173cb1; font-weight: 750; }
+.sp-program .sp-beta-dialog .beta-spin { width: 100%; justify-content: space-between; padding: 12px 17px; }
+.sp-program .sp-beta-dialog .beta-spin:disabled { opacity: .66; cursor: default; }
+@media (max-width: 620px) {
+  .sp-program .sp-dialog.sp-beta-dialog { width: min(455px, calc(100vw - 22px)); max-height: calc(100dvh - 24px); }
+  .sp-beta-dialog .beta-layout { grid-template-columns: 1fr; }
+  .sp-beta-dialog .beta-stage { padding: 15px 20px 18px; }
+  .sp-beta-dialog .beta-wheel-mount { width: min(72%, 245px, 34dvh); }
+  .sp-beta-dialog .beta-prizes { padding: 14px 18px 18px; }
+  .sp-beta-dialog .beta-prizes h3 { margin-bottom: 8px; }
+  .sp-beta-dialog .beta-list { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: 12px; }
+  .sp-beta-dialog .beta-list li { padding: 6px 2px; gap: 7px; }
+  .sp-program .sp-beta-dialog .beta-result { margin-top: 11px; }
+}
+@media (min-width: 621px) and (max-height: 530px) {
+  .sp-beta-dialog .beta-wheel-mount { width: min(100%, 58dvh); }
+  .sp-beta-dialog .beta-list li { padding-block: 4px; }
+  .sp-beta-dialog .beta-prizes { padding-block: 14px; }
 }
 
 /* The copy on the white face stays aligned with the label below it as the edge travels. */
@@ -1132,6 +1312,369 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
   };
 })();
 </script><script>(() => {
+  const ink = '#0b1737';
+  const blue = '#2451ff';
+  const light = '#dae7ff';
+  const paper = '#ffffff';
+  const code = 'TO-027';
+  const mono = 'font-family="Turn Mono, ui-monospace, monospace"';
+  const label = 'font-family="Turn Korean, sans-serif" font-weight="700"';
+  const steps = [
+    {
+      name: '현장 QR 스캔', short: 'QR 스캔', title: '현장 QR을 스캔해요.',
+      description: '행사 담당자는 기존 모니터에 웹 룰렛을 띄우고 QR을 비치해요. 방문객은 휴대폰 카메라로 현장 QR을 스캔해요.'
+    },
+    {
+      name: '설문 · 응모권 발급', short: '응모권', title: '설문을 마치면 내 응모권이 생겨요.',
+      description: '휴대폰에서 설문을 제출하면 나만의 응모권 번호가 발급돼요. 현장 룰렛에 입력할 수 있도록 발급된 번호를 확인해 주세요.'
+    },
+    {
+      name: '번호 입력 · 추첨', short: '룰렛 추첨', title: '번호 하나로, 딱 한 번 돌려요.',
+      description: '현장 룰렛에 발급받은 응모권 번호를 입력해 추첨해요. 당첨 경품이 표시되고, 사용한 번호로는 다시 추첨할 수 없어요.'
+    },
+    {
+      name: '참여 기록 확인', short: '기록 확인', title: '참여부터 경품까지 한 건으로 남아요.',
+      description: '담당자는 참여자별 고객 정보, 설문 응답, 당첨 경품을 함께 확인해요. 행사 후에는 기록을 내려받아 경품 지급과 결과 정리에 활용해요.'
+    }
+  ];
+
+  function wheel(x, y, radius) {
+    const palette = [paper,blue,'#a8c2ff',ink,'#cadcff','#3d69f7'];
+    const sections = palette.map((fill, i) => {
+      const theta = i * Math.PI / 3 - Math.PI * 2 / 3;
+      const end = theta + Math.PI / 3;
+      return '<path d="M0 0L' + (100 * Math.cos(theta)).toFixed(3) + ' ' + (100 * Math.sin(theta)).toFixed(3) +
+        'A100 100 0 0 1 ' + (100 * Math.cos(end)).toFixed(3) + ' ' + (100 * Math.sin(end)).toFixed(3) +
+        'Z" fill="' + fill + '"/>';
+    }).join('');
+    const ticks = Array.from({length:30},(_,i) => '<path d="M0 -97v4" transform="rotate(' + (i*12) + ')"/>').join('');
+    return '<g transform="translate('+x+' '+y+') scale('+(radius/100)+')"><circle r="104" fill="'+ink+'"/><g class="tg-wheel-face">' +
+      sections+'<g stroke="#5880bb" stroke-width="1.6">'+ticks+'</g><circle r="17" fill="'+ink+'"/><circle r="8.5" fill="'+paper+'"/></g>' +
+      '<path d="M-8 -110L0 -90L8 -110Z" fill="#ff694f" stroke="'+ink+'" stroke-width="2" stroke-linejoin="round"/></g>';
+  }
+
+  function qr(size, color) {
+    const cells = [];
+    const finder = (x,y) => '<path fill-rule="evenodd" d="M'+x+' '+y+'h7v7h-7z m1 1v5h5v-5z"/><path d="M'+(x+2)+' '+(y+2)+'h3v3h-3z"/>';
+    for(let row=0; row<21; row++){
+      for(let col=0;col<21;col++){
+        if ((col<8 && row<8) || (col>12 && row<8) || (col<8 && row>12)) continue;
+        if ((col*7+row*5+col*row)%11<5) cells.push('M'+col+' '+row+'h1v1h-1z');
+      }
+    }
+    return '<g transform="scale('+(size/21)+')" fill="'+color+'">'+finder(0,0)+finder(14,0)+finder(0,14)+'<path d="'+cells.join('')+'"/></g>';
+  }
+
+  function scanArt(){
+    return '<g transform="translate(0 2)">' +
+      '<ellipse cx="293" cy="269" rx="195" ry="6" fill="#bfd1f9"/>' +
+      '<g><path d="M252 204h45l7 44 39 7v7H210v-7l37-7Z" fill="#809bcf" stroke="'+ink+'" stroke-width="2.6"/>' +
+      '<rect x="81" y="35" width="335" height="182" rx="12" fill="'+ink+'"/><rect x="89" y="43" width="319" height="162" rx="7" fill="url(#tg-monitor-screen)"/>' +
+      '<circle cx="251" cy="210.5" r="2.2" fill="#a2b9ff"/>' +
+      '<g fill="'+paper+'" '+mono+' font-weight="700"><text x="108" y="83" font-size="12">TURN OUT</text><text x="106" y="140" font-size="39" letter-spacing="-3">LUCKY</text><text x="106" y="176" font-size="39" letter-spacing="-3">DRAW</text></g>' +
+      wheel(320,128,60)+'</g>' +
+      '<g transform="translate(369 100) rotate(8 61 87)"><path d="M17 11H104L133 153H37Z" fill="#8baaf3" stroke="'+ink+'" stroke-width="2.4"/>' +
+      '<path d="M13 9H103L102 154H0Z" fill="'+paper+'" stroke="'+ink+'" stroke-width="2.4"/>' +
+      '<g transform="translate(24 35)">'+qr(66,ink)+'</g><path d="M22 116h61" stroke="#a9bad7"/><text x="52" y="136" text-anchor="middle" '+label+' font-size="10" fill="'+ink+'">현장 QR 예시</text></g>' +
+      '<g class="tg-scan-corners" fill="none" stroke="'+blue+'" stroke-width="4" stroke-linecap="round"><path d="M376 117v-14h16m86 9h15v14m-6 75v14h-15m-93-14h-15v-14"/></g></g>';
+  }
+
+  function surveyArt() {
+    return '<path d="M67 228C167 97 331 65 521 143" fill="none" stroke="#89a6ff" opacity=".6" stroke-dasharray="2 7"/>' +
+      '<g transform="rotate(-8 210 138)"><rect x="130" y="11" width="141" height="257" rx="22" fill="'+ink+'"/><rect x="136" y="17" width="129" height="245" rx="16" fill="'+paper+'"/>' +
+      '<path d="M177 20h49a7 7 0 0 1-7 8h-35a7 7 0 0 1-7-8z" fill="'+ink+'"/>' +
+      '<text x="149" y="59" '+label+' font-size="16" fill="'+ink+'">현장 설문</text><path d="M149 75h103" stroke="#c6d3ea"/>' +
+      '<text x="149" y="97" '+label+' fill="'+ink+'" font-size="10">관심 있는 분야는?</text>' +
+      '<rect x="148" y="109" width="105" height="32" rx="4" fill="#eaf1ff"/><circle cx="160" cy="125" r="5" fill="'+blue+'"/><path d="m157 125 2 2 4-4" fill="none" stroke="white" stroke-width="1.6"/>' +
+      '<text x="172" y="129" '+label+' font-size="10" fill="'+ink+'">제품 체험</text><circle cx="160" cy="157" r="4.5" fill="none" stroke="#98a8c2"/><text x="172" y="161" '+label+' font-size="10" fill="#64748c">브랜드 소식</text>' +
+      '<path d="M150 184h98" stroke="#d4dfef"/><rect x="148" y="202" width="105" height="25" rx="12.5" fill="'+blue+'"/><text x="200" y="218" text-anchor="middle" '+label+' font-size="10" fill="white">설문 제출</text></g>' +
+      '<g transform="translate(261 115) rotate(8 102 60)"><g class="tg-ticket">' +
+      '<path d="M1 1H224V47a11 11 0 0 0 0 22v46H1V69a11 11 0 0 0 0-22z" fill="#0a256e" opacity=".28" transform="translate(4 6)"/>' +
+      '<path d="M1 1H224V47a11 11 0 0 0 0 22v46H1V69a11 11 0 0 0 0-22z" fill="#dce8ff" stroke="'+ink+'" stroke-width="2"/>' +
+      '<path d="M171 4v107" stroke="#6580b6" stroke-dasharray="3 4"/><text x="15" y="27" '+label+' font-size="13" fill="'+ink+'">나의 응모권</text>' +
+      '<text x="13" y="77" '+mono+' font-weight="700" font-size="41" letter-spacing="-3.7" fill="'+ink+'">'+code+'</text>' +
+      '<path d="M15 95h117" stroke="#8caae1"/><g fill="'+ink+'">' + [180,183,187,191,196,198,202,208,211].map((x,i)=>'<rect x="'+x+'" y="18" width="'+(i%3+1)+'" height="77"/>').join('')+
+      '</g></g></g>';
+  }
+
+  function drawArt() {
+    return '<g class="tg-draw-orbit" fill="none" stroke="#a9c4ff" stroke-width="1.2"><ellipse cx="292" cy="145" rx="228" ry="79" transform="rotate(-16 292 145)"/><path d="M82 198C58 172 92 131 142 111" stroke="#f2f7ff" stroke-width="3"/></g>' +
+      '<g transform="translate(6 -1)">'+wheel(316,145,111)+'</g>' +
+      '<g transform="translate(62 166) rotate(-6 86 34)"><rect x="2" y="6" width="169" height="68" rx="7" fill="#04133f" opacity=".32"/><rect x="0" width="169" height="68" rx="6" fill="'+paper+'" stroke="'+ink+'" stroke-width="2"/>' +
+      '<text x="13" y="20" '+label+' font-size="10.5" fill="'+ink+'">응모권 번호</text><text x="12" y="52" '+mono+' font-size="29" letter-spacing="-1.8" font-weight="700" fill="'+ink+'">'+code+'</text>' +
+      '<circle cx="142" cy="38" r="13" fill="'+blue+'"/><path d="m137 38 4 4 7-8" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round"/></g>' +
+      '<g transform="translate(404 56) rotate(6)"><path d="M3 0h83l5 5v29H0V3Z" fill="'+ink+'" stroke="#9bb4ff"/><text x="46" y="22" text-anchor="middle" '+label+' font-size="12" fill="#fff">1회 사용</text></g>';
+  }
+
+  function recordsArt() {
+    const rows = [['고객 정보', '참여자 A'],['설문 응답', '제품 체험'],['당첨 경품','커피 쿠폰']];
+    const icons = [
+      '<circle cy="-3" r="4"/><path d="M-7 8c0-7 14-7 14 0"/>',
+      '<path d="M-6-7h12v14H-6zM-3-2h6m-6 4h4"/>',
+      '<path d="M-7-2H7v4H-7zM-6 2v6H6V2M0-2V8M0-2c-8 0-5-9 0 0 5-9 8 0 0 0z"/>'
+    ];
+    const lines = rows.map(([key,value],i)=>{
+      const y = 97 + i*44;
+      return '<g class="tg-record-row" style="--row:'+i+'"><rect x="147" y="'+(y-21)+'" width="293" height="39" rx="3" fill="'+(i===2?'#dce8ff':'#f2f6fd')+'"/><circle cx="168" cy="'+(y-1)+'" r="13" fill="'+(i===2?blue:paper)+'"/>' +
+        '<g transform="translate(168 '+(y-1)+')" stroke="'+(i===2?paper:blue)+'" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="none">'+icons[i]+'</g>' +
+        '<text x="193" y="'+(y+4)+'" '+label+' font-size="13" fill="#485a72">'+key+'</text><text x="414" y="'+(y+4)+'" text-anchor="end" '+label+' font-size="16" fill="'+ink+'">'+value+'</text></g>';
+    }).join('');
+    return '<g transform="rotate(-5 286 146)"><rect x="106" y="47" width="319" height="198" rx="7" fill="#a7bde9" stroke="#657fa9" transform="rotate(-4 270 146)"/>' +
+      '<rect x="115" y="39" width="320" height="200" rx="7" fill="#d5e0f7" stroke="#8ca0c4"/></g>' +
+      '<rect x="126" y="32" width="331" height="206" rx="7" fill="'+paper+'" stroke="'+ink+'" stroke-width="2.2"/>' +
+      '<path d="M132 32h319q6 0 6 6v27H126V38q0-6 6-6Z" fill="'+ink+'"/><circle cx="143" cy="49" r="3.5" fill="#81a2ff"/><text x="155" y="53" '+label+' font-size="12" fill="white">참여 기록 예시</text><text x="439" y="53" text-anchor="end" '+mono+' font-size="12" fill="#c3d4ff">'+code+'</text>' +
+      lines +
+      '<g transform="translate(431 212)"><circle r="28" fill="'+blue+'" stroke="'+paper+'" stroke-width="3"/><path d="M0-12v15m-7-6 7 7 7-7m-17 8v5h20V5" fill="none" stroke="white" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></g>';
+  }
+
+  function illustration(i) {
+    const art=[scanArt,surveyArt,drawArt,recordsArt][i]();
+    const defs=i===0?'<defs><linearGradient id="tg-monitor-screen" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#13234b"/><stop offset="1" stop-color="#314e91"/></linearGradient></defs>':'';
+    return '<svg viewBox="35 1 500 280" aria-hidden="true" focusable="false" class="tg-illustration">'+defs+art+'</svg>';
+  }
+
+  window.turnProgramGuide = () => {
+    const titles = steps.map((step,i) => '<li><button type="button" data-guide-go="'+i+'" aria-label="'+(i+1)+'단계, '+step.name+'" aria-controls="tg-page-'+(i+1)+'"><span class="tg-nav-index">0'+(i+1)+'</span><span class="tg-nav-name">'+step.name+'</span><span class="tg-nav-short" aria-hidden="true">'+step.short+'</span><i aria-hidden="true">↗</i></button></li>').join('');
+    const panels = steps.map((step,i) => '<article class="tg-page tg-page-'+(i+1)+'" data-guide-page="'+i+'" id="tg-page-'+(i+1)+'" aria-labelledby="tg-heading-'+(i+1)+'"><div class="tg-visual">'+illustration(i)+'</div><div class="tg-description"><p class="tg-step-label">0'+(i+1)+' / 04</p><h3 id="tg-heading-'+(i+1)+'">'+step.title+'</h3><p>'+step.description+'</p></div></article>').join('');
+    return '<section class="tg-guide" data-turn-guide aria-labelledby="tg-title"><div class="tg-layout"><div class="tg-intro"><p class="sp-label">현장 이용 방법</p><h2 id="tg-title">참여는 휴대폰에서,<br> 추첨은 현장 화면에서.</h2><nav aria-label="현장 이용 단계" class="tg-nav"><ol>'+titles+'</ol></nav></div><div class="tg-pages">'+panels+'</div></div></section>';
+  };
+
+  window.mountProgramGuide = (root=document) => {
+    const guide=root.matches?.('[data-turn-guide]')?root:root.querySelector('[data-turn-guide]');
+    if (!guide) return () => {};
+    const pages=[...guide.querySelectorAll('[data-guide-page]')];
+    const controls=[...guide.querySelectorAll('[data-guide-go]')];
+    const layout=guide.querySelector('.tg-layout');
+    const bar=document.querySelector('.site-bar');
+    const pagerSize=window.matchMedia('(min-width: 900px) and (min-height: 650px), (min-width: 360px) and (max-width: 899px) and (min-height: 640px) and (orientation: portrait)');
+    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+    let selected=-1;
+    let raf=0;
+    let topOffset=0;
+    let panel=1;
+    let paged=false;
+    let needsLayout=false;
+
+    function select(index,force=false) {
+      if (selected===index && !force) return;
+      selected=index;
+      guide.dataset.guideActive=String(index);
+      pages.forEach((page,i)=>{
+        page.classList.toggle('tg-current',i===index);
+        if(paged && i!==index) page.setAttribute('aria-hidden','true');
+        else page.removeAttribute('aria-hidden');
+      });
+      controls.forEach((button,i)=>{
+        if(i===index) button.setAttribute('aria-current','step');
+        else button.removeAttribute('aria-current');
+      });
+    }
+
+    function measure() {
+      topOffset=bar ? bar.getBoundingClientRect().height : 0;
+      const available=Math.max(1,window.innerHeight-topOffset);
+      const quiet=reduced.matches || document.documentElement.classList.contains('motion-off');
+      paged=pagerSize.matches && available>=540 && !quiet;
+      guide.style.setProperty('--tg-panel',available+'px');
+      guide.style.setProperty('--tg-top',topOffset+'px');
+      guide.dataset.guideMode=paged?'paged':'flow';
+      // Revert to a readable document if zoom or user fonts exceed the stage.
+      if (paged && (layout.scrollHeight>available+2 || pages.some(page=>page.scrollHeight>page.clientHeight+2))) {
+        paged=false;
+        guide.dataset.guideMode='flow';
+      }
+      panel=available;
+      selected=-1;
+    }
+
+    function update() {
+      raf=0;
+      if(needsLayout){needsLayout=false;measure();}
+      let next=0;
+      if(paged){
+        const passed=(topOffset-guide.getBoundingClientRect().top)/panel;
+        next=Math.floor(Math.max(0,passed)+.18);
+      }else{
+        const line=topOffset+(window.innerHeight-topOffset)*.46;
+        pages.forEach((page,i)=>{if(page.getBoundingClientRect().top<=line)next=i;});
+      }
+      select(Math.min(steps.length-1,next));
+    }
+
+    function schedule(){if(!raf)raf=window.requestAnimationFrame(update);}
+    function resize(){needsLayout=true;schedule();}
+    function jump(event){
+      const button=event.target.closest('[data-guide-go]');
+      if(!button||!guide.contains(button))return;
+      const i=Number(button.dataset.guideGo);
+      const pageTop=paged?guide.getBoundingClientRect().top+i*panel:pages[i].getBoundingClientRect().top;
+      window.scrollTo({top:window.scrollY+pageTop-topOffset,behavior:'instant'});
+      update();
+    }
+
+    guide.setAttribute('data-guide-ready','');
+    guide.addEventListener('click',jump);
+    window.addEventListener('scroll',schedule,{passive:true});
+    window.addEventListener('resize',resize,{passive:true});
+    window.addEventListener('turnmotionchange',resize);
+    pagerSize.addEventListener('change',resize);
+    reduced.addEventListener('change',resize);
+    let disposed=false;
+    document.fonts?.ready.then(()=>{if(!disposed)resize();});
+    measure();update();
+    return ()=>{
+      disposed=true;
+      if(raf)window.cancelAnimationFrame(raf);
+      guide.removeEventListener('click',jump);
+      window.removeEventListener('scroll',schedule);
+      window.removeEventListener('resize',resize);
+      window.removeEventListener('turnmotionchange',resize);
+      pagerSize.removeEventListener('change',resize);
+      reduced.removeEventListener('change',resize);
+      guide.removeAttribute('data-guide-ready');
+      guide.removeAttribute('data-guide-mode');
+      guide.removeAttribute('data-guide-active');
+      pages.forEach(page=>{page.removeAttribute('aria-hidden');page.classList.remove('tg-current');});
+      controls.forEach(button=>button.removeAttribute('aria-current'));
+    };
+  };
+})();
+
+(function () {
+  'use strict';
+
+  const sessions = new WeakMap();
+  const rotation = degrees => 'rotate(' + degrees + 'deg)';
+
+  window.disposeProgramDemo = page => sessions.get(page)?.(true);
+
+  window.openProgramDemo = function (page, prizes, onResult) {
+    const dialog = page?.querySelector('dialog.sp-dialog');
+    if (!dialog || dialog.open || !prizes?.length) return;
+    window.disposeProgramDemo(page);
+    const body = dialog.querySelector('.sp-dialog-body');
+    const panel = document.createElement('div');
+    panel.className = 'beta-content';
+    panel.innerHTML = `
+      <header class="beta-header"><h2 id="sp-dlg-title">룰렛 베타 체험</h2></header>
+      <div class="beta-layout">
+        <div class="beta-stage"><div class="beta-wheel-mount">
+          ${window.turnPrizeWheel()}
+          <button type="button" class="beta-wheel-target" data-beta-wheel aria-label="룰렛판을 눌러 돌리기"></button>
+        </div></div>
+        <section class="beta-prizes" aria-labelledby="beta-prizes-heading">
+          <h3 id="beta-prizes-heading">샘플 경품</h3>
+          <ol class="beta-list"></ol>
+          <p class="beta-result" data-beta-result role="status" aria-live="polite" aria-atomic="true">룰렛을 돌려 경품을 뽑아 보세요.</p>
+          <button type="button" class="sp-pill beta-spin" data-beta-spin>
+            <span data-beta-spin-label>룰렛 돌리기</span><span aria-hidden="true">↻</span>
+          </button>
+        </section>
+      </div>`;
+    body.replaceChildren(panel);
+    dialog.classList.add('sp-beta-dialog');
+    const disc = panel.querySelector('[data-sp-rotor]');
+    const sectorPaths = disc.querySelectorAll('svg > path');
+    const list = panel.querySelector('.beta-list');
+    const rows = prizes.map((name, index) => {
+      const row = document.createElement('li');
+      row.setAttribute('data-beta-prize', String(index));
+      row.style.setProperty('--beta-swatch', sectorPaths[index]?.getAttribute('fill') || '#e4eaff');
+      const label = document.createElement('span');
+      label.textContent = name;
+      row.appendChild(label);
+      list.appendChild(row);
+      return row;
+    });
+    window.mountButtonFills?.(panel);
+    const button = panel.querySelector('[data-beta-spin]');
+    const wheelButton = panel.querySelector('[data-beta-wheel]');
+    const result = panel.querySelector('[data-beta-result]');
+    const labels = button.querySelectorAll('[data-beta-spin-label]');
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let restingAngle = 0, pending = null, active = true;
+    const quiet = () => media.matches || document.documentElement.classList.contains('motion-off');
+
+    function setBusy(busy, caption) {
+      button.disabled = wheelButton.disabled = busy;
+      for (const label of labels) label.textContent = caption;
+    }
+    function stopAnimation(job) {
+      if (!job?.animation) return;
+      job.animation.onfinish = null;
+      job.animation.cancel();
+    }
+    function finish(job) {
+      if (!active || !dialog.open || pending !== job) return;
+      pending = null;
+      restingAngle = job.stop % 360;
+      disc.style.transform = rotation(restingAngle);
+      stopAnimation(job);
+      rows[job.index].setAttribute('data-beta-winner', '');
+      result.textContent = prizes[job.index] + ' 당첨!';
+      result.setAttribute('data-has-result', '');
+      setBusy(false, '다시 돌리기');
+      if (document.activeElement === dialog || document.activeElement === document.body) {
+        button.focus({ preventScroll: true });
+      }
+      onResult?.(prizes[job.index]);
+    }
+    function sync() {
+      if (!pending) return;
+      if (quiet()) finish(pending);
+      else if (document.hidden) pending.animation?.pause();
+      else pending.animation?.play();
+    }
+    function spin() {
+      if (!active || !dialog.open || pending) return;
+      const index = Math.floor(Math.random() * prizes.length);
+      // Sector zero is at twelve o'clock; sectors progress clockwise beneath the fixed pointer.
+      const destination = (360 - index * 360 / prizes.length) % 360;
+      const stop = restingAngle + 1080 + (destination - restingAngle + 360) % 360;
+      const job = { index, stop, animation: null };
+      pending = job;
+      for (const row of rows) row.removeAttribute('data-beta-winner');
+      result.removeAttribute('data-has-result');
+      result.textContent = '룰렛이 돌아가고 있어요.';
+      setBusy(true, '돌리는 중');
+      disc.style.transform = rotation(stop);
+      if (quiet() || !disc.animate) { finish(job); return; }
+      job.animation = disc.animate([{ transform: rotation(restingAngle) }, { transform: rotation(stop) }],
+        { duration: 3000, easing: 'cubic-bezier(.16,.52,.16,1)' });
+      job.animation.onfinish = () => finish(job);
+      sync();
+    }
+    function close() { if (!dialog.open) dispose(false); }
+    function dispose(closeDialog) {
+      if (!active) return;
+      active = false;
+      const job = pending;
+      pending = null;
+      stopAnimation(job);
+      sessions.delete(page);
+      button.removeEventListener('click', spin);
+      wheelButton.removeEventListener('click', spin);
+      dialog.removeEventListener('close', close);
+      document.removeEventListener('visibilitychange', sync);
+      window.removeEventListener('turnmotionchange', sync);
+      media.removeEventListener?.('change', sync);
+      if (closeDialog && dialog.open) dialog.close();
+      dialog.classList.remove('sp-beta-dialog');
+      panel.remove();
+    }
+    sessions.set(page, dispose);
+    button.addEventListener('click', spin);
+    wheelButton.addEventListener('click', spin);
+    dialog.addEventListener('close', close);
+    document.addEventListener('visibilitychange', sync);
+    window.addEventListener('turnmotionchange', sync);
+    media.addEventListener?.('change', sync);
+    dialog.showModal();
+    button.focus({ preventScroll: true });
+  };
+})();
+
+(() => {
   const people = [
     { name:'서윤', job:'행사 MC', area:'서울·경기', tags:['기업 행사','신제품 론칭','전시·박람회'], desc:'신제품의 첫 공개부터 기업 행사까지, 브랜드의 이야기를 관객에게 전하는 진행.', image:window.epAssets.portrait1 },
     { name:'하윤', job:'브랜드 프로모터', area:'서울·경기', tags:['팝업스토어','제품 체험','고객 응대'], desc:'제품 체험과 방문객 응대를 맡아 현장에서 자연스러운 참여를 이끄는 운영.', image:window.epAssets.portrait2 },
@@ -1153,17 +1696,11 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
   ];
   const arrow = '<span aria-hidden="true">↗</span>';
   const direction = '<span aria-hidden="true">→</span>';
-  const steps = [
-    ['현장 QR 스캔','방문객이 행사장에 비치된 QR을 자신의 휴대폰으로 스캔합니다.'],
-    ['설문과 응모권','설문 작성을 마치면 이번 추첨에 사용할 응모권 번호가 발급됩니다.'],
-    ['현장 룰렛 참여','모니터에 띄운 룰렛에 번호를 입력해 추첨합니다. 사용한 번호는 다시 쓸 수 없습니다.'],
-    ['참여 결과 확인','고객 정보와 설문 응답, 당첨 경품을 참여자별로 연결해 확인합니다.']
-  ];
   const wins = ['기프트 카드','커피 쿠폰','스티커 팩','텀블러','에코백','미니 노트'];
   let requestContext = '';
   let rentalSelection = new Map();
-  let serial = 0;
-  const run = { ticket:null, used:true, answer:'', won:'', records:[], rotation:0, spinning:false };
+  let demoDrawCount = 0;
+  const demoRecords = [];
   const sampleRows = [['샘플 A','제품 체험','커피 쿠폰'],['샘플 B','브랜드 소식','텀블러']];
   const wheelSVG = () => {
     const R=145, C=155;
@@ -1178,15 +1715,8 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
     }).join('');
     return '<svg viewBox="0 0 310 310" aria-hidden="true"><circle cx="155" cy="155" r="154" fill="#0b1020"/>'+parts+'<circle cx="155" cy="155" r="141" fill="none" stroke="#0b1020" stroke-opacity=".24" stroke-width="1"/>'+Array.from({length:36},(_,i)=>{const [x,y]=pt(149.6,i*10);return '<circle cx="'+x+'" cy="'+y+'" r="1.2" fill="#ffffff"/>'}).join('')+'</svg>';
   };
-  const stepIcons=[
-    '<path d="M2 8V2h6M16 2h6v6M22 16v6h-6M8 22H2v-6M6 6h3v3H6zM15 6h3v3h-3zM6 15h3v3H6zM14 14h2v2h3v3h-4"/>',
-    '<path d="M4 6h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4zM14 7v2m0 2v2m0 2v2"/>',
-    '<circle cx="12" cy="12" r="9"/><path d="M12 3v9l7 5m-7-5-7 5m7-5 8-4m-8 4L4 8"/>',
-    '<path d="M3 4h18v16H3zM3 9h18M8 9v11M11 13h6m-6 3h4"/>'
-  ];
   const turnPrizeWheel = () => '<div class="sp-wheel-wrap"><div class="sp-wheel-disc" data-sp-rotor>'+wheelSVG()+'</div><div class="sp-hub" aria-hidden="true"></div><i class="sp-pointer" aria-hidden="true"></i></div>';
   window.turnPrizeWheel = turnPrizeWheel;
-  const icon = (n) => '<svg class="sp-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+stepIcons[n]+'</svg>';
   const shell = (key,inside) => '<article class="subpage sp-'+key+'">'+inside+'<dialog class="sp-dialog" aria-labelledby="sp-dlg-title"><button type="button" class="sp-close" aria-label="닫기" data-sp-close>×</button><div class="sp-dialog-body"></div></dialog></article>';
   const program = () => shell('program', `
     <header class="sp-draw-hero" data-sp-stage>
@@ -1197,24 +1727,18 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
         </h1>
         <h2>행사장 모니터가 룰렛이 됩니다.</h2>
         <p class="sp-lead">사용 중인 모니터에 웹 룰렛을 띄우세요. 전용 추첨 장비 없이 설문부터 경품 추첨까지 직접 진행합니다.</p>
-        <div class="sp-actions"><button class="sp-pill" data-sp-demo>참여 흐름 체험 ${direction}</button><button class="sp-text-btn" data-sp-jump="sp-price">대여 요금 ↓</button></div>
+        <div class="sp-actions"><button class="sp-pill" type="button" data-sp-demo aria-haspopup="dialog">룰렛 돌려보기 ${direction}</button><button class="sp-text-btn" data-sp-jump="sp-price">대여 요금 ↓</button></div>
       </div>
       <div class="sp-wheel-stage" data-sp-wheel-mode="preview">
         <div class="sp-stage-top"><span>TURN OUT / ROULETTE</span></div>
         ${turnPrizeWheel()}
-        <div class="sp-stage-foot"><span class="sp-live-dot"></span><span data-sp-wheel-status aria-live="polite">샘플 룰렛 · 추첨 대기</span></div>
+        <div class="sp-stage-foot"><span class="sp-live-dot"></span><span>샘플 룰렛</span></div>
       </div>
     </header>
-    <section class="sp-band sp-process" data-sp-stage>
-      <div class="sp-section-heading sp-sticky"><p class="sp-label">현장 이용 방법</p><h2>참여는 휴대폰에서,<br>추첨은 현장 화면에서.</h2>
-        <p>행사 담당자는 웹 브라우저를 실행할 기기와 모니터를 연결하고 QR을 비치합니다. 방문객은 자신의 휴대폰으로 설문에 참여합니다.</p>
-        <div class="sp-step-progress" aria-hidden="true"><b data-sp-active>01</b><span>/ 04</span></div>
-      </div>
-      <ol class="sp-step-list">${steps.map((s,i)=>`<li data-sp-step><span class="sp-step-no">0${i+1}</span><div>${icon(i)}<h3>${s[0]}</h3><p>${s[1]}</p></div></li>`).join('')}</ol>
-    </section>
+    ${window.turnProgramGuide()}
     <section class="sp-band sp-data" data-sp-stage>
       <div class="sp-section-heading"><p class="sp-label">행사 데이터</p><h2>누가 어떤 경품을<br>받았는지, 한눈에.</h2><p>참여자 정보, 설문 응답과 당첨 경품을 한 건으로 저장합니다. 행사 후 참여 기록을 내려받아 경품 발송과 결과 정리에 활용하세요.</p></div>
-      <div class="sp-ledger"><div class="sp-ledger-h"><h3>참여 기록</h3><span>샘플 데이터</span></div><table><thead><tr><th>참여자</th><th>설문 응답</th><th>당첨 경품</th></tr></thead><tbody data-sp-records></tbody></table><p>이 페이지에서 추첨을 체험하면 결과가 표에 추가됩니다.</p></div>
+      <div class="sp-ledger"><div class="sp-ledger-h"><h3>참여 기록</h3><span>샘플 데이터</span></div><table><thead><tr><th>참여자</th><th>설문 응답</th><th>당첨 경품</th></tr></thead><tbody data-sp-records></tbody></table><p>룰렛을 돌려보면 체험 결과가 이 표에 추가돼요.</p></div>
     </section>
     <section class="sp-price" id="sp-price" data-sp-stage><div><p class="sp-label">프로그램 대여 요금</p><h2>설문 연동 룰렛</h2><p>설문 구성 · 룰렛 세팅 · 응모권 발급<br>참여 결과 관리 및 DB 다운로드</p></div>
       <div><strong>49,000<span>원</span></strong><small>기존 사이트 기준 예시 요금 · 최종 대여 조건은 상담 시 안내</small><a class="sp-pill sp-invert" href="#agency" data-sp-request="이벤트 프로그램">프로그램 대여 문의 ${arrow}</a></div>
@@ -1258,7 +1782,7 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
   }
   function renderRecords(page){
     const el=page.querySelector('[data-sp-records]');
-    if(el) el.innerHTML=[...run.records,...sampleRows].slice(0,5).map(row=>'<tr>'+row.map(col=>'<td>'+col+'</td>').join('')+'</tr>').join('');
+    if(el) el.innerHTML=[...demoRecords,...sampleRows].slice(0,5).map(row=>'<tr>'+row.map(col=>'<td>'+col+'</td>').join('')+'</tr>').join('');
   }
   function paintDirectory(page,key,filter) {
     if(key==='people'){
@@ -1287,109 +1811,31 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
       page.querySelector('[data-sp-rent-inquire]').disabled=!entries.length;
     }
   }
-  function wheelDemo(page) {
-    if(run.spinning) return;
-    if(run.ticket&&!run.used){showTicket(page);return;}
-    showDialog(page,'<p class="sp-label">모바일 설문 미리보기</p><h2 id="sp-dlg-title">어떤 소식이<br>궁금한가요?</h2><p>현장에서 QR을 스캔한 다음 보게 되는 설문의 예시입니다. 샘플 응답을 하나 골라 응모권을 받아보세요.</p><form data-sp-survey><fieldset class="sp-radios"><legend>관심 분야</legend>'+['제품 체험','브랜드 소식','구매 혜택'].map((s,i)=>'<label><input type="radio" name="interest" value="'+s+'" '+(i===0?'checked':'')+'>'+s+'</label>').join('')+'</fieldset><button class="sp-pill">응모권 받기 '+direction+'</button></form>');
-  }
-  function showTicket(page){
-    showDialog(page,'<p class="sp-label">현장 룰렛 미리보기</p><h2 id="sp-dlg-title">응모권이 도착했어요.</h2><div class="sp-ticket"><small>나의 일회용 응모권</small><b>'+run.ticket+'</b></div><p>현장에서는 휴대폰에 뜬 번호를 룰렛 화면에 입력합니다. 아래에서 같은 방식으로 체험해 보세요.</p><form data-sp-enter><label>응모권 번호<input name="code" autocomplete="off" autocapitalize="characters" maxlength="12" required placeholder="위의 응모권 번호 입력"></label><p class="sp-error" role="alert"></p><button class="sp-pill">룰렛 돌리기 '+direction+'</button></form>');
-  }
-  const programWheels = new WeakMap();
   function mountProgramWheel(page, stage, media) {
-    const disc = stage.querySelector('[data-sp-rotor]');
     const dialog = page.querySelector('.sp-dialog');
-    let inView = true, drawing = null, onResult = null;
-    stage.style.setProperty('--sp-wheel-start', (run.rotation % 360) + 'deg');
-    stage.dataset.spWheelMode = 'preview';
-    const quiet = () => media.matches || document.documentElement.classList.contains('motion-off');
-    function settle() {
-      const finish = onResult;
-      onResult = null;
-      if (drawing) {
-        drawing.onfinish = null;
-        drawing.cancel();
-        drawing = null;
-      }
-      stage.dataset.spWheelMode = 'result';
-      finish?.();
-    }
+    let inView = true;
     function sync() {
-      const offscreen = !inView || document.hidden;
-      stage.toggleAttribute('data-sp-wheel-paused', offscreen || quiet() || dialog.open);
-      if (!drawing) return;
-      if (quiet()) settle();
-      else if (offscreen) drawing.pause();
-      else drawing.play();
-    }
-    function takeOver() {
-      // Read the live CSS animation before removing it. Parent perspective never rotates this axis.
-      const matrix = window.getComputedStyle(disc).transform.match(/^matrix(?:3d)?\(([^)]+)\)$/);
-      const [a, b] = matrix ? matrix[1].split(',', 2).map(Number) : [1, 0];
-      const start = matrix ? (Math.atan2(b, a) * 180 / Math.PI + 360) % 360 : run.rotation % 360;
-      stage.dataset.spWheelMode = 'draw';
-      return start;
-    }
-    function spin(from, to, finish) {
-      onResult = finish;
-      if (quiet() || !disc.animate) { settle(); return; }
-      if (!inView && !document.hidden) stage.scrollIntoView({ block: 'center', behavior: 'instant' });
-      drawing = disc.animate([{ transform: 'rotate(' + from + 'deg)' }, { transform: 'rotate(' + to + 'deg)' }],
-        { duration: 2500, easing: 'cubic-bezier(.19,.56,.18,1)' });
-      drawing.onfinish = settle;
-      sync();
+      const quiet = media.matches || document.documentElement.classList.contains('motion-off');
+      stage.toggleAttribute('data-sp-wheel-paused', !inView || document.hidden || quiet || dialog.open);
     }
     const observer = typeof IntersectionObserver === 'function' ? new IntersectionObserver(entries => {
       inView = entries[0]?.isIntersecting ?? true;
       sync();
     }) : null;
     observer?.observe(stage);
+    const dialogObserver = new MutationObserver(sync);
+    dialogObserver.observe(dialog, { attributes:true, attributeFilter:['open'] });
     document.addEventListener('visibilitychange', sync);
     window.addEventListener('turnmotionchange', sync);
     media.addEventListener?.('change', sync);
-    dialog.addEventListener('close', sync);
     sync();
-    const manage = { sync, takeOver, spin };
-    programWheels.set(page, manage);
     return () => {
-      programWheels.delete(page);
       observer?.disconnect();
+      dialogObserver.disconnect();
       document.removeEventListener('visibilitychange', sync);
       window.removeEventListener('turnmotionchange', sync);
       media.removeEventListener?.('change', sync);
-      dialog.removeEventListener('close', sync);
-      if (onResult) run.spinning = false;
-      onResult = null;
-      if (drawing) { drawing.onfinish = null; drawing.cancel(); drawing = null; }
-      delete stage.dataset.spWheelMode;
-      stage.removeAttribute('data-sp-wheel-paused');
     };
-  }
-  function draw(page){
-    run.used=true;run.spinning=true;
-    const selected=Math.floor(Math.random()*wins.length);
-    const landing=(360-selected*60)%360;
-    const wheel = programWheels.get(page);
-    const start = wheel ? wheel.takeOver() : run.rotation;
-    if (!wheel) delete page.querySelector('.sp-wheel-stage').dataset.spWheelMode;
-    run.rotation = (Math.ceil((start - landing) / 360) + 4) * 360 + landing;
-    run.won=wins[selected];run.records.unshift(['체험 '+serial,run.answer,run.won]);
-    page.querySelector('dialog').close();
-    const rotor=page.querySelector('[data-sp-rotor]');
-    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('motion-off');
-    rotor.style.transform='rotate('+run.rotation+'deg)';
-    page.querySelector('[data-sp-wheel-status]').textContent='미리보기 · 추첨 중';
-    page.querySelector('[data-sp-demo]').disabled=true;
-    const finish = () => {
-      if(!page.isConnected) return;
-      run.spinning=false;
-      page.querySelector('[data-sp-demo]').disabled=false;
-      page.querySelector('[data-sp-wheel-status]').textContent='미리보기 결과 · '+run.won+' 당첨';
-      renderRecords(page);
-      showDialog(page,'<p class="sp-label">샘플 추첨 결과</p><h2 id="sp-dlg-title">'+run.won+'<br>당첨!</h2><p>설문 응답과 추첨 결과가 참여 기록에 함께 추가됐습니다. 사용한 응모권 '+run.ticket+'은 다시 쓸 수 없습니다.</p><button class="sp-pill" data-sp-show-record>참여 기록 확인 '+direction+'</button>');
-    };
-    if (wheel) wheel.spin(start, run.rotation, finish);
-    else window.setTimeout(finish,reduced?150:2600);
   }
   function escapeText(input) {
     return String(input||'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -1400,11 +1846,7 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
     page.dataset.bound='1';
     let currentFilter='전체';
     const dlg=page.querySelector('.sp-dialog');
-    if(key==='program'){
-      renderRecords(page);
-      page.querySelector('[data-sp-rotor]').style.transform='rotate('+run.rotation+'deg)';
-      if(run.spinning) run.spinning=false;
-    }
+    if(key==='program') renderRecords(page);
     if(key==='people'||key==='rental') paintDirectory(page,key,currentFilter);
     if(key==='agency'&&requestContext){
       const [service,...detail]=requestContext.split('|');
@@ -1422,9 +1864,15 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
       const b=event.target.closest('button,a');
       if(!b) return;
       if(b.hasAttribute('data-sp-close')){dlg.close();return;}
-      if(b.hasAttribute('data-sp-demo')){wheelDemo(page);programWheels.get(page)?.sync();return;}
+      if(b.hasAttribute('data-sp-demo')){
+        window.openProgramDemo(page, wins, prize => {
+          demoRecords.unshift(['체험 '+(++demoDrawCount), '체험 · 설문 생략', prize]);
+          if(demoRecords.length>5) demoRecords.pop();
+          renderRecords(page);
+        });
+        return;
+      }
       if(b.hasAttribute('data-sp-jump')){page.querySelector('#'+b.dataset.spJump)?.scrollIntoView({block:'start'});return;}
-      if(b.hasAttribute('data-sp-show-record')){dlg.close();page.querySelector('.sp-ledger').scrollIntoView({block:'center'});return;}
       if(b.hasAttribute('data-sp-request')){requestContext=b.dataset.spRequest; if(dlg.open)dlg.close(); return;}
       if(b.hasAttribute('data-sp-filter')){
         currentFilter=b.dataset.spFilter;
@@ -1452,13 +1900,7 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
     page.addEventListener('submit',e=>{
       e.preventDefault();
       const f=e.target, fields=new FormData(f);
-      if(f.matches('[data-sp-survey]')){
-        serial++;run.ticket='TO-'+String(serial).padStart(3,'0');run.used=false;run.answer=fields.get('interest');
-        showTicket(page);
-      }else if(f.matches('[data-sp-enter]')){
-        if(String(fields.get('code')).trim().toUpperCase()!==run.ticket||run.used){f.querySelector('.sp-error').textContent='발급된 일회용 응모권 번호를 확인해 주세요.';return;}
-        draw(page);
-      }else if(f.matches('[data-sp-form]')){
+      if(f.matches('[data-sp-form]')){
         showDialog(page,'<p class="sp-label">문의서 미리보기</p><h2 id="sp-dlg-title">작성 내용을<br>확인하세요.</h2><dl class="sp-review">'+[['문의 분야','service'],['행사명','title'],['희망 일정','date'],['예상 인원','size'],['행사 장소','place'],['예산·요청 사항','description']].filter(([,k])=>fields.get(k)).map(([label,k])=>'<div><dt>'+label+'</dt><dd>'+escapeText(fields.get(k))+(k==='size'?'명':'')+'</dd></div>').join('')+'</dl><p>작성 체험용으로, 입력한 내용을 저장하거나 전송하지 않습니다.</p><button class="sp-pill" data-sp-close>돌아가기 '+direction+'</button>');
       }
     });
@@ -1467,15 +1909,13 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
     const page = root.matches?.('.subpage') ? root : root.querySelector('.subpage');
     if (!page) return () => {};
     const stages = Array.from(page.querySelectorAll('[data-sp-stage]'));
-    const steps = Array.from(page.querySelectorAll('[data-sp-step]'));
-    const counter = page.querySelector('[data-sp-active]');
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
     const isProgram = page.matches?.('.sp-program');
     const wheelStage = isProgram ? page.querySelector('.sp-wheel-stage') : null;
     const releaseWheel = wheelStage ? mountProgramWheel(page, wheelStage, media) : null;
     const releaseTitle = isProgram ? window.mountDrawTitle?.(root) : null;
     let raf = 0;
-    let active = -1;
+    const releaseGuide = isProgram ? window.mountProgramGuide(page) : null;
     const limit = value => Math.max(0, Math.min(1, value));
     const update = () => {
       raf = 0;
@@ -1488,24 +1928,12 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
         const enter = quiet ? 1 : limit((height * .80 - top) / (height * .75));
         return [stage, exit.toFixed(3), enter.toFixed(3)];
       });
-      let next = 0;
-      if (steps.length) {
-        steps.forEach((step, i) => {
-          if (step.getBoundingClientRect().top < height * .51) next = i;
-        });
-      }
       stageValues.forEach(([stage, exit, enter]) => {
         if (stage.style.getPropertyValue('--leave') !== exit) stage.style.setProperty('--leave', exit);
         if (stage.style.getPropertyValue('--open') !== enter) stage.style.setProperty('--open', enter);
       });
       if (quiet) page.setAttribute('data-sp-quiet', '');
       else page.removeAttribute('data-sp-quiet');
-      if (steps.length && next !== active) {
-        if (active >= 0) steps[active].removeAttribute('data-current');
-        steps[next].setAttribute('data-current', '');
-        if (counter) counter.textContent = String(next + 1).padStart(2, '0');
-        active = next;
-      }
     };
     const schedule = () => { if (!raf) raf = window.requestAnimationFrame(update); };
     const observer = new MutationObserver(schedule);
@@ -1515,6 +1943,8 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
     media.addEventListener('change', schedule);
     update();
     return () => {
+      if (isProgram) window.disposeProgramDemo(page);
+      releaseGuide?.();
       releaseWheel?.();
       releaseTitle?.();
       if (raf) window.cancelAnimationFrame(raf);
@@ -1528,19 +1958,13 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 </script><script>(function () {
   'use strict';
 
-  const lifetime = 640;
-  const lengthLimit = 370;
-  const strokeGap = 220;
+  const lifetime = 225;
+  const lengthLimit = 76;
+  const strokeGap = 130;
   const passiveCapture = { passive: true, capture: true };
   const ribbons = [
-    { side: -1, color: '#839ffa', width: 5.5, opacity: 0.13 },
-    { side: 1, color: '#b9d9ff', width: 5.0, opacity: 0.14 },
-    { side: -1.22, color: '#678dff', width: 0.8, opacity: 0.60 },
-    { side: 1.22, color: '#84abff', width: 0.9, opacity: 0.75 },
-    { side: -1, color: '#345ad9', width: 2.0, opacity: 0.80 },
-    { side: 1, color: '#4567da', width: 2.1, opacity: 0.76 },
-    { side: -0.89, color: '#deefff', width: 0.9, opacity: 0.90 },
-    { side: 0.88, color: '#f2faff', width: 1.1, opacity: 0.90 }
+    { side: -1, color: '#607c98', width: 1.05, opacity: 0.22 },
+    { side: 1, color: '#99adbf', width: 0.8, opacity: 0.10 }
   ];
 
   window.mountHomeWake = function mountHomeWake(main) {
@@ -1554,7 +1978,7 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
     if (!ctx) return () => {};
     main.appendChild(canvas);
 
-    let ripples = [], active = null, raf = 0, enabled = false, disposed = false;
+    let active = null, raf = 0, enabled = false, disposed = false;
     const pressed = new Set();
     let width = 0, height = 0, pixelRatio = 1;
     const subscriptions = [];
@@ -1571,7 +1995,7 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
       ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
     }
     function reset() {
-      active = null; ripples = [];
+      active = null;
       cancelAnimationFrame(raf); raf = 0;
       if (!canvas.hidden) ctx.clearRect(0, 0, width, height);
       canvas.hidden = true;
@@ -1589,15 +2013,14 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
       const fraction = Math.min(1, 12 / (Math.hypot(dx, dy) || 1));
       const x = e.clientX - dx * fraction, y = e.clientY - dy * fraction;
       active = { id: e.pointerId, lastX: x, lastY: y, lastT: t, distance: 0,
-        lastRing: 0, curlSide: -1, points: [{ x, y, t, s: 0 }] };
+        points: [{ x, y, t, s: 0 }] };
     }
     function addPoint(stroke, x, y, t) {
       const dx = x - stroke.lastX, dy = y - stroke.lastY;
       const distance = Math.hypot(dx, dy);
       if (distance < 2.8) return;
       // Fill longer segments independently of the pointer's reporting rate.
-      const divisions = Math.min(72, Math.ceil(distance / 9));
-      const angle = Math.atan2(dy, dx);
+      const divisions = Math.min(72, Math.ceil(distance / 6));
       const fromT = Math.max(stroke.lastT, t - 40);
       for (let i = 1; i <= divisions; i++) {
         const f = i / divisions;
@@ -1605,12 +2028,6 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
           t: fromT + (t - fromT) * f, s: stroke.distance + distance * f });
       }
       stroke.distance += distance;
-      if (stroke.distance - stroke.lastRing > 88) {
-        ripples.push({ x, y, t, angle, curlSide: stroke.curlSide });
-        stroke.curlSide *= -1;
-        stroke.lastRing = stroke.distance;
-        if (ripples.length > 10) ripples.shift();
-      }
       stroke.lastX = x; stroke.lastY = y; stroke.lastT = t;
       if (stroke.points.length > 110) stroke.points.splice(0, stroke.points.length - 110);
     }
@@ -1645,10 +2062,9 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
         const vx = next.x - prev.x, vy = next.y - prev.y;
         const norm = Math.hypot(vx, vy) || 1;
         const distance = stroke.distance - p.s, age = Math.max(0, t - p.t) / lifetime;
-        const aperture = 1 - Math.exp(-distance / 68);
-        const spread = 1.5 + aperture * (9 + 17 * age + 2.8 * Math.sin(distance / 31 - age * 2.3));
-        const lengthFade = Math.min(1, (lengthLimit - distance) / 60);
-        const alpha = (1 - age) ** 1.65 * lengthFade * Math.min(1, Math.max(0, p.s / 16));
+        const spread = .65 + 1.65 * (1 - Math.exp(-distance / 26));
+        const lengthFade = 1 - distance / lengthLimit;
+        const alpha = (1 - age) ** 1.5 * lengthFade * Math.min(1, p.s / 12);
         output.push({ x: .25 * prev.x + .5 * p.x + .25 * next.x, y: .25 * prev.y + .5 * p.y + .25 * next.y,
           nx: -vy / norm * spread, ny: vx / norm * spread, alpha });
       }
@@ -1657,15 +2073,7 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
     function drawStroke(stroke, t) {
       const path = vertices(stroke, t);
       if (path.length < 2) return;
-      ctx.fillStyle = '#6894fc';
       ctx.lineCap = 'round';
-      // Translucent water between the edges. Each side catches a differently coloured highlight.
-      for (let i = 1; i < path.length; i++) {
-        const a = path[i - 1], b = path[i];
-        ctx.globalAlpha = .10 * (a.alpha + b.alpha) / 2;
-        ctx.beginPath(); ctx.moveTo(a.x - a.nx, a.y - a.ny); ctx.lineTo(b.x - b.nx, b.y - b.ny);
-        ctx.lineTo(b.x + b.nx, b.y + b.ny); ctx.lineTo(a.x + a.nx, a.y + a.ny); ctx.closePath(); ctx.fill();
-      }
       for (const ribbon of ribbons) {
         ctx.strokeStyle = ribbon.color; ctx.lineWidth = ribbon.width;
         for (let i = 1; i < path.length; i++) {
@@ -1676,24 +2084,6 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
         }
       }
     }
-    function drawRipple(ring, t) {
-      const progress = Math.max(0, (t - ring.t) / 480);
-      if (progress >= 1) return false;
-      const ease = 1 - (1 - progress) ** 2;
-      const radius = 3.4 + ease * 13;
-      const drift = (6 + 18 * ease) * ring.curlSide;
-      const cx = ring.x - Math.sin(ring.angle) * drift, cy = ring.y + Math.cos(ring.angle) * drift;
-      const from = ring.curlSide > 0 ? .35 : 3.8;
-      const to = from + 2.12;
-      ctx.lineWidth = 1.0;
-      for (const highlight of [false, true]) {
-        ctx.strokeStyle = highlight ? '#e5f6ff' : '#587ae8';
-        ctx.globalAlpha = (highlight ? .53 : .47) * (1 - progress) ** 1.35;
-        const r = radius + (highlight ? 1.3 : 0);
-        ctx.beginPath(); ctx.ellipse(cx, cy, r, r * .48, ring.angle, from, to); ctx.stroke();
-      }
-      return true;
-    }
     function paint(time) {
       raf = 0;
       if (!enabled || disposed) return;
@@ -1701,9 +2091,8 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
       canvas.hidden = false;
       ctx.clearRect(0, 0, width, height);
       if (active) drawStroke(active, time);
-      ripples = ripples.filter(ring => drawRipple(ring, time));
       ctx.globalAlpha = 1;
-      if (active?.points.length > 1 || ripples.length) schedule();
+      if (active?.points.length > 1) schedule();
       else canvas.hidden = true;
     }
     listen(main, 'pointermove', move, passiveCapture);
