@@ -53,7 +53,6 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 .result-sheet{width:57%;bottom:7%;right:0;opacity:var(--fin);transform:translateY(calc((1 - var(--fin))*34%)) rotate(calc((1 - var(--fin))*10deg));border:1px solid #dae3f9}.result-sheet>div:not(.sheet-kicker){display:flex;align-items:center;justify-content:space-between;gap:7px;padding:7% 0 2%;font-size:clamp(11px,1vw,18px)}.result-sheet>div>b{font-size:.8em;color:#50607a}.result-sheet>div>strong{color:var(--blue)}.j-meter{height:2px;background:#aebcdb36}.j-meter i{display:block;height:100%;width:100%;background:#a5b6ff;transform-origin:left;transform:scaleX(calc(.07 + var(--j)*.93))}
 .j-dwell{position:absolute;height:var(--read-hold);width:1px;bottom:0;pointer-events:none}
 .survey-sheet>strong>span{white-space:nowrap}
-/* The whole card moves from the compact index into its final slot. Labels stay with the photo. */
 .hp-gallery{background:#fff;color:var(--ink)}
 .gallery-pin{width:100%;max-width:1760px;margin:0 auto;padding:clamp(40px,6.2vw,100px) var(--shell-pad) clamp(35px,5.5vw,86px)}
 .g-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;padding:clamp(18px,2.4vw,36px) 0 clamp(30px,3.5vw,57px);border-top:1px solid var(--ink)}
@@ -65,17 +64,8 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 .g-link{padding:8px 0;border-bottom:1px solid #131d33;font-size:13px;gap:14px;white-space:nowrap}
 .visual-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,2.7vw,43px) clamp(12px,1.25vw,22px)}
 .visual-grid:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
-.gl-item{
-  --compact:1;--shrink:.33;--from-y:17%;
-  display:block;min-width:0;color:var(--ink);transform-origin:center;
-  transform:translate(calc(var(--from-x) * var(--compact)),calc(var(--from-y) * var(--compact))) scale(calc(1 - var(--shrink) * var(--compact)));
-}
-.gl-item:nth-child(4n + 1){--from-x:53%}
-.gl-item:nth-child(4n + 2){--from-x:18%}
-.gl-item:nth-child(4n + 3){--from-x:-18%}
-.gl-item:nth-child(4n){--from-x:-53%}
-.gl-item:nth-child(n + 5){--from-y:-17%}
-.gl-photo{display:block;width:100%;aspect-ratio:1;overflow:hidden}
+.gl-item{display:block;min-width:0;color:var(--ink)}
+.gl-photo{position:relative;display:block;width:100%;aspect-ratio:1;isolation:isolate}
 .gl-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 .gl-item[data-cast] .gl-photo img{object-position:50% 24%}
 .gl-cap{display:flex;align-items:baseline;gap:8px;padding-top:9px;font-size:clamp(14px,1.16vw,19px);line-height:1.3;font-weight:700}
@@ -98,17 +88,42 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
    gap:22px 10px;padding:5px 2px 12px;overflow-x:auto;overscroll-behavior-x:contain;
    scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#7e8aa2 #eef0f4;
  }
- .gl-item:nth-child(n){--shrink:.12;--from-y:4%;scroll-snap-align:start}
- .gl-item:nth-child(n + 5){--from-y:-4%}
- .gl-item:nth-child(4n + 1){--from-x:10%}.gl-item:nth-child(4n + 2){--from-x:3%}
- .gl-item:nth-child(4n + 3){--from-x:-3%}.gl-item:nth-child(4n){--from-x:-10%}
+ .gl-item{scroll-snap-align:start}
  .visual-grid .gl-item:focus-visible{outline-offset:-3px}
  .gl-cap{gap:5px;padding-top:6px;font-size:clamp(13px,2.6vw,16px)}
  .gl-cap b{font-size:9px}
 }
-.motion-off .gl-item{transform:none}
-@media(prefers-reduced-motion:reduce){.gl-item{transform:none}}
-@media print{.gl-item{transform:none;break-inside:avoid}.g-actions{display:none}}
+/* Each row opens like a fan of prints. The resting layout is the static, full-size grid. */
+@media screen and (min-width:761px) and (prefers-reduced-motion:no-preference){
+ .visual-grid{position:relative;isolation:isolate}
+ .gl-item{
+   --fold:0;--row-direction:1;
+   --turn:calc(var(--fan-angle) * var(--fold) * var(--row-direction));
+   position:relative;transform-origin:50% 65%;
+   transform:translate(calc(var(--gather) * var(--fold)),calc(7% * var(--fold)))
+     perspective(1000px) rotateY(calc(var(--turn) * .8)) rotate(var(--turn)) scale(calc(1 - .34 * var(--fold)));
+ }
+ .gl-item:nth-child(4n + 1){--gather:118%;--fan-angle:-20deg}
+ .gl-item:nth-child(4n + 2){--gather:39%;--fan-angle:-7deg}
+ .gl-item:nth-child(4n + 3){--gather:-39%;--fan-angle:7deg}
+ .gl-item:nth-child(4n){--gather:-118%;--fan-angle:20deg}
+ .gl-item:nth-child(n + 5){--row-direction:-1}
+ .gl-photo::before,.gl-photo::after{
+   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+   transform-origin:50% 85%;
+ }
+ .gl-photo::before{
+   background:#173eea;
+   transform:translate(calc(6% * var(--fold) * var(--row-direction)),calc(3% * var(--fold))) rotate(calc(9deg * var(--fold) * var(--row-direction)));
+ }
+ .gl-photo::after{
+   background:#86cfff;
+   transform:translate(calc(3% * var(--fold) * var(--row-direction)),calc(1.5% * var(--fold))) rotate(calc(4deg * var(--fold) * var(--row-direction)));
+ }
+ .gl-cap{opacity:calc(1 - var(--fold));transform:translateY(calc(-.65em * var(--fold)))}
+ .motion-off .gl-item,.visual-grid:has(:focus-visible) .gl-item{--fold:0!important;transform:none}
+}
+@media print{.gl-item{break-inside:avoid}.g-actions{display:none}}
 .hp-agency{position:relative;background:#2547f5;color:white;--cta:0;--inquiry-height:calc(100svh - var(--bar));padding-bottom:0}
 .hp-agency::after{content:"";display:block;height:62svh}
 .contact-pin{display:grid;align-content:center;position:sticky;top:var(--bar);min-height:var(--inquiry-height);overflow:clip;isolation:isolate;background:#2547f5}
@@ -5167,22 +5182,19 @@ window.turnoutQR = value => {
         else item.removeAttribute('aria-current');
       });
     }
-    const grid = home.grid.getBoundingClientRect();
-    const mobile = window.innerWidth <= 760;
-    const columns = 4;
-    const rowCount = Math.ceil(home.cards.length / columns);
-    const start = h * (mobile ? .91 : .86);
-    const travel = Math.max(1, (h - bar) * (mobile ? .48 : .63));
-    const stagger = mobile ? .045 : .018;
-    const span = 1 - stagger * (mobile ? columns - 1 : home.cards.length - 1);
-    home.cards.forEach((card, index) => {
-      // Measure the stationary grid so a card's transform never feeds back into its own position.
-      const rowTop = grid.top + (mobile ? Math.floor(index / columns) * grid.height / rowCount : 0);
-      const phase = (start - rowTop) / travel;
-      const order = mobile ? index % columns : index;
-      const compact = motionOff ? 0 : 1 - smooth((phase - order * stagger) / span);
-      card.style.setProperty('--compact', compact.toFixed(3));
-    });
+    if (!motionOff && window.innerWidth > 760) {
+      const gridTop = home.grid.getBoundingClientRect().top;
+      // Use layout offsets so transforms cannot change the scroll distance that drives them.
+      const rowOffsets = [0, home.cards[4].offsetTop - home.cards[0].offsetTop];
+      const travel = Math.max(1, (h - bar) * .56);
+      home.cards.forEach((card, index) => {
+        const row = Math.floor(index / 4);
+        const order = row === 0 ? index : 7 - index;
+        const progress = (h * .80 - gridTop - rowOffsets[row]) / travel;
+        const fold = (1 - smooth((progress - order * .075) / .775)).toFixed(3);
+        if (card.style.getPropertyValue('--fold') !== fold) card.style.setProperty('--fold', fold);
+      });
+    }
     const panel=home.contactPin.getBoundingClientRect();
     const inquiry=home.agency.getBoundingClientRect();
     // The short-screen layout scrolls naturally and can reach the footer sooner.
