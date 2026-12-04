@@ -28,16 +28,17 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 .j-main{flex:1;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;gap:4vw}
 .j-copy h2,.contact-stage h2{margin:0;font-weight:820;letter-spacing:-.075em;line-height:.99;font-size:clamp(42px,min(6.1vw,9.3vh),116px)}
 .j-copy h2{transform:translate3d(0,calc((1 - var(--enter,1))*8px - var(--j)*4px),0)}.j-copy h2 em{font-style:normal}.j-copy h2 em{color:#91a9ff}
-.j-steps{list-style:none;padding:0;margin:clamp(18px,3.6vh,42px) 0 clamp(17px,2.8vh,35px);max-width:640px}
-.j-steps li{--reading:0;display:flex;align-items:baseline;gap:clamp(10px,1.1vw,18px);padding:clamp(8px,1.25vh,16px) 14px;border-top:1px solid #c5d5ff42;position:relative;isolation:isolate}
-.j-steps li.is-active{--reading:1}
-.j-steps li::before,.j-steps li::after{content:"";position:absolute;pointer-events:none;opacity:var(--reading)}
-.j-steps li::before{z-index:-1;inset:0;background:linear-gradient(100deg,#233b76 0%,#1a2e60 58%,transparent 100%)}
-.j-steps li::after{inset:5px auto 5px 0;width:3px;transform:scaleY(calc(.18 + var(--reading)*.82));transform-origin:center;background:#abc2ff}
-.j-steps li>span{flex:none;font:700 12px/1 var(--mono);color:#b5c9ee}
-.j-steps li>div{min-width:0;transform:translateX(calc(4px * var(--reading)));word-break:keep-all;overflow-wrap:anywhere}
-.j-steps strong{display:block;color:#eff4ff;color:color-mix(in srgb,#e0ebff,white calc(100% * var(--reading)));font-size:clamp(18px,1.78vw,28px);line-height:1.18;letter-spacing:-.045em;font-weight:780}
-.j-steps p{margin:5px 0 0;color:#d0ddf2;color:color-mix(in srgb,#d0ddf2,white calc(100% * var(--reading)));font-size:clamp(15px,1.16vw,19px);font-weight:530;line-height:1.47;letter-spacing:-.018em}
+.j-steps{display:grid;gap:5px;list-style:none;padding:0;margin:clamp(18px,3.6vh,42px) 0 clamp(17px,2.8vh,35px);max-width:640px}
+.j-steps li{position:relative;background:#14213b;--panel-start:var(--ticket-sweep,0%);--panel-end:0%;--panel:#a9caff;--panel-heading:#0a1b39;--panel-body:#173251}
+.j-steps li:nth-child(2){--panel-start:var(--record-sweep,0%);--panel-end:calc(100% - var(--ticket-sweep,0%));--panel:#294bd8;--panel-heading:#fff;--panel-body:#f7faff}
+.j-steps li:nth-child(3){--panel-start:0%;--panel-end:calc(100% - var(--record-sweep,0%));--panel:#fff;--panel-heading:#0b1830;--panel-body:#273d5a}
+.j-step-face{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:baseline;gap:clamp(11px,1.35vw,23px);padding:clamp(10px,1.4vh,18px) clamp(15px,1.55vw,25px);color:#f1f6ff}
+.j-step-face>span{font:700 clamp(17px,1.5vw,25px)/1 var(--mono);letter-spacing:-.08em;color:#a7bde2}
+.j-step-face>div{min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+.j-steps strong{display:block;font-size:clamp(18px,1.78vw,28px);line-height:1.18;letter-spacing:-.045em;font-weight:780}
+.j-steps p{margin:5px 0 0;color:#c7d6ee;font-size:clamp(15px,1.16vw,19px);font-weight:530;line-height:1.47;letter-spacing:-.018em}
+.j-step-face.j-step-ink{position:absolute;inset:0;background:var(--panel);color:var(--panel-heading);clip-path:inset(0 var(--panel-end) 0 var(--panel-start));pointer-events:none;user-select:none}
+.j-step-ink>span{color:var(--panel-heading)}.j-step-ink p{color:var(--panel-body)}
 .j-copy .action-link:focus-visible{outline:3px solid #b6c8ff;outline-offset:4px}
 .j-art{position:relative;min-width:0;height:min(61vh,49vw);max-height:680px;isolation:isolate;perspective:1100px}
 .j-rules{position:absolute;inset:0;background-image:radial-gradient(#9bbaff69 .7px,transparent .8px);background-size:18px 18px;mask-image:radial-gradient(ellipse,#000 25%,transparent 69%);transform:scale(calc(.88 + var(--j)*.15))}
@@ -120,9 +121,9 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 .contact-pin:has(a:focus-visible) .contact-fill .action-link{outline:3px solid #6685ff;outline-offset:4px}
 @media(min-width:1700px){#site-nav a{font-size:15px}}
 @media(max-width:850px){:root{--bar:56px}.menu-toggle{display:flex;align-items:center;gap:8px;margin-left:auto;padding:9px 0;font-size:13px;font-weight:700}.burger{width:15px;height:9px;border-top:2px solid;border-bottom:2px solid}#site-nav{display:none;position:absolute;top:calc(var(--bar) - 1px);left:0;right:0;background:#fff;margin:0;padding:12px var(--shell-pad) 23px;border-bottom:1px solid #b7c4d6;box-shadow:0 14px 24px #12254215}#site-nav.is-open{display:flex;align-items:stretch;flex-direction:column;gap:4px}#site-nav a{font-size:15px;padding:12px}#site-nav .nav-agency{align-self:flex-start}.site-bar{gap:14px}.j-main{gap:2vw}}
-@media(max-width:650px){.journey{height:calc(185svh + var(--read-hold))}.journey-pin{padding-top:16px;padding-bottom:13px}.j-head{padding-top:8px}.j-main{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:0}.j-copy h2{font-size:clamp(33px,7.8vw,48px);line-height:1.02}.j-copy .j-steps{margin:14px 0}.j-steps li{padding:7px 9px;gap:8px}.j-steps li>span{font-size:10px}.j-steps strong{font-size:clamp(16px,3.7vw,20px)}.j-steps p{font-size:clamp(14px,3.15vw,16px);line-height:1.4;margin:3px 0 0}.j-copy .action-link{font-size:12px;padding:10px 12px}.j-art{width:min(100%,330px);height:clamp(135px,27svh,245px);margin:8px auto 0}.survey-sheet{padding:10px;top:3%;width:47%;left:9%}.survey-sheet>strong{font-size:16px;padding:9% 0}.survey-sheet>i{font-size:8px;padding:3% 0}.draw-pass{height:94%;width:40%;top:0;left:44%;padding:10px}.pass-number{font-size:clamp(47px,11svh,88px)}.pass-top span{font-size:9px}.pass-top small,.pass-bottom b{font-size:7px}.pass-bottom i{height:12px}.result-sheet{bottom:0;width:47%}.sheet-kicker{padding-bottom:5px}.contact-arrow{font-size:25vw;right:3%;top:45%}.site-foot{gap:10px;flex-wrap:wrap;font-size:10px}.site-foot p{font-size:10px}.site-foot button{font-size:11px}}
+@media(max-width:650px){.journey{height:calc(185svh + var(--read-hold))}.journey-pin{padding-top:16px;padding-bottom:13px}.j-head{padding-top:8px}.j-main{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:0}.j-copy h2{font-size:clamp(33px,7.8vw,48px);line-height:1.02}.j-copy .j-steps{margin:14px 0}.j-step-face{padding:8px 11px;gap:10px}.j-step-face>span{font-size:15px}.j-steps strong{font-size:clamp(16px,3.7vw,20px)}.j-steps p{font-size:clamp(14px,3.15vw,16px);line-height:1.4;margin:3px 0 0}.j-copy .action-link{font-size:12px;padding:10px 12px}.j-art{width:min(100%,330px);height:clamp(135px,27svh,245px);margin:8px auto 0}.survey-sheet{padding:10px;top:3%;width:47%;left:9%}.survey-sheet>strong{font-size:16px;padding:9% 0}.survey-sheet>i{font-size:8px;padding:3% 0}.draw-pass{height:94%;width:40%;top:0;left:44%;padding:10px}.pass-number{font-size:clamp(47px,11svh,88px)}.pass-top span{font-size:9px}.pass-top small,.pass-bottom b{font-size:7px}.pass-bottom i{height:12px}.result-sheet{bottom:0;width:47%}.sheet-kicker{padding-bottom:5px}.contact-arrow{font-size:25vw;right:3%;top:45%}.site-foot{gap:10px;flex-wrap:wrap;font-size:10px}.site-foot p{font-size:10px}.site-foot button{font-size:11px}}
 @media(max-height:640px) and (min-width:651px),(max-height:610px) and (max-width:650px){.journey{height:auto}.journey-pin{height:auto;min-height:100svh}.j-main{padding:24px 0}}
-.motion-off .journey{height:auto}.motion-off .journey-pin{position:relative;top:auto;height:auto;min-height:min(85svh,770px)}.motion-off .j-main{padding:32px 0}.motion-off .j-meter,.motion-off .j-steps li::before,.motion-off .j-steps li::after{display:none}.motion-off .j-steps li>div{transform:none}.motion-off .j-counter{visibility:hidden}.motion-off .page-progress{display:none}
+.motion-off .journey{height:auto}.motion-off .journey-pin{position:relative;top:auto;height:auto;min-height:min(85svh,770px)}.motion-off .j-main{padding:32px 0}.motion-off .j-meter{display:none}.motion-off .j-step-ink{clip-path:none}.motion-off .j-counter{visibility:hidden}.motion-off .page-progress{display:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
 @media print{.site-bar,.site-foot,.action-link,.g-actions{display:none}.journey{height:auto}.journey-pin{position:static;height:auto;min-height:0}.hp-agency,.journey{break-inside:avoid}}
 
@@ -135,6 +136,9 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 .motion-off .j-dwell,.motion-off .journey::after,.motion-off .hp-agency::after{display:none}
 .motion-off .contact-pin{position:relative;top:auto;min-height:min(75svh,680px)}.motion-off .contact-fill{clip-path:none}
 @media print{.contact-pin{position:static;min-height:0}.contact-fill,.hp-agency::after,.journey::after,.j-dwell{display:none}}
+.site-foot .admin-access{color:inherit;white-space:nowrap;text-underline-offset:4px;font-size:13px}
+.site-foot .admin-access:hover,.site-foot .admin-access:focus-visible{text-decoration:underline}
+@media(max-width:650px){.site-foot{flex-wrap:wrap}.site-foot .admin-access{margin-left:auto}}
 
 .ep-hero{
   --turn-blue:#2849ff;--turn-ink:#121318;--px:0px;--py:0px;--sp:0;--scrollpx:0px;
@@ -746,25 +750,36 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 }
 
 .sp-program .sp-dialog.sp-beta-dialog {
-  width: min(890px, calc(100vw - 36px)); max-width: none;
-  max-height: calc(100dvh - 40px); padding: 0; overflow: auto; overscroll-behavior: contain;
-  background: #fff; border: 1px solid #b7c4d8; border-radius: 5px;
-  box-shadow: 0 24px 100px #101b3047;
+  --beta-room: clamp(12px, 4vw, 74px);
+  width: min(1540px, calc(100vw - var(--beta-room))); max-width: none;
+  height: min(960px, calc(100dvh - clamp(18px,5.6dvh,70px))); max-height: calc(100dvh - 14px);
+  padding: 0; overflow: hidden; background: #fff; border: 1px solid #a6b6cd; border-radius: 6px;
+  box-shadow: 0 24px 105px #08152f66;
 }
-.sp-program .sp-beta-dialog::backdrop { background: #07142aa8; backdrop-filter: blur(5px); }
+.sp-program .sp-beta-dialog::backdrop { background: #07142ab8; backdrop-filter: blur(6px); }
 .sp-program .sp-beta-dialog .sp-close {
-  top: clamp(12px, 2vw, 21px); right: clamp(13px, 2vw, 23px); z-index: 2;
-  width: 36px; height: 36px; border: 1px solid #aab5c6; border-radius: 50%;
+  position: absolute; top: clamp(13px,2.1vw,28px); right: clamp(13px,2.1vw,30px); z-index: 12;
+  width: clamp(36px,3.4vw,46px); height: clamp(36px,3.4vw,46px); border: 1px solid #9cacbf; border-radius: 50%;
   display: grid; place-items: center; padding: 0 0 3px; background: #fff; color: #10192b;
 }
-.sp-beta-dialog .beta-header { padding: clamp(17px, 2.5vw, 30px) 65px clamp(14px, 2vw, 23px) clamp(18px, 2.8vw, 34px); }
-.sp-program .sp-beta-dialog .beta-header h2 { margin: 0; font: 820 clamp(23px, 3.8vw, 40px)/1.14 var(--type); letter-spacing: -.065em; }
-.sp-beta-dialog .beta-layout { display: grid; grid-template-columns: minmax(0,1.28fr) minmax(0,1fr); border-top: 1px solid #d1dbe7; }
-.sp-beta-dialog .beta-stage {
-  display: grid; place-items: center; min-width: 0; padding: clamp(22px, 3.1vw, 43px);
-  background: radial-gradient(ellipse at 42% 34%, #fcfdff 0, #ecf2ff 54%, #cfdcf1 100%);
+.sp-beta-dialog .sp-dialog-body { height: 100%; overflow-y: auto; overscroll-behavior: contain; }
+.sp-beta-dialog .beta-content { min-height: 100%; display: flex; flex-direction: column; }
+.sp-beta-dialog .beta-header {
+  position: sticky; top: 0; z-index: 6; display: flex; align-items: center; justify-content: space-between;
+  gap: clamp(12px,2.6vw,40px); padding: clamp(14px,2.1vw,28px) clamp(68px,7.1vw,102px) clamp(14px,2.1vw,28px) clamp(18px,3.3vw,54px);
+  background: #fff; border-bottom: 1px solid #becce0;
 }
-.sp-beta-dialog .beta-wheel-mount { width: min(100%, 430px); aspect-ratio: 1; position: relative; }
+.sp-program .sp-beta-dialog .beta-header h2 { flex: none; margin: 0; font: 820 clamp(25px,3.1vw,46px)/1.16 var(--type); letter-spacing: -.065em; }
+.sp-beta-dialog .beta-result { display: flex; align-items: center; gap: clamp(7px,1.1vw,17px); min-width: 0; }
+.sp-beta-dialog [data-beta-rank] { white-space: nowrap; color: #4b5a72; font-size: clamp(14px,1.05vw,18px); font-weight: 700; }
+.sp-beta-dialog [data-beta-name] { color: #10278e; font: 840 clamp(22px,2.45vw,41px)/1.23 var(--type); letter-spacing: -.05em; overflow-wrap: anywhere; }
+.sp-beta-dialog [data-has-result] [data-beta-rank] { padding: .47em .72em; color: white; background: #2148ed; border-radius: 4px; }
+.sp-beta-dialog .beta-layout { flex: 1; display: grid; grid-template-columns: minmax(0,1.27fr) minmax(0,1fr); }
+.sp-beta-dialog .beta-stage {
+  display: grid; place-items: center; min-width: 0; padding: clamp(20px, 3.4vw, 55px);
+  background: radial-gradient(ellipse at 36% 30%, #fcfdff 0%, #edf3ff 48%, #cbdaf1 100%);
+}
+.sp-beta-dialog .beta-wheel-mount { width: min(100%, 73dvh, 710px); aspect-ratio: 1; position: relative; }
 .sp-program .sp-beta-dialog .sp-wheel-wrap { width: 100%; height: 100%; margin: 0; transform: none; }
 .sp-program .sp-beta-dialog .sp-wheel-disc { height: 100%; transition: none; transform-origin: 50% 50%; }
 .sp-beta-dialog .beta-wheel-target {
@@ -773,37 +788,47 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 }
 .sp-beta-dialog .beta-wheel-target:disabled { cursor: default; }
 .sp-beta-dialog .beta-wheel-target:focus-visible { outline: 3px solid #2152ff; outline-offset: 4px; }
-.sp-beta-dialog .beta-prizes { min-width: 0; padding: clamp(20px, 2.6vw, 34px); }
-.sp-beta-dialog .beta-prizes h3 { margin: 0 0 12px; font: 760 clamp(17px, 2vw, 22px)/1.2 var(--type); letter-spacing: -.04em; }
-.sp-beta-dialog .beta-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid #45546a; }
+.sp-beta-dialog .beta-prizes { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: clamp(22px,3.4vw,56px); }
+.sp-beta-dialog .beta-list-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 13px; }
+.sp-beta-dialog .beta-list-heading h3 { margin: 0; font: 810 clamp(22px,2.3vw,34px)/1.17 var(--type); letter-spacing: -.055em; }
+.sp-beta-dialog .beta-list-heading > span { color: #45566e; font: 650 clamp(13px,1.05vw,16px)/1.3 var(--type); }
+.sp-beta-dialog .beta-list { margin: 0; padding: 0; list-style: none; border-top: 2px solid #17263d; }
 .sp-beta-dialog .beta-list li {
-  display: flex; align-items: center; gap: 10px; padding: 8px 4px; border-bottom: 1px solid #dde3ec;
-  color: #1a263b; font: 650 clamp(14px,1.25vw,16px)/1.3 var(--type); overflow-wrap: anywhere;
+  display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: clamp(9px,1.2vw,20px);
+  padding: clamp(12px,2vh,21px) 4px; border-bottom: 1px solid #cbd6e6; color: #15223b;
 }
-.sp-beta-dialog .beta-list li::before {
-  content: ''; flex: none; width: 11px; height: 11px; border: 1px solid #65728c; border-radius: 50%; background: var(--beta-swatch);
+.sp-beta-dialog .beta-row-rank {
+  display: inline-grid; place-items: center; min-width: 2.7em; padding: .42em .5em; color: var(--beta-ink);
+  background: var(--beta-swatch); border: 1px solid #6e7d9b; border-radius: 3px;
+  font: 800 clamp(14px,1.22vw,20px)/1 var(--type); letter-spacing: -.04em;
 }
-.sp-beta-dialog .beta-list li[data-beta-winner] { background: #eaf0ff; color: #143cb5; font-weight: 800; }
-.sp-beta-dialog .beta-list li[data-beta-winner]::after { content: '✓'; margin-left: auto; padding: 0 6px; font-weight: 900; }
-.sp-program .sp-beta-dialog .beta-result { margin: 17px 0 9px; color: #4c5c72; font-size: 13px; line-height: 1.4; }
-.sp-program .sp-beta-dialog .beta-result[data-has-result] { color: #173cb1; font-weight: 750; }
-.sp-program .sp-beta-dialog .beta-spin { width: 100%; justify-content: space-between; padding: 12px 17px; }
-.sp-program .sp-beta-dialog .beta-spin:disabled { opacity: .66; cursor: default; }
-@media (max-width: 620px) {
-  .sp-program .sp-dialog.sp-beta-dialog { width: min(455px, calc(100vw - 22px)); max-height: calc(100dvh - 24px); }
-  .sp-beta-dialog .beta-layout { grid-template-columns: 1fr; }
-  .sp-beta-dialog .beta-stage { padding: 15px 20px 18px; }
-  .sp-beta-dialog .beta-wheel-mount { width: min(72%, 245px, 34dvh); }
-  .sp-beta-dialog .beta-prizes { padding: 14px 18px 18px; }
-  .sp-beta-dialog .beta-prizes h3 { margin-bottom: 8px; }
-  .sp-beta-dialog .beta-list { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: 12px; }
-  .sp-beta-dialog .beta-list li { padding: 6px 2px; gap: 7px; }
-  .sp-program .sp-beta-dialog .beta-result { margin-top: 11px; }
+.sp-beta-dialog .beta-row-name { font: 720 clamp(16px,1.58vw,25px)/1.3 var(--type); letter-spacing: -.04em; overflow-wrap: anywhere; }
+.sp-beta-dialog .beta-row-quantity { font-size: clamp(14px,1.32vw,21px); font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sp-beta-dialog .beta-list li[data-beta-winner] { color: #143cb5; background: #edf2ff; box-shadow: inset 3px 0 #2148ed; padding-inline: 9px; }
+.sp-program .sp-beta-dialog .beta-spin { width: 100%; justify-content: space-between; padding: clamp(13px,1.35vw,22px) 23px; margin-top: clamp(18px,2.8vh,32px); font-size: clamp(15px,1.3vw,20px); }
+.sp-program .sp-beta-dialog .beta-spin:disabled { opacity: .65; cursor: default; }
+@media (max-width: 740px) and (orientation: portrait), (max-width: 479px) {
+  .sp-program .sp-dialog.sp-beta-dialog { width: calc(100vw - 12px); height: calc(100dvh - 16px); }
+  .sp-beta-dialog .beta-header { flex-wrap: wrap; gap: 6px 15px; padding: 12px 52px 12px 16px; }
+  .sp-program .sp-beta-dialog .beta-header h2 { font-size: clamp(22px,5vw,29px); }
+  .sp-beta-dialog .beta-result[data-has-result] { flex-basis: 100%; }
+  .sp-beta-dialog [data-beta-name] { font-size: clamp(19px,4.3vw,27px); }
+  .sp-beta-dialog .beta-layout { grid-template-columns: 1fr; align-content: start; }
+  .sp-beta-dialog .beta-stage { padding: 17px 20px 20px; }
+  .sp-beta-dialog .beta-wheel-mount { width: min(85%, 42dvh, 360px); }
+  .sp-beta-dialog .beta-prizes { padding: 15px 17px 21px; }
+  .sp-beta-dialog .beta-list-heading { margin-bottom: 8px; }
+  .sp-beta-dialog .beta-list-heading h3 { font-size: 19px; }
+  .sp-beta-dialog .beta-list li { padding: 6px 4px; gap: 10px; }
+  .sp-beta-dialog .beta-row-rank { padding-block: .36em; }
+  .sp-program .sp-beta-dialog .beta-spin { margin-top: 13px; }
 }
-@media (min-width: 621px) and (max-height: 530px) {
-  .sp-beta-dialog .beta-wheel-mount { width: min(100%, 58dvh); }
-  .sp-beta-dialog .beta-list li { padding-block: 4px; }
-  .sp-beta-dialog .beta-prizes { padding-block: 14px; }
+@media (min-width: 480px) and (max-height: 540px) and (orientation: landscape) {
+  .sp-beta-dialog .beta-header { padding-block: 11px; }
+  .sp-beta-dialog .beta-wheel-mount { width: min(100%, 69dvh); }
+  .sp-beta-dialog .beta-prizes { padding: 14px 19px; }
+  .sp-beta-dialog .beta-list li { padding-block: 5px; }
+  .sp-program .sp-beta-dialog .beta-spin { margin-top: 11px; }
 }
 
 /* The copy on the white face stays aligned with the label below it as the edge travels. */
@@ -864,6 +889,382 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 @media (forced-colors: active), print {
   .wipe-button > .wipe-face { display: none; }
 }
+
+/* TURN OUT field operations */
+.to-admin {
+  --ta-ink: #111b32;
+  --ta-muted: #54627b;
+  --ta-line: #dbe1eb;
+  --ta-tint: #f3f6fb;
+  --ta-blue: #254af2;
+  --ta-side: #10192d;
+  color: var(--ta-ink);
+  background: #fff;
+  font-family: var(--type);
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: -.025em;
+}
+.to-admin :is(h1,h2,h3,p,ol,ul,dl,dd) { margin: 0; }
+.to-admin h1,.to-admin h2,.to-admin h3 { line-height: 1.15; letter-spacing: -.058em; }
+.to-admin button,.to-admin input,.to-admin select,.to-admin textarea { font: inherit; letter-spacing: inherit; }
+.to-admin button { touch-action: manipulation; }
+.to-admin button:disabled { cursor: default; opacity: .49; }
+.to-admin :is(button,a,input,textarea,select):focus-visible { outline: 3px solid #5380ff; outline-offset: 3px; }
+.to-admin .ta-eyebrow {
+  margin: 0 0 9px; color: var(--ta-blue); font: 700 11px/1.35 var(--mono);
+  letter-spacing: .055em; text-transform: uppercase;
+}
+.to-admin .ta-intro { max-width: 60ch; margin-top: 10px; color: var(--ta-muted); line-height: 1.7; }
+.to-admin .ta-login {
+  display: grid; grid-template-columns: 1.08fr .92fr; min-height: calc(100svh - var(--bar));
+}
+.to-admin .ta-login-art {
+  z-index: 0; position: relative; overflow: hidden; isolation: isolate;
+  display: flex; flex-flow: column; justify-content: center; align-items: flex-start;
+  padding: clamp(34px,6vw,100px); min-height: 560px; background: #101c36; color: #fff;
+}
+.to-admin .ta-login-art::after {
+  position: absolute; z-index: -2; content: ""; inset: 0;
+  background: radial-gradient(ellipse at 93% 84%,#2b4da7 0%,#172b56 32%,transparent 67%);
+}
+.to-admin .ta-login-art .ta-eyebrow { color: #b4caff; }
+.to-admin .ta-login-art h1 {
+  max-width: 6.35em; font: 800 clamp(58px,6.4vw,116px)/.88 var(--display);
+  letter-spacing: -.09em; position: relative; z-index: 1; margin: 32px 0 24px;
+}
+.to-admin .ta-login-art h1 :is(em,strong) { font: inherit; }
+.to-admin .ta-login-art small,.to-admin .ta-login-art>p:not(.ta-eyebrow) { max-width: 38ch; color: #d8e3ff; }
+.to-admin .ta-login-orbit {
+  z-index: -1; position: absolute; left: 49%; top: 51%; width: min(82%,660px); aspect-ratio: 1;
+  border: clamp(2px,.32vw,5px) solid #85a6ff; border-radius: 50%;
+  background: repeating-conic-gradient(from -12deg,transparent 0 29.4deg,#a2bdff 29.4deg 30deg),
+    conic-gradient(from -12deg,#6287ff 0deg 60deg,#3459ba 60deg 120deg,#2548a0 120deg 180deg,
+      #456fe4 180deg 240deg,#5981f5 240deg 300deg,#3155b4 300deg);
+  box-shadow: 0 0 0 13px #243e76,0 0 0 14px #6888c2;
+  transform: rotate(-13deg) rotateY(-20deg) scaleY(.93); pointer-events: none;
+}
+.to-admin .ta-login-orbit::before,.to-admin .ta-login-orbit::after {
+  content: ""; position: absolute; inset: 9%; border: 1px solid #d4e1ff9c; border-radius: 50%;
+}
+.to-admin .ta-login-orbit::after { inset: 43%; border: 3px solid #b4cbff; background: #ebf2ff; box-shadow: 0 4px 13px #15296066; }
+.to-admin .ta-login-panel { display: grid; align-items: center; padding: clamp(30px,7vw,132px); }
+.to-admin .ta-login-form { width: 100%; max-width: 410px; margin: auto; display: grid; gap: 16px; }
+.to-admin .ta-login-form h2,.to-admin .ta-login-panel>div>h2 { font-size: clamp(33px,3.5vw,62px); }
+.to-admin .ta-login-form p { color: var(--ta-muted); }
+.to-admin .ta-login-form .ta-primary { justify-content: center; width: 100%; margin-top: 4px; min-height: 49px; }
+.to-admin .ta-layout {
+  display: grid; grid-template-columns: clamp(186px,16.2vw,248px) minmax(0,1fr);
+  align-items: start; min-height: calc(100svh - var(--bar)); background: linear-gradient(to right,var(--ta-side) 0 clamp(186px,16.2vw,248px),#fff 0);
+}
+.to-admin .ta-side {
+  position: sticky; top: var(--bar,64px); display: flex; flex-flow: column; align-items: stretch; gap: 22px;
+  min-height: min(680px,calc(100svh - var(--bar,64px))); max-height: calc(100svh - var(--bar,64px));
+  overflow-y: auto; padding: 28px clamp(14px,1.6vw,26px); color: #e9efff;
+}
+.to-admin .ta-sidebrand,.to-admin .ta-brand { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+.to-admin .ta-brand,.to-admin .ta-sidebrand strong,.to-admin .ta-sidebrand b { color: #fff; font: 800 clamp(18px,1.6vw,26px)/1 var(--display); letter-spacing: -.075em; }
+.to-admin .ta-sidebrand small,.to-admin .ta-sidebrand span { color: #a8b9dc; font-size: 11px; }
+.to-admin .ta-nav { display: grid; gap: 5px; }
+.to-admin .ta-nav button {
+  position: relative; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 42px;
+  padding: 10px 12px; border: 0; border-radius: 4px; text-align: left; font-weight: 620;
+  color: #c0cde5; background: transparent;
+}
+.to-admin .ta-nav button:hover { color: #fff; background: #233350; }
+.to-admin .ta-nav button[aria-current=page],.to-admin .ta-nav button[aria-pressed=true] { color: #fff; background: #294de3; font-weight: 780; }
+.to-admin .ta-side-foot { margin-top: auto; padding-top: 16px; border-top: 1px solid #35435d; color: #b5c3da; font-size: 12px; }
+.to-admin .ta-side-foot button { color: #e6eeff; background: none; border: 0; padding: 6px 0; }
+.to-admin .ta-main { min-width: 0; min-height: calc(100svh - var(--bar)); background: #fff; }
+.to-admin .ta-topbar {
+  min-height: 58px; border-bottom: 1px solid var(--ta-line); padding: 10px clamp(23px,3.65vw,66px);
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 14px; color: var(--ta-muted); font-size: 12px;
+}
+.to-admin .ta-topbar strong { color: var(--ta-ink); }
+.to-admin .ta-work { max-width: 1560px; margin: 0 auto; padding: clamp(26px,3.4vw,58px) clamp(23px,3.65vw,66px) clamp(46px,5vw,90px); }
+.to-admin .ta-pagehead,.to-admin .ta-panelhead,.to-admin .ta-tools,.to-admin .ta-cardfoot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px 20px; }
+.to-admin .ta-pagehead { align-items: flex-end; margin-bottom: clamp(21px,2.6vw,40px); }
+.to-admin .ta-pagehead h1 { font-size: clamp(33px,3.5vw,63px); }
+.to-admin .ta-actions,.to-admin .ta-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.to-admin .ta-actions { justify-content: flex-start; }
+.to-admin .ta-btn,.to-admin .ta-mini {
+  display: inline-flex; justify-content: center; align-items: center; gap: 6px;
+  min-height: 39px; padding: 8px 14px; border: 1px solid #bfcbdc; border-radius: 4px;
+  color: var(--ta-ink); background: #fff; font-size: 13px; font-weight: 720; line-height: 1.25; white-space: nowrap; text-decoration: none;
+}
+.to-admin .ta-btn:hover:not(:disabled),.to-admin .ta-mini:hover:not(:disabled) { background: var(--ta-tint); border-color: #8497b6; }
+.to-admin .ta-primary { border-color: var(--ta-blue); background: var(--ta-blue); color: #fff; }
+.to-admin .ta-primary:hover:not(:disabled) { background: #1635c3; color: #fff; border-color: #1635c3; }
+.to-admin .ta-white { color: #12275c; background: #fff; border-color: #fff; }
+.to-admin .ta-link { color: #1d43cc; background: transparent; border-color: transparent; }
+.to-admin .ta-danger { color: #a2233b; border-color: #dbb5bd; }
+.to-admin .ta-mini { min-height: 31px; padding: 5px 9px; font-size: 12px; }
+.to-admin .ta-hero {
+  position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: flex-end;
+  justify-content: space-between; flex-wrap: wrap; gap: 20px; padding: clamp(23px,3.15vw,50px);
+  margin-bottom: 22px; background: #2146dc; color: #fff; border-radius: 7px;
+}
+.to-admin .ta-hero::after {
+  content: ""; position: absolute; inset: -120% -6% -80% 40%; z-index: -1; pointer-events: none;
+  border: 1px solid #96b0ff66; border-radius: 50%; transform: rotate(28deg) scaleX(.65);
+  box-shadow: 0 0 0 18px #2044d1,0 0 0 19px #96b0ff50,0 0 0 46px #2044d1,0 0 0 47px #96b0ff45;
+}
+.to-admin .ta-hero .ta-eyebrow,.to-admin .ta-hero small { color: #d9e4ff; }
+.to-admin .ta-hero h2,.to-admin .ta-hero h3 { font-size: clamp(25px,2.85vw,49px); }
+.to-admin .ta-hero p:not(.ta-eyebrow) { color: #e1e9ff; margin-top: 7px; }
+.to-admin .ta-statgrid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(135px,100%),1fr)); border: 1px solid var(--ta-line); border-radius: 6px; overflow: hidden; margin: 0 0 23px; }
+.to-admin .ta-stat { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: clamp(16px,1.8vw,29px); background: #fff; border: 0; border-right: 1px solid var(--ta-line); text-align: left; }
+.to-admin .ta-stat:last-child { border-right: 0; }
+.to-admin .ta-stat small { font-size: 12px; color: var(--ta-muted); font-weight: 700; }
+.to-admin .ta-stat strong { color: var(--ta-ink); font: 700 clamp(27px,2.6vw,46px)/1.1 var(--mono); letter-spacing: -.075em; }
+.to-admin .ta-split { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; gap: 18px; }
+.to-admin .ta-panel { min-width: 0; background: #fff; border: 1px solid var(--ta-line); padding: clamp(17px,1.85vw,30px); border-radius: 6px; }
+.to-admin .ta-panel+.ta-panel,.to-admin .ta-tools+.ta-panel,.to-admin .ta-tabs+.ta-panel,.to-admin .ta-form+.ta-panel { margin-top: 14px; }
+.to-admin .ta-split>.ta-panel { margin-top: 0; }
+.to-admin .ta-panelhead { align-items: baseline; margin-bottom: 15px; }
+.to-admin .ta-panelhead h2,.to-admin .ta-panel>h2,.to-admin .ta-form h2 { font-size: clamp(19px,1.7vw,29px); }
+.to-admin .ta-panelhead h3,.to-admin .ta-panel>h3,.to-admin .ta-form h3 { font-size: 18px; }
+.to-admin .ta-list,.to-admin .ta-eventlist { display: grid; min-width: 0; }
+.to-admin .ta-eventrow,.to-admin .ta-listrow {
+  width: 100%; padding: 14px 0; border: 0; border-bottom: 1px solid var(--ta-line); background: transparent;
+  color: var(--ta-ink); text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.to-admin :is(.ta-eventrow,.ta-listrow):last-child { border-bottom: 0; }
+.to-admin button:is(.ta-eventrow,.ta-listrow):hover { background: #f6f8ff; }
+.to-admin .ta-row-copy { min-width: 0; }
+.to-admin .ta-row-copy strong,.to-admin .ta-row-copy b { display: block; font-size: 15px; overflow-wrap: anywhere; }
+.to-admin .ta-row-copy small,.to-admin .ta-row-copy p { display: block; color: var(--ta-muted); font-size: 12px; margin-top: 3px; }
+.to-admin .ta-status {
+  display: inline-flex; flex: none; align-items: center; white-space: nowrap; padding: 4px 8px;
+  border: 1px solid #d5dce8; border-radius: 20px; background: #f2f5fa; color: #4a596d; font-size: 11px; font-weight: 720;
+}
+.to-admin .ta-status[data-tone=blue] { color: #1940c9; border-color: #c7d5ff; background: #edf2ff; }
+.to-admin .ta-status[data-tone=green] { color: #09684f; border-color: #b6e6d5; background: #ecfbf4; }
+.to-admin .ta-status[data-tone=amber] { color: #834a09; border-color: #e8d4af; background: #fff; }
+.to-admin .ta-tabs { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 17px; }
+.to-admin .ta-tabs button {
+  min-height: 35px; border: 1px solid var(--ta-line); border-radius: 4px; padding: 7px 12px;
+  background: #fff; color: var(--ta-muted); font-size: 13px; font-weight: 680;
+}
+.to-admin .ta-tabs button[aria-pressed=true],.to-admin .ta-tabs button[aria-current=page] { background: var(--ta-ink); border-color: var(--ta-ink); color: #fff; }
+.to-admin .ta-tools { justify-content: flex-start; margin: 13px 0; }
+.to-admin .ta-date { font-family: var(--mono); font-size: 12px; color: var(--ta-muted); }
+.to-admin .ta-table-scroll { width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
+.to-admin .ta-table-scroll table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; line-height: 1.45; }
+.to-admin .ta-table-scroll :is(th,td) { padding: 11px 12px; border-bottom: 1px solid var(--ta-line); vertical-align: middle; }
+.to-admin .ta-table-scroll th { background: var(--ta-tint); color: #50617a; font-weight: 720; font-size: 12px; white-space: nowrap; }
+.to-admin .ta-table-scroll td { min-width: 4.8em; }
+.to-admin .ta-table-scroll td:first-child { font-weight: 660; }
+.to-admin .ta-empty,.to-admin .ta-loader { padding: 22px 8px; text-align: center; color: var(--ta-muted); line-height: 1.65; }
+.to-admin .ta-alert { padding: 12px 15px; color: #193db7; background: #ecf2ff; border-left: 3px solid var(--ta-blue); border-radius: 3px; margin: 10px 0 17px; }
+.to-admin .ta-alert:empty { display: none; }
+.to-admin .ta-alert[role=alert] { color: #81273e; background: #fdf1f4; border-left-color: #bd4366; }
+.to-admin .ta-form,.to-admin .ta-fields,.to-admin .ta-dyn { display: grid; gap: 15px; }
+.to-admin .ta-fields { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px 20px; }
+.to-admin .ta-wide { grid-column: 1/-1; }
+.to-admin :is(.ta-login-form,.ta-form,.ta-dialog) label { display: grid; align-content: start; gap: 6px; min-width: 0; font-size: 13px; font-weight: 660; }
+.to-admin .ta-form fieldset { min-width: 0; margin: 0; padding: 18px; border: 1px solid var(--ta-line); border-radius: 5px; }
+.to-admin .ta-form legend { padding: 0 6px; font-weight: 700; }
+.to-admin :is(input:not([type=checkbox]):not([type=radio]),select,textarea) {
+  display: block; min-width: 0; width: 100%; min-height: 41px; padding: 9px 12px;
+  color: var(--ta-ink); background: #fff; border: 1px solid #bdc8d8; border-radius: 4px;
+  font-size: 14px; line-height: 1.4;
+}
+.to-admin :is(input,textarea)::placeholder { color: #63738a; opacity: 1; }
+.to-admin select { padding-right: 28px; }
+.to-admin :is(input[type=checkbox],input[type=radio]) { accent-color: var(--ta-blue); width: 17px; height: 17px; margin: 0; }
+.to-admin label:has(>input[type=checkbox]),.to-admin label:has(>input[type=radio]) { display: flex; align-items: center; align-self: center; gap: 8px; }
+.to-admin textarea { min-height: 82px; resize: vertical; }
+.to-admin .ta-tools :is(label,input,select) { width: auto; max-width: 100%; }
+.to-admin .ta-dyn { gap: 8px; }
+.to-admin .ta-dynrow,.to-admin .ta-prizerow { display: flex; align-items: flex-end; gap: 9px; }
+.to-admin .ta-dynrow>input,.to-admin .ta-dynrow>label,.to-admin .ta-prizerow>input,.to-admin .ta-prizerow>label { flex: 1 1 0; }
+.to-admin .ta-dynrow>button,.to-admin .ta-prizerow>button { flex: none; }
+.to-admin .ta-prizerow input[type=number] { flex: .35 1 52px; width: 90px; max-width: 100%; }
+.to-admin .ta-form small,.to-admin .ta-panel small { color: var(--ta-muted); }
+.to-admin .ta-kv { display: grid; grid-template-columns: max-content minmax(0,1fr); gap: 8px 14px; }
+.to-admin .ta-kv dt { color: var(--ta-muted); font-size: 13px; }
+.to-admin .ta-kv dd { overflow-wrap: anywhere; font-weight: 630; }
+.to-admin .ta-cardfoot { margin-top: 16px; padding-top: 13px; border-top: 1px solid var(--ta-line); }
+.to-admin .ta-dialog {
+  position: fixed; inset: 0; width: min(630px,calc(100vw - 28px)); max-height: calc(100dvh - 30px);
+  margin: auto; padding: clamp(22px,3.1vw,40px); overflow: auto; overscroll-behavior: contain;
+  color: var(--ta-ink); background: #fff; border: 1px solid #c6d1e1;
+  border-radius: 8px; box-shadow: 0 20px 110px #0b172947;
+}
+.to-admin .ta-dialog:not([open]) { display: none; }
+.to-admin .ta-dialog::backdrop { background: #08122782; backdrop-filter: blur(3px); }
+.to-admin .ta-dialog h2 { margin: 7px 26px 16px 0; font-size: clamp(24px,2.4vw,35px); }
+.to-admin .ta-close { position: absolute; right: 12px; top: 12px; min-width: 36px; height: 36px; padding: 4px 8px; border: 0; border-radius: 3px; color: var(--ta-ink); background: var(--ta-tint); font-size: 16px; }
+.to-admin .ta-qrcode { display: grid; place-items: center; padding: 12px; border: 1px solid var(--ta-line); background: #fff; }
+.to-admin .ta-qrcode :is(svg,img,canvas) { display: block; width: min(100%,235px); height: auto; aspect-ratio: 1; }
+.to-admin .ta-print { display: none; }
+
+@media(max-width:1050px) {
+  .to-admin .ta-login-panel { padding: clamp(24px,4.5vw,70px); }
+  .to-admin .ta-split { grid-template-columns: 1fr; }
+  .to-admin .ta-stat { padding: 16px 14px; }
+}
+@media(max-width:780px) {
+  .to-admin .ta-layout { grid-template-columns: minmax(0,1fr); min-height: 0; background: #fff; }
+  .to-admin .ta-side {
+    position: static; min-height: 0; max-height: none; overflow: visible;
+    display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 12px; background: var(--ta-side); padding: 17px 18px 9px;
+  }
+  .to-admin .ta-sidebrand { grid-area: 1/1; }
+  .to-admin .ta-nav { display: flex; grid-column: 1/-1; grid-row: 2; gap: 5px; padding: 3px 0 5px; overflow-x: auto; white-space: nowrap; overscroll-behavior-x: contain; }
+  .to-admin .ta-nav button { flex: none; width: auto; min-height: 39px; padding: 8px 11px; }
+  .to-admin .ta-side-foot { grid-column: 2; grid-row: 1; text-align: right; margin: 0; padding: 0; border: 0; }
+  .to-admin .ta-main { min-height: 60vh; }
+  .to-admin .ta-topbar { min-height: 43px; padding: 7px 18px; }
+  .to-admin .ta-work { padding: 25px 18px 40px; }
+  .to-admin .ta-hero { margin-bottom: 15px; }
+  .to-admin .ta-table-scroll :is(th,td) { padding: 9px 8px; }
+}
+@media(max-width:610px) {
+  .to-admin .ta-login { grid-template-columns: 1fr; min-height: auto; }
+  .to-admin .ta-login-art { min-height: 0; padding: 27px 21px 29px; }
+  .to-admin .ta-login-art h1 { font-size: clamp(48px,11.8vw,72px); margin: 14px 0 15px; }
+  .to-admin .ta-login-orbit { width: 56%; top: 34%; left: 63%; }
+  .to-admin .ta-login-panel { padding: 30px 21px 42px; }
+  .to-admin .ta-login-form { max-width: none; gap: 13px; }
+  .to-admin .ta-hero { padding: 22px; gap: 14px; }
+  .to-admin .ta-statgrid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .to-admin .ta-stat { border: 0; border-bottom: 1px solid var(--ta-line); }
+  .to-admin .ta-stat:nth-child(odd) { border-right: 1px solid var(--ta-line); }
+  .to-admin .ta-stat:nth-last-child(-n+2) { border-bottom-color: transparent; }
+  .to-admin .ta-pagehead { align-items: flex-start; flex-direction: column; }
+  .to-admin .ta-panel,.to-admin .ta-form fieldset { padding: 15px; }
+  .to-admin .ta-fields { grid-template-columns: 1fr; }
+  .to-admin .ta-dynrow,.to-admin .ta-prizerow { flex-wrap: wrap; }
+  .to-admin .ta-tools { align-items: stretch; }
+  .to-admin .ta-listrow { flex-wrap: wrap; }
+  .to-admin :is(input:not([type=checkbox]):not([type=radio]),select,textarea) { min-height: 44px; font-size: 16px; }
+  .to-admin .ta-btn { min-height: 42px; }
+  .to-admin .ta-tabs button { min-height: 39px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .to-admin *, .to-admin *::before, .to-admin *::after { animation: none!important; transition: none!important; }
+}
+@page turn-admin-sheet { size: A4 portrait; margin: 16mm; }
+@media print {
+  html.to-print-admin,html.to-print-admin body,html.to-print-admin #main,html.to-print-admin .to-admin {
+    display: block!important; position: static!important; width: 100%!important; min-height: 0!important; height: auto!important;
+    margin: 0!important; padding: 0!important; overflow: visible!important; border: 0!important; background: #fff!important; color: #000!important;
+  }
+  html.to-print-admin body>*:not(#main),
+  html.to-print-admin #main>*:not(.to-admin):not(:has(.ta-print)),
+  html.to-print-admin .to-admin :not(.ta-print):not(.ta-print *):not(:has(.ta-print)) { display: none!important; }
+  html.to-print-admin .to-admin :has(.ta-print) { display: contents!important; }
+  html.to-print-admin .to-admin .ta-print {
+    page: turn-admin-sheet; display: block!important; width: 100%; text-align: center;
+    margin: 0; padding: 10mm 0 0; overflow: visible; break-inside: avoid;
+    color: #000!important; background: #fff!important; print-color-adjust: exact; -webkit-print-color-adjust: exact;
+  }
+  html.to-print-admin .ta-print :is(h1,h2) { font-size: 25pt; line-height: 1.25; margin: 7mm 0; }
+  html.to-print-admin .ta-print p { font-size: 12pt; margin: 4mm 0; overflow-wrap: anywhere; }
+  html.to-print-admin .ta-print .ta-qrcode { display: block; width: 110mm; margin: 7mm auto; padding: 0; border: 0; }
+  html.to-print-admin .ta-print :is(svg,img,canvas) { display: block; width: 110mm; height: 110mm; max-width: 100%; margin: 7mm auto; }
+}
+.to-admin .ta-login-form.ta-form h2 { font-size: clamp(33px,3.5vw,62px); }
+.to-admin .ta-login-art h1 i { color: #96b9ff; font-style: normal; }
+.to-admin .ta-login-form>a.ta-link { justify-self: start; color: #2446bb; font-size: 13px; font-weight: 700; }
+.to-admin .ta-hero .ta-hero-btn { background: #2347c9; color: #fff; border-color: #a3b7ff; }
+.to-admin .ta-hero .ta-hero-btn:hover { background: #163495; color: #fff; }
+.to-admin .ta-kv:has(>div) { grid-template-columns: 1fr; gap: 0; }
+.to-admin .ta-kv>div { display: grid; grid-template-columns: minmax(75px,.4fr) minmax(0,1fr); gap: 10px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--ta-line); }
+.to-admin .ta-kv>div:last-child { border: 0; }
+.to-admin ol.ta-questions { padding-inline-start: 1.4em; }
+.to-admin ol.ta-questions li { padding: 6px 0 6px 4px; overflow-wrap: anywhere; }
+.to-admin .ta-prizerow>label:has(input[type=number]) { flex: 0 1 84px; }
+.to-admin .ta-prizerow>label input { width: 100%; }
+.to-admin form.ta-form>.ta-panel+.ta-panel { margin-top: 0; }
+.to-admin .ta-split+.ta-panel { margin-top: 18px; }
+.to-admin .ta-check { padding: 6px 0; }
+@media(max-width:440px) {
+  .to-admin .ta-prizerow { display: grid; grid-template-columns: minmax(40px,.55fr) minmax(80px,1.4fr) minmax(44px,.64fr) auto; align-items: end; gap: 5px; }
+  .to-admin .ta-prizerow input { padding-inline: 6px; }
+  .to-admin .ta-prizerow .ta-mini { padding-inline: 6px; min-height: 42px; }
+  .to-admin .ta-eventrow { gap: 6px; }
+}
+.to-admin .ta-side-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 10px; }
+.to-admin .ta-side-foot .ta-link { min-height: 31px; font-size: 12px; }
+.to-admin .ta-tools { align-items: flex-end; margin: 16px 0 21px; }
+.to-admin .ta-tools>label { display: grid; gap: 5px; max-width: 100%; color: var(--ta-muted); font-size: 12px; font-weight: 690; }
+.to-admin .ta-tools>label :is(input,select) { width: 100%; min-width: min(150px,100%); }
+.to-admin .ta-ticket { display: block; font: 700 13px/1.4 var(--mono); color: var(--ta-ink); }
+.to-admin .ta-ticket+small { display: block; margin-top: 2px; color: var(--ta-muted); font-size: 11px; white-space: nowrap; }
+.to-admin .ta-dialog [data-ta-modal]>.ta-qrcode { margin: 15px 0; }
+.to-admin .ta-share { margin: 12px 0 15px; }
+.to-admin .ta-dialog .ta-kv+.ta-form { margin-top: 15px; }
+.to-admin .ta-alert[data-tone=error] { color: #81273e; background: #fdf1f4; border-left-color: #bd4366; }
+.to-admin .ta-hero *,.to-admin .ta-row-copy,.to-admin .ta-pagehead>div { overflow-wrap: anywhere; }
+.to-admin .ta-eventrow .ta-row-copy,.to-admin .ta-listrow .ta-row-copy { flex: 1; }
+@media(max-width:610px) {
+  .to-admin .ta-tools>label { flex: 1 1 140px; }
+  .to-admin .ta-side-foot { justify-content: flex-end; }
+  .to-admin .ta-statgrid:has(>.ta-stat:nth-child(3):last-child) { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .to-admin .ta-statgrid:has(>.ta-stat:nth-child(3):last-child) .ta-stat { padding: 13px 7px; border: 0; border-right: 1px solid var(--ta-line); }
+  .to-admin .ta-statgrid:has(>.ta-stat:nth-child(3):last-child) .ta-stat:last-child { border-right: 0; }
+}
+
+.tf-field{--tf-ink:#12192a;--tf-muted:#465267;--tf-line:#cdd4e1;min-height:calc(100svh - var(--bar,64px));box-sizing:border-box;background:#f5f7fb;color:var(--tf-ink);padding:clamp(27px,5.2vw,78px) clamp(16px,5vw,90px) clamp(46px,7vw,110px);font-family:var(--type,sans-serif)}
+.tf-field *{box-sizing:border-box}
+.tf-field .tf-header,.tf-field .tf-body{width:min(100%,646px);margin-inline:auto}
+.tf-field.tf-monitor .tf-header,.tf-field.tf-monitor .tf-body{width:min(100%,1350px)}
+.tf-field .tf-header{margin-bottom:clamp(24px,3vw,41px)}
+.tf-field .tf-kicker,.tf-field .tf-result-label{display:flex;align-items:center;gap:.65em;margin:0 0 12px;color:#253faf;font-size:12px;font-weight:800;letter-spacing:.07em}
+.tf-field .tf-kicker span{color:#758098}
+.tf-field .tf-header h1{margin:0;color:var(--tf-ink);font-size:clamp(31px,4.9vw,68px);font-weight:800;line-height:1.12;letter-spacing:-.064em;overflow-wrap:anywhere;word-break:keep-all}
+.tf-field h2{margin:0;font-size:clamp(23px,2.3vw,37px);letter-spacing:-.06em;line-height:1.22;overflow-wrap:anywhere;word-break:keep-all}
+.tf-field .tf-form,.tf-field .tf-notice{display:grid;gap:24px;padding:clamp(22px,4vw,46px);background:#fff;border:1px solid var(--tf-line);border-top:3px solid #264bff}
+.tf-field .tf-guide-copy,.tf-field .tf-notice p,.tf-field .tf-loading{margin:0;color:var(--tf-muted);font-size:clamp(15px,1.1vw,18px);font-weight:500;line-height:1.67;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere}
+.tf-field .tf-label{display:grid;gap:9px;color:var(--tf-ink);font-size:16px;font-weight:750;line-height:1.5;letter-spacing:-.035em;word-break:keep-all;overflow-wrap:anywhere}
+.tf-field :is(input,textarea){display:block;width:100%;border:1px solid #aab5c7;border-radius:7px;margin:0;padding:12px 14px;background:#fcfdff;color:#111c33;font:500 16px/1.5 var(--type,sans-serif);letter-spacing:-.015em;box-shadow:none}
+.tf-field textarea{resize:vertical;min-height:76px}
+.tf-field input::placeholder,.tf-field textarea::placeholder{color:#63718a;opacity:1}
+.tf-field input[readonly],.tf-field textarea[readonly]{background:#f0f3f8}
+.tf-field :is(button,input,textarea):focus-visible{outline:3px solid #345cff;outline-offset:3px}
+.tf-field .tf-action{justify-self:start;min-height:48px;max-width:100%;border:0;border-radius:32px;padding:12px 25px;background:#2445ec;color:#fff;font:750 16px/1.4 var(--type,sans-serif);letter-spacing:-.035em;text-align:center;cursor:pointer;overflow-wrap:anywhere;transition:background .15s ease}
+.tf-field .tf-action:hover{background:#1733c0}.tf-field .tf-action:disabled{background:#596aa4;color:#fff;cursor:wait}
+.tf-field .tf-status{color:#2350a2;font-size:14px;font-weight:650;line-height:1.55;margin:0;overflow-wrap:anywhere}
+.tf-field .tf-status:empty{display:none}
+.tf-field .tf-voucher{position:relative;display:grid;gap:19px;padding:clamp(25px,4.4vw,53px);overflow:hidden;background:#1936ae;color:#fff;border:1px solid #0c268e;border-radius:13px}
+.tf-field .tf-voucher p{margin:0;color:#e4eaff;font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+.tf-field .tf-code{display:block;border-block:1px dashed #9baffc;padding:clamp(18px,4vw,35px) 0;margin:4px 0;font:700 clamp(21px,5.5vw,43px)/1.2 var(--mono,monospace);letter-spacing:-.055em;overflow-wrap:anywhere;user-select:all}
+.tf-field .tf-voucher .tf-action{background:#fff;color:#152c8c}.tf-field .tf-voucher .tf-action:focus-visible{outline-color:#fff}
+.tf-field .tf-draw-layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);border:1px solid var(--tf-line);background:#fff;border-radius:16px;overflow:hidden}
+.tf-field .tf-stage{position:relative;isolation:isolate;display:grid;place-items:center;padding:clamp(30px,4vw,70px);background:radial-gradient(circle at 42% 34%,#eff3ff 1%,#d9e4ff 62%,#adc4ff 100%)}
+.tf-field .tf-wheel{width:min(100%,530px);aspect-ratio:1;position:relative}
+.tf-field .tf-wheel .sp-wheel-wrap{width:100%;height:100%;margin:0;transform:none}
+.tf-field .tf-wheel [data-sp-rotor]{transition:none!important;animation:none!important;transform-origin:center}
+.tf-field .tf-console{align-self:center;display:grid;gap:clamp(16px,2vw,26px);padding:clamp(24px,3.8vw,58px);min-width:0}
+.tf-field .tf-entry{display:grid;gap:17px;margin:0}
+.tf-field .tf-entry .tf-label{margin-top:5px}
+.tf-field .tf-ticket-input{font-variant-numeric:tabular-nums}
+.tf-field .tf-prizes{display:grid;gap:0;margin:0;padding:0;list-style:none;border-top:1px solid var(--tf-line)}
+.tf-field .tf-prizes li{display:flex;align-items:baseline;gap:12px;margin:0;padding:9px 0;border-bottom:1px solid #e1e6ee;color:#37425c;font-size:14px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+.tf-field .tf-prizes li b{flex:none;min-width:2.1em;color:#213fae;font-weight:750}
+.tf-field .tf-result-label{margin:0}
+.tf-field .tf-win-heading{display:grid;gap:9px}
+.tf-field .tf-win-rank{display:block;color:#2445ec;font-size:clamp(36px,4.2vw,70px);font-weight:850;line-height:1.08}
+.tf-field .tf-win-prize{font-size:clamp(25px,2.8vw,45px);font-weight:750;line-height:1.25}
+.tf-field .tf-win-heading:focus,.tf-field .tf-voucher h2:focus{outline:none}
+@media(max-width:780px){
+ .tf-field .tf-draw-layout{grid-template-columns:1fr}
+ .tf-field .tf-stage{padding:20px 28px 22px}
+ .tf-field .tf-wheel{width:min(100%,330px,37svh)}
+ .tf-field .tf-console{padding:clamp(20px,5vw,34px)}
+ .tf-field .tf-action{min-height:46px}
+}
+@media(max-width:440px){
+ .tf-field .tf-kicker{margin-bottom:9px}
+ .tf-field .tf-header{margin-bottom:18px}
+ .tf-field .tf-form,.tf-field .tf-notice{padding:20px;gap:20px}
+ .tf-field .tf-guide-copy{line-height:1.6}
+ .tf-field .tf-wheel{width:min(100%,245px,30svh)}
+}
+@media(prefers-reduced-motion:reduce){.tf-field .tf-action{transition:none}}
 </style>
 </head>
 <body>
@@ -877,7 +1278,7 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
   <button id="motion" class="motion-toggle" type="button" aria-pressed="false" aria-label="모션 일시정지" title="모션 일시정지"><span aria-hidden="true">Ⅱ</span></button><i class="page-progress" aria-hidden="true"></i>
 </header>
 <main id="main" tabindex="-1"></main>
-<footer class="site-foot"><a class="wordmark" href="#home" lang="en">TURN OUT</a><p>디자인 시안 · 샘플 인물 및 품목</p><button type="button" id="to-top">맨 위로 ↑</button></footer>
+<footer class="site-foot"><a class="wordmark" href="#home" lang="en">TURN OUT</a><p>디자인 시안 · 샘플 인물 및 품목</p><a class="admin-access" href="#admin">테스트 관리자</a><button type="button" id="to-top">맨 위로 ↑</button></footer>
 <template id="home-layout">
 <section id="event-hero"></section>
 <section class="journey" aria-labelledby="journey-title">
@@ -886,9 +1287,9 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
     <div class="j-main">
       <div class="j-copy"><h2 id="journey-title">현장에선 설렘을.<br><em>행사 뒤엔 데이터를.</em></h2>
         <ol class="j-steps" role="list" aria-label="현장 이벤트 진행 순서">
-          <li class="is-active" aria-current="step"><span aria-hidden="true">01</span><div><strong>QR로 설문에 참여하고</strong><p>참가자가 휴대폰으로 현장 QR을 스캔해 설문을 작성해요.</p></div></li>
-          <li><span aria-hidden="true">02</span><div><strong>응모권 한 장으로 룰렛을 돌리면</strong><p>발급된 번호를 현장 모니터에 입력해요. 한 번호로 한 번 추첨해요.</p></div></li>
-          <li><span aria-hidden="true">03</span><div><strong>누가 무엇을 받았는지 남아요</strong><p>참여자 정보, 설문 응답, 지급 경품을 한 기록에서 확인해요.</p></div></li>
+          <li class="is-active" aria-current="step"><div class="j-step-face"><span aria-hidden="true">01</span><div><strong>QR로 설문에 참여하고</strong><p>참가자가 휴대폰으로 현장 QR을 스캔해 설문을 작성해요.</p></div></div></li>
+          <li><div class="j-step-face"><span aria-hidden="true">02</span><div><strong>응모권 한 장으로 룰렛을 돌리면</strong><p>발급된 번호를 현장 모니터에 입력해요. 한 번호로 한 번 추첨해요.</p></div></div></li>
+          <li><div class="j-step-face"><span aria-hidden="true">03</span><div><strong>누가 무엇을 받았는지 남아요</strong><p>참여자 정보, 설문 응답, 지급 경품을 한 기록에서 확인해요.</p></div></div></li>
         </ol>
         <a class="action-link light" href="#program">이벤트 프로그램 체험하기 <span aria-hidden="true">↗</span></a>
       </div>
@@ -1311,7 +1712,1583 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
     return releasePrevious;
   };
 })();
-</script><script>(() => {
+</script><script>/* QRCode for JavaScript — Copyright (c) 2009 Kazuhiko Arase. MIT license.
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+Adapted from npm qrcode-terminal. Distribution license:
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+==============================================================
+This product also include the following software:
+==============================================================
+
+ QRCode for JavaScript
+
+ Copyright (c) 2009 Kazuhiko Arase
+
+ URL: http://www.d-project.com/
+
+ Licensed under the MIT license:
+   http://www.opensource.org/licenses/mit-license.php
+
+ The word "QR Code" is registered trademark of
+ DENSO WAVE INCORPORATED
+   http://www.denso-wave.com/qrcode/faqpatent-e.html
+
+Located in ./vendor/QRCode
+- project has been modified to work in Node and some refactoring was done for code cleanup
+
+*/
+(() => {
+const factories={}; const loaded={};
+function require(name){const key=name.replace(/^\.\//,"");if(!loaded[key]){const module={exports:{}};loaded[key]=module;factories[key](module,require);}return loaded[key].exports;}
+factories["QR8bitByte"]=function(module,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+};
+factories["QRBitBuffer"]=function(module,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+
+	getLengthInBits : function() {
+		return this.length;
+	},
+
+	putBit : function(bit) {
+
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+};
+factories["QRErrorCorrectLevel"]=function(module,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+};
+factories["QRMaskPattern"]=function(module,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+};
+factories["QRMath"]=function(module,require){
+var QRMath = {
+
+	glog : function(n) {
+
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+
+		return QRMath.LOG_TABLE[n];
+	},
+
+	gexp : function(n) {
+
+		while (n < 0) {
+			n += 255;
+		}
+
+		while (n >= 256) {
+			n -= 255;
+		}
+
+		return QRMath.EXP_TABLE[n];
+	},
+
+	EXP_TABLE : new Array(256),
+
+	LOG_TABLE : new Array(256)
+
+};
+
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+};
+factories["QRMode"]=function(module,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+};
+factories["QRPolynomial"]=function(module,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+
+	getLength : function() {
+		return this.num.length;
+	},
+
+	multiply : function(e) {
+
+		var num = new Array(this.getLength() + e.getLength() - 1);
+
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+
+		return new QRPolynomial(num, 0);
+	},
+
+	mod : function(e) {
+
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+
+		var num = new Array(this.getLength() );
+
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+};
+factories["QRRSBlock"]=function(module,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+
+	// 7
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+
+	// 10
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+
+	var list = [];
+
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );
+		}
+	}
+
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+};
+factories["QRUtil"]=function(module,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+
+        switch (maskPattern) {
+
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0;
+        var col = 0;
+
+
+        // LEVEL1
+
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row, col + 1) &&
+                         qrCode.isDark(row, col + 2) &&
+                         qrCode.isDark(row, col + 3) &&
+                         qrCode.isDark(row, col + 4) &&
+                        !qrCode.isDark(row, col + 5) &&
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;
+    }
+
+};
+
+module.exports = QRUtil;
+
+};
+factories["index"]=function(module,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+
+	makeImpl : function(test, maskPattern) {
+
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+
+		for (var row = 0; row < this.moduleCount; row++) {
+
+			this.modules[row] = new Array(this.moduleCount);
+
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+
+		for (var r = -1; r <= 7; r++) {
+
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+
+			for (var c = -1; c <= 7; c++) {
+
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) ||
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) ||
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}
+		}
+	},
+
+	getBestMaskPattern : function() {
+
+		var minLostPoint = 0;
+		var pattern = 0;
+
+		for (var i = 0; i < 8; i++) {
+
+			this.makeImpl(true, i);
+
+			var lostPoint = QRUtil.getLostPoint(this);
+
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+
+		return pattern;
+	},
+
+	createMovieClip : function(target_mc, instance_name, depth) {
+
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+
+			var y = row * cs;
+
+			for (var col = 0; col < this.modules[row].length; col++) {
+
+				var x = col * cs;
+				var dark = this.modules[row][col];
+
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+
+	setupPositionAdjustPattern : function() {
+
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+
+		for (var i = 0; i < pos.length; i++) {
+
+			for (var j = 0; j < pos.length; j++) {
+
+				var row = pos[i];
+				var col = pos[j];
+
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+
+				for (var r = -2; r <= 2; r++) {
+
+					for (var c = -2; c <= 2; c++) {
+
+						if (Math.abs(r) === 2 ||
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+
+	setupTypeNumber : function(test) {
+
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+
+	setupTypeInfo : function(test, maskPattern) {
+
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+
+		// vertical
+		for (var v = 0; v < 15; v++) {
+
+			mod = (!test && ( (bits >> v) & 1) === 1);
+
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+
+			mod = (!test && ( (bits >> h) & 1) === 1);
+
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+
+	},
+
+	mapData : function(data, maskPattern) {
+
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+
+			if (col === 6) col--;
+
+			while (true) {
+
+				for (var c = 0; c < 2; c++) {
+
+					if (this.modules[row][col - c] === null) {
+
+						var dark = false;
+
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+
+						if (mask) {
+							dark = !dark;
+						}
+
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+
+				row += inc;
+
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+
+	var buffer = new QRBitBuffer();
+
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" +
+            buffer.getLengthInBits() +
+            ">" +
+            totalDataCount * 8 +
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+
+		dcdata[r] = new Array(dcCount);
+
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+};
+window.turnoutQR = value => {
+  const Code=require('index'), qr=new Code(-1,require('QRErrorCorrectLevel').M);
+  qr.addData(new URL(value).href); qr.make();
+  const size=qr.getModuleCount(), cells=[];
+  for(let row=0;row<size;row++) for(let column=0;column<size;column++)
+    if(qr.isDark(row,column)) cells.push('M'+(column+4)+' '+(row+4)+'h1v1h-1z');
+  return '<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="현장 설문 QR 코드" viewBox="0 0 '+(size+8)+' '+(size+8)+'" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="white"/><path d="'+cells.join('')+'" fill="#091126"/></svg>';
+};
+})();
+
+(() => {
+  'use strict';
+  const base = 'https://tqpvkqpdqihmendtsbbg.supabase.co/rest/v1/rpc/';
+  const publishable = 'sb_publishable_rZyIqioBLKUjaJaRd19HBw_xGrEoGKJ';
+  const privateKey = 'turnout.test.workspace.v1';
+  const loginKey = 'turnout.test.open.v1';
+  const demoPrizes = [
+    {rank:1,name:'기프트 카드 5만원권',quantity:1}, {rank:2,name:'블루투스 스피커',quantity:3},
+    {rank:3,name:'브랜드 텀블러',quantity:5}, {rank:4,name:'커피 쿠폰',quantity:10},
+    {rank:5,name:'기념 스티커 팩',quantity:200}
+  ];
+  let opening = null;
+  function storage(scope) {
+    try { return window[scope]; } catch { throw new Error('테스트 데이터를 이어서 쓰려면 이 사이트의 브라우저 저장소를 허용해 줘.'); }
+  }
+  function capability() {
+    const local = storage('localStorage');
+    let value = local.getItem(privateKey);
+    if (!/^[a-f0-9]{64}$/.test(value || '')) {
+      value = Array.from(window.crypto.getRandomValues(new Uint8Array(32)), n => n.toString(16).padStart(2,'0')).join('');
+      local.setItem(privateKey, value);
+    }
+    return value;
+  }
+  async function rpc(name,body) {
+    let response;
+    try {
+      response = await window.fetch(base+name, {
+        method:'POST', headers:{apikey:publishable,'Content-Type':'application/json'},
+        body:JSON.stringify(body), cache:'no-store', referrerPolicy:'no-referrer'
+      });
+    } catch { throw new Error('서버에 연결하지 못했어. 연결 상태를 확인하고 다시 시도해 줘.'); }
+    if (!response.ok) {
+      const error = await response.json().catch(()=>null);
+      const detail = error?.code==='P0001' ? error.message : '요청을 처리하지 못했어. 입력 내용과 연결 상태를 확인해 줘.';
+      throw new Error(detail);
+    }
+    return response.json();
+  }
+  const publicCall = (action,payload) => rpc('turnout_public',{action,payload});
+  const privateCall = (action,payload) => rpc('turnout_workspace',{action,payload,credential:capability()});
+  function openWorkspace() {
+    if (!opening) opening=privateCall('open',{}).catch(e=>{opening=null;throw e;});
+    return opening;
+  }
+  function isLoggedIn() { return storage('sessionStorage').getItem(loginKey)==='yes'; }
+  async function manage(action,payload={}) {
+    if (!isLoggedIn()) throw new Error('테스트 관리자로 로그인해 줘.');
+    await openWorkspace();
+    return privateCall(action,payload);
+  }
+  // Reuse the same request after a lost reply so one ticket or award cannot be issued twice.
+  async function once(action,id,identity,payload) {
+    const session=storage('sessionStorage');
+    const key='turnout.test.pending.'+action+'.'+id+'.'+(action==='draw'?identity:'survey');
+    let previous;
+    try { previous=JSON.parse(session.getItem(key)); } catch {}
+    const requestId=previous?.identity===identity ? previous.requestId : window.crypto.randomUUID();
+    session.setItem(key,JSON.stringify({identity,requestId}));
+    const result=await publicCall(action,{...payload,id,requestId});
+    session.removeItem(key);
+    return result;
+  }
+  window.TurnoutStore={
+    demoPrizes,isLoggedIn,
+    async login(username,password) {
+      if (username!=='admin'||password!=='7979') throw new Error('아이디 또는 비밀번호를 확인해 줘.');
+      await openWorkspace(); storage('sessionStorage').setItem(loginKey,'yes');
+    },
+    logout() { storage('sessionStorage').removeItem(loginKey); },
+    listEvents:()=>manage('events'), saveEvent:p=>manage('saveEvent',p),
+    listEntries:id=>manage('entries',{id}), deliver:(id,ticket)=>manage('deliver',{id,ticket}),
+    listInquiries:()=>manage('inquiries'), saveInquiry:p=>manage('saveInquiry',p),
+    getEvent:id=>publicCall('event',{id}),
+    submitEntry:(id,participant,answers)=>once('submit',id,JSON.stringify([participant,answers]),{participant,answers}),
+    draw:(id,value)=>{const ticket=value.trim().toUpperCase();return once('draw',id,ticket,{ticket});},
+    async inquiryLink() {return (await openWorkspace()).inbox;},
+    async createInquiry(data,inbox) {return publicCall('inquire',{...data,inbox:inbox||(await openWorkspace()).inbox});}
+  };
+})();
+
+(() => {
   const ink = '#0b1737';
   const blue = '#2451ff';
   const light = '#dae7ff';
@@ -1545,6 +3522,45 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 
   const sessions = new WeakMap();
   const rotation = degrees => 'rotate(' + degrees + 'deg)';
+  const palette = [
+    { fill: '#ffffff', ink: '#0b1020' }, { fill: '#2152ff', ink: '#ffffff' },
+    { fill: '#d6e4ff', ink: '#0b1020' }, { fill: '#101729', ink: '#ffffff' },
+    { fill: '#86a8ff', ink: '#0b1020' }
+  ];
+  const rankOf = (prize, index) => Number.isSafeInteger(prize.rank) && prize.rank > 0 ? prize.rank : index + 1;
+  const quantityOf = prize => Number.isSafeInteger(prize.quantity) && prize.quantity > 0 ? prize.quantity : 0;
+
+  function circlePoint(radius, degrees) {
+    const a = degrees * Math.PI / 180;
+    return [(155 + radius * Math.sin(a)).toFixed(3), (155 - radius * Math.cos(a)).toFixed(3)].join(' ');
+  }
+  window.turnRankedWheel = function (prizes) {
+    const step = 360 / Math.max(1, prizes.length);
+    const marks = [
+      '<path d="M-5 0H5M0-5V5M-3.5-3.5l7 7m-7 0l7-7"/>', '<circle r="4.6"/>',
+      '<path d="M0-5l5 5-5 5-5-5z"/>', '<path d="M-5 3l5-7 5 7z"/>', '<path d="M-5-2H5M-5 2H5"/>'
+    ];
+    const sectors = prizes.map((prize, index) => {
+      const theme = palette[index % palette.length];
+      const angle = index * step;
+      const start = circlePoint(145, angle - step / 2), end = circlePoint(145, angle + step / 2);
+      const contour = prizes.length === 1 ? 'M155 10a145 145 0 1 1 0 290a145 145 0 1 1 0-290Z'
+        : 'M155 155L' + start + 'A145 145 0 0 1 ' + end + 'Z';
+      const size = Math.max(9, Math.min(26, 155 / prizes.length));
+      return '<path d="' + contour + '" stroke="#0b1020" stroke-width="1" fill="' + theme.fill + '"/>' +
+        '<g transform="rotate(' + angle + ' 155 155)" fill="' + theme.ink + '">' +
+        '<g transform="translate(155 39)" stroke="' + theme.ink + '" stroke-width="1.7" fill="none">' + marks[index % marks.length] + '</g>' +
+        '<text x="155" y="78" text-anchor="middle" font-family="inherit" font-size="' + size + '" font-weight="850">' + rankOf(prize, index) + '등</text></g>';
+    }).join('');
+    const pins = Array.from({ length: 40 }, (_, index) => {
+      const [x, y] = circlePoint(149.6, index * 9).split(' ');
+      return '<circle cx="' + x + '" cy="' + y + '" r="1.15" fill="#fff"/>';
+    }).join('');
+    const svg = '<svg aria-hidden="true" viewBox="0 0 310 310"><circle cx="155" cy="155" r="154" fill="#0b1020"/>' + sectors +
+      '<circle cx="155" cy="155" r="141" fill="none" stroke="#0b1020" stroke-opacity=".23"/>' + pins + '</svg>';
+    return window.turnPrizeWheel(svg);
+  };
+
 
   window.disposeProgramDemo = page => sessions.get(page)?.(true);
 
@@ -1556,16 +3572,20 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
     const panel = document.createElement('div');
     panel.className = 'beta-content';
     panel.innerHTML = `
-      <header class="beta-header"><h2 id="sp-dlg-title">룰렛 베타 체험</h2></header>
+      <header class="beta-header">
+        <h2 id="sp-dlg-title">룰렛 베타 체험</h2>
+        <div class="beta-result" data-beta-result role="status" aria-live="polite" aria-atomic="true">
+          <span data-beta-rank>추첨 대기</span><strong data-beta-name></strong>
+        </div>
+      </header>
       <div class="beta-layout">
         <div class="beta-stage"><div class="beta-wheel-mount">
-          ${window.turnPrizeWheel()}
+          ${window.turnRankedWheel(prizes)}
           <button type="button" class="beta-wheel-target" data-beta-wheel aria-label="룰렛판을 눌러 돌리기"></button>
         </div></div>
         <section class="beta-prizes" aria-labelledby="beta-prizes-heading">
-          <h3 id="beta-prizes-heading">샘플 경품</h3>
+          <div class="beta-list-heading"><h3 id="beta-prizes-heading">샘플 경품</h3><span>당첨 인원</span></div>
           <ol class="beta-list"></ol>
-          <p class="beta-result" data-beta-result role="status" aria-live="polite" aria-atomic="true">룰렛을 돌려 경품을 뽑아 보세요.</p>
           <button type="button" class="sp-pill beta-spin" data-beta-spin>
             <span data-beta-spin-label>룰렛 돌리기</span><span aria-hidden="true">↻</span>
           </button>
@@ -1574,22 +3594,27 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
     body.replaceChildren(panel);
     dialog.classList.add('sp-beta-dialog');
     const disc = panel.querySelector('[data-sp-rotor]');
-    const sectorPaths = disc.querySelectorAll('svg > path');
     const list = panel.querySelector('.beta-list');
-    const rows = prizes.map((name, index) => {
+    const rows = prizes.map((prize, index) => {
       const row = document.createElement('li');
       row.setAttribute('data-beta-prize', String(index));
-      row.style.setProperty('--beta-swatch', sectorPaths[index]?.getAttribute('fill') || '#e4eaff');
-      const label = document.createElement('span');
-      label.textContent = name;
-      row.appendChild(label);
-      list.appendChild(row);
+      const theme = palette[index % palette.length];
+      row.style.setProperty('--beta-swatch', theme.fill);
+      row.style.setProperty('--beta-ink', theme.ink);
+      const rank = document.createElement('b'), label = document.createElement('span');
+      const count = document.createElement('span');
+      rank.className = 'beta-row-rank'; rank.textContent = rankOf(prize, index) + '등';
+      label.className = 'beta-row-name'; label.textContent = prize.name;
+      count.className = 'beta-row-quantity'; count.textContent = quantityOf(prize).toLocaleString('ko-KR') + '명';
+      row.append(rank, label, count); list.appendChild(row);
       return row;
     });
     window.mountButtonFills?.(panel);
     const button = panel.querySelector('[data-beta-spin]');
     const wheelButton = panel.querySelector('[data-beta-wheel]');
     const result = panel.querySelector('[data-beta-result]');
+    const displayRank = panel.querySelector('[data-beta-rank]'), displayName = panel.querySelector('[data-beta-name]');
+    const total = prizes.reduce((sum, prize) => sum + quantityOf(prize), 0);
     const labels = button.querySelectorAll('[data-beta-spin-label]');
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
     let restingAngle = 0, pending = null, active = true;
@@ -1611,7 +3636,8 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
       disc.style.transform = rotation(restingAngle);
       stopAnimation(job);
       rows[job.index].setAttribute('data-beta-winner', '');
-      result.textContent = prizes[job.index] + ' 당첨!';
+      displayRank.textContent = rankOf(prizes[job.index], job.index) + '등 당첨';
+      displayName.textContent = prizes[job.index].name;
       result.setAttribute('data-has-result', '');
       setBusy(false, '다시 돌리기');
       if (document.activeElement === dialog || document.activeElement === document.body) {
@@ -1626,8 +3652,13 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
       else pending.animation?.play();
     }
     function spin() {
-      if (!active || !dialog.open || pending) return;
-      const index = Math.floor(Math.random() * prizes.length);
+      if (!active || !dialog.open || pending || !total) return;
+      // The public sandbox samples the configured winner counts anew on every spin.
+      let ticket = Math.floor(Math.random() * total);
+      const index = prizes.findIndex(prize => {
+        ticket -= quantityOf(prize);
+        return ticket < 0;
+      });
       // Sector zero is at twelve o'clock; sectors progress clockwise beneath the fixed pointer.
       const destination = (360 - index * 360 / prizes.length) % 360;
       const stop = restingAngle + 1080 + (destination - restingAngle + 360) % 360;
@@ -1635,7 +3666,8 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
       pending = job;
       for (const row of rows) row.removeAttribute('data-beta-winner');
       result.removeAttribute('data-has-result');
-      result.textContent = '룰렛이 돌아가고 있어요.';
+      displayRank.textContent = '추첨 중';
+      displayName.textContent = '';
       setBusy(true, '돌리는 중');
       disc.style.transform = rotation(stop);
       if (quiet() || !disc.animate) { finish(job); return; }
@@ -1670,7 +3702,8 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
     window.addEventListener('turnmotionchange', sync);
     media.addEventListener?.('change', sync);
     dialog.showModal();
-    button.focus({ preventScroll: true });
+    if (total > 0) button.focus({ preventScroll: true });
+    else { setBusy(true, '추첨 대기'); displayRank.textContent = '준비된 경품이 없어요'; }
   };
 })();
 
@@ -1715,7 +3748,7 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
     }).join('');
     return '<svg viewBox="0 0 310 310" aria-hidden="true"><circle cx="155" cy="155" r="154" fill="#0b1020"/>'+parts+'<circle cx="155" cy="155" r="141" fill="none" stroke="#0b1020" stroke-opacity=".24" stroke-width="1"/>'+Array.from({length:36},(_,i)=>{const [x,y]=pt(149.6,i*10);return '<circle cx="'+x+'" cy="'+y+'" r="1.2" fill="#ffffff"/>'}).join('')+'</svg>';
   };
-  const turnPrizeWheel = () => '<div class="sp-wheel-wrap"><div class="sp-wheel-disc" data-sp-rotor>'+wheelSVG()+'</div><div class="sp-hub" aria-hidden="true"></div><i class="sp-pointer" aria-hidden="true"></i></div>';
+  const turnPrizeWheel = (svg = wheelSVG()) => '<div class="sp-wheel-wrap"><div class="sp-wheel-disc" data-sp-rotor>'+svg+'</div><div class="sp-hub" aria-hidden="true"></div><i class="sp-pointer" aria-hidden="true"></i></div>';
   window.turnPrizeWheel = turnPrizeWheel;
   const shell = (key,inside) => '<article class="subpage sp-'+key+'">'+inside+'<dialog class="sp-dialog" aria-labelledby="sp-dlg-title"><button type="button" class="sp-close" aria-label="닫기" data-sp-close>×</button><div class="sp-dialog-body"></div></dialog></article>';
   const program = () => shell('program', `
@@ -1767,7 +3800,7 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
   );
   const agencyPage = () => shell('agency', `
     <header class="sp-brief-head" data-sp-stage><div class="sp-brief-copy"><p class="sp-label">이벤트대행 접수</p><h1 class="sp-type" aria-label="Event Brief">Event<br><span>Brief<i>.</i></span></h1><h2>어떤 행사를 준비할까요?</h2><p>기획부터 현장 운영까지,<br>필요한 서비스와 행사 조건을 알려주세요.</p><button class="sp-text-btn" data-sp-jump="sp-agency-form">문의서 작성 ↓</button></div><div class="sp-paper-stage" aria-hidden="true"><div class="sp-sheet sp-sheet-back"></div><div class="sp-sheet sp-sheet-mid"></div><div class="sp-sheet sp-sheet-front"><div class="sp-sheet-corner"></div><div class="sp-print-lines"></div><span>행사<br>문의서</span><div class="sp-print-row">일정</div><div class="sp-print-row">장소</div><div class="sp-print-row">규모</div></div></div></header>
-    <section class="sp-agency-grid" data-sp-stage id="sp-agency-form"><div class="sp-section-heading sp-sticky"><p class="sp-label">이벤트대행 접수</p><h2>행사 문의서</h2><p>일정과 규모에 맞춰 필요한 서비스를 선택해 주세요. 이 시안에서는 실제 전송 없이 작성한 내용을 확인할 수 있습니다.</p></div>
+    <section class="sp-agency-grid" data-sp-stage id="sp-agency-form"><div class="sp-section-heading sp-sticky"><p class="sp-label">이벤트대행 접수</p><h2>행사 문의서</h2><p>테스트 문의서를 작성하고 관리자 문의함에 접수해 봐. 실제 고객 정보 대신 예시 행사명과 일정만 입력해 줘.</p></div>
     <form class="sp-form" data-sp-form><label>문의 분야<select name="service">${['행사 기획·대행','이벤트 프로그램','프로모터·행사 MC','물품 렌탈'].map(s=>'<option>'+s+'</option>').join('')}</select></label>
     <label>행사명<input name="title" required maxlength="80" placeholder="예시 · 브랜드 신제품 팝업"></label><div class="sp-form-pair"><label>희망 일정<input name="date" type="date"></label><label>예상 인원<input name="size" inputmode="numeric" type="number" min="1" placeholder="명"></label></div>
     <label>행사 장소<input name="place" maxlength="100" placeholder="예시 · 서울 성수동"></label><label>예산 및 요청 사항<textarea name="description" rows="3" maxlength="1500" placeholder="예산 범위와 필요한 기획·운영 범위를 알려주세요."></textarea></label><button type="submit" class="sp-pill">작성 내용 확인 ${direction}</button></form></section>`
@@ -1782,7 +3815,7 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
   }
   function renderRecords(page){
     const el=page.querySelector('[data-sp-records]');
-    if(el) el.innerHTML=[...demoRecords,...sampleRows].slice(0,5).map(row=>'<tr>'+row.map(col=>'<td>'+col+'</td>').join('')+'</tr>').join('');
+    if(el) el.innerHTML=[...demoRecords,...sampleRows].slice(0,5).map(row=>'<tr>'+row.map(col=>'<td>'+escapeText(col)+'</td>').join('')+'</tr>').join('');
   }
   function paintDirectory(page,key,filter) {
     if(key==='people'){
@@ -1845,8 +3878,38 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
     if(!page||page.dataset.bound) return;
     page.dataset.bound='1';
     let currentFilter='전체';
+    let inquiryDraft;
     const dlg=page.querySelector('.sp-dialog');
-    if(key==='program') renderRecords(page);
+    let openingPreview = false;
+    function startDemo(prizes) {
+      window.openProgramDemo(page, prizes, prize => {
+        demoRecords.unshift(['체험 '+(++demoDrawCount), '체험 · 설문 생략', prize.rank+'등 · '+prize.name]);
+        if(demoRecords.length>5) demoRecords.pop();
+        renderRecords(page);
+      });
+    }
+    function previewId() {
+      const query=window.location.hash.split('?')[1];
+      return query ? new URLSearchParams(query).get('preview') : null;
+    }
+    async function openDemo(){
+      const id=previewId();
+      if(!id) {startDemo(window.TurnoutStore.demoPrizes);return;}
+      if(openingPreview)return;
+      openingPreview=true;
+      const trigger=page.querySelector('[data-sp-demo]');
+      trigger.disabled=true;
+      try {
+        const event=await window.TurnoutStore.getEvent(id);
+        if(page.isConnected)startDemo(event.prizes);
+      }catch(error){
+        if(page.isConnected) showDialog(page,'<h2 id="sp-dlg-title">행사 룰렛 미리보기</h2><p>'+escapeText(error.message)+'</p><button class="sp-pill" data-sp-close>닫기</button>');
+      }finally{openingPreview=false;trigger.disabled=false;}
+    }
+    if(key==='program') {
+      renderRecords(page);
+      if(previewId()) openDemo();
+    }
     if(key==='people'||key==='rental') paintDirectory(page,key,currentFilter);
     if(key==='agency'&&requestContext){
       const [service,...detail]=requestContext.split('|');
@@ -1865,11 +3928,21 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
       if(!b) return;
       if(b.hasAttribute('data-sp-close')){dlg.close();return;}
       if(b.hasAttribute('data-sp-demo')){
-        window.openProgramDemo(page, wins, prize => {
-          demoRecords.unshift(['체험 '+(++demoDrawCount), '체험 · 설문 생략', prize]);
-          if(demoRecords.length>5) demoRecords.pop();
-          renderRecords(page);
-        });
+        openDemo();
+        return;
+      }
+      if(b.hasAttribute('data-sp-inquiry-send') && inquiryDraft){
+        const draft=inquiryDraft;
+        const note=dlg.querySelector('[data-sp-inquiry-note]');
+        b.disabled=true;
+        const query=window.location.hash.split('?')[1]||'';
+        const inbox=new URLSearchParams(query).get('inbox');
+        window.TurnoutStore.createInquiry(draft,inbox).then(()=>{
+          if(!page.isConnected || inquiryDraft!==draft) return;
+          inquiryDraft=null;
+          page.querySelector('[data-sp-form]').reset();
+          if(dlg.open) showDialog(page,'<p class="sp-label">테스트 문의</p><h2 id="sp-dlg-title">문의가 접수됐어.</h2><p>관리자 문의함에서 접수 상태를 확인할 수 있어.</p><button type="button" class="sp-pill" data-sp-close>닫기</button>');
+        }).catch(error=>{if(b.isConnected){note.textContent=error.message;b.disabled=false;}});
         return;
       }
       if(b.hasAttribute('data-sp-jump')){page.querySelector('#'+b.dataset.spJump)?.scrollIntoView({block:'start'});return;}
@@ -1901,7 +3974,9 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
       e.preventDefault();
       const f=e.target, fields=new FormData(f);
       if(f.matches('[data-sp-form]')){
-        showDialog(page,'<p class="sp-label">문의서 미리보기</p><h2 id="sp-dlg-title">작성 내용을<br>확인하세요.</h2><dl class="sp-review">'+[['문의 분야','service'],['행사명','title'],['희망 일정','date'],['예상 인원','size'],['행사 장소','place'],['예산·요청 사항','description']].filter(([,k])=>fields.get(k)).map(([label,k])=>'<div><dt>'+label+'</dt><dd>'+escapeText(fields.get(k))+(k==='size'?'명':'')+'</dd></div>').join('')+'</dl><p>작성 체험용으로, 입력한 내용을 저장하거나 전송하지 않습니다.</p><button class="sp-pill" data-sp-close>돌아가기 '+direction+'</button>');
+        const draft = Object.fromEntries(['service','title','date','size','place','description'].map(key=>[key,String(fields.get(key)||'')]));
+        if(!inquiryDraft || Object.keys(draft).some(key=>draft[key]!==inquiryDraft[key])) inquiryDraft={...draft,id:window.crypto.randomUUID()};
+        showDialog(page,'<p class="sp-label">문의서 미리보기</p><h2 id="sp-dlg-title">작성 내용을<br>확인하세요.</h2><dl class="sp-review">'+[['문의 분야','service'],['행사명','title'],['희망 일정','date'],['예상 인원','size'],['행사 장소','place'],['예산·요청 사항','description']].filter(([,k])=>fields.get(k)).map(([label,k])=>'<div><dt>'+label+'</dt><dd>'+escapeText(fields.get(k))+(k==='size'?'명':'')+'</dd></div>').join('')+'</dl><p data-sp-inquiry-note role="status">접수하면 이 테스트 공간의 관리자 문의함에 저장돼.</p><button class="sp-pill" type="button" data-sp-inquiry-send>테스트 문의 접수</button> <button class="sp-text-btn" type="button" data-sp-close>돌아가기 '+direction+'</button>');
       }
     });
   };
@@ -1953,6 +4028,700 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
       window.removeEventListener('resize', schedule);
       media.removeEventListener('change', schedule);
     };
+  };
+})();
+
+(() => {
+  'use strict';
+  const tabs = [['dashboard','운영 대시보드'],['events','행사·룰렛'],['entries','참여·경품 기록'],['inquiries','문의·견적'],['schedule','섭외·렌탈 일정']];
+  const statuses = ['준비','진행','종료'];
+  const inquiryStates = ['접수','상담 중','확정','행사 전환','종료'];
+  const elide = value => String(value ?? '').trim();
+  const esc = value => String(value ?? '').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  function button(action, label, id='', style='') {
+    return `<button type="button" class="ta-btn ${style}" data-ta="${action}" data-id="${esc(id)}">${esc(label)}</button>`;
+  }
+  function options(items, current) {
+    return items.map(s=>`<option value="${esc(s)}" ${s===current?'selected':''}>${esc(s)}</option>`).join('');
+  }
+  const chip = (label,tone='gray') => `<span class="ta-status" data-tone="${tone}">${esc(label)}</span>`;
+  const eventChip = e => chip(e.status || '준비',e.status==='진행'?'green':e.status==='종료'?'gray':'blue');
+  const empty = text => `<p class="ta-empty">${esc(text)}</p>`;
+  const period = e => [e.startDate,e.endDate!==e.startDate?e.endDate:''].filter(Boolean).join(' – ') || '일정 미정';
+  const isoToday = () => new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  function when(s) {
+    if(!s || !Number.isFinite(Date.parse(s))) return '—';
+    return new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(s));
+  }
+  const urlFor=(kind,id)=>location.href.split('#')[0]+'#'+kind+'?id='+encodeURIComponent(id);
+  const external=(url,label,style='')=>`<a class="ta-btn ${style}" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`;
+  const head=(kicker,title,desc,actions='')=>`<header class="ta-pagehead"><div><p class="ta-eyebrow">${esc(kicker)}</p><h1>${esc(title)}</h1>${desc?`<p class="ta-intro">${esc(desc)}</p>`:''}</div><div class="ta-actions">${actions}</div></header>`;
+  const panel=(title,inside,actions='')=>`<section class="ta-panel"><div class="ta-panelhead"><h2>${esc(title)}</h2>${actions}</div>${inside}</section>`;
+  const group=(label,html,wide=false)=>`<label class="${wide?'ta-wide':''}">${esc(label)}${html}</label>`;
+  const input=(name,value='',extra='')=>`<input name="${name}" value="${esc(value)}" ${extra}>`;
+  const stat=(name,value)=>`<div class="ta-stat"><small>${esc(name)}</small><strong>${esc(value)}</strong></div>`;
+  const normalize=s=>elide(s).replace(/\s+/g,'').toLowerCase();
+  const uid=()=>crypto.randomUUID();
+  function eventRow(e) {
+    return `<div class="ta-eventrow"><div class="ta-row-copy"><strong>${esc(e.title)}</strong><small>${esc(period(e))} · ${esc(e.client || '주최 미정')}</small></div>${eventChip(e)}${button('open','행사 열기',e.id,'ta-link')}</div>`;
+  }
+  function loginView() {
+    return `<div class="ta-login"><div class="ta-login-art"><p class="ta-eyebrow">TURN OUT / ADMIN</p><h1 lang="en">Event<br>Control<i>.</i></h1><div class="ta-login-orbit" aria-hidden="true"><i></i><i></i><i></i></div><small>행사 운영 콘솔</small></div><div class="ta-login-panel"><form class="ta-login-form ta-form" data-ta-form="login"><p class="ta-eyebrow">TEST WORKSPACE</p><h2>운영자 로그인</h2><p>이 브라우저의 테스트 공간에서 행사와 현장 기록을 관리합니다. 실제 고객명이나 연락처 대신 가상 정보로 이용해 주세요.</p>${group('아이디',input('username','','required autocomplete="username" autocapitalize="none" spellcheck="false"'))}${group('비밀번호','<input name="password" type="password" required autocomplete="current-password">')}<button class="ta-btn ta-primary" type="submit">로그인 <span aria-hidden="true">→</span></button><p class="ta-alert" data-ta-login-error role="alert" hidden></p><a class="ta-link" href="#home">사이트 홈으로 ↗</a></form></div></div>`;
+  }
+  window.turnAdminHTML=()=>'<section class="to-admin" data-turn-admin aria-label="TURN OUT 테스트 운영 콘솔"></section>';
+  window.mountTurnAdmin = root => {
+    const host=root?.matches?.('[data-turn-admin]')?root:root?.querySelector?.('[data-turn-admin]');
+    if(!host) return ()=>{};
+    const db=window.TurnoutStore;
+    let live=true, generation=0, busy=false, loading=false, timer=0, lastFocus=null;
+    let events=[], inquiries=[], entries=[], draft=null, chosen='', section='dashboard', mode='list';
+    let entryFilter='', eventFilter='전체', requestFilter='전체', scheduleView='전체', dateFilter='';
+    let notice='', problem='';
+    const event=()=>events.find(e=>e.id===chosen);
+    const authorize=()=>{try{return Boolean(db?.isLoggedIn());}catch{return false;}};
+    function selected() {
+      return events.find(e=>e.id===chosen) || events.find(e=>e.status==='진행') || events[0];
+    }
+    function dash() {
+      const today=isoToday();
+      const todays=events.filter(e=>e.status!=='종료'&&e.startDate&&e.startDate<=today&&(e.endDate||e.startDate)>=today);
+      const current=todays.find(e=>e.status==='진행')||todays[0]||events.find(e=>e.status==='진행');
+      const next=events.filter(e=>e.startDate>=today&&e.status!=='종료').sort((a,b)=>a.startDate.localeCompare(b.startDate));
+      const focus=current||next[0];
+      const waiting=inquiries.filter(i=>!i.status||i.status==='접수');
+      return head('OPERATIONS / OVERVIEW','운영 대시보드','한국 시간 '+today,button('new','＋ 행사 만들기','','ta-primary'))+
+        `<div class="ta-hero"><div><p class="ta-eyebrow">${current?'운영할 현장':focus?'다가오는 행사':'행사 운영'}</p><h2>${esc(focus?.title||'새 현장을 준비하세요.')}</h2><p>${esc(focus?period(focus)+' · '+(focus.client||'주최 미정'):'일정과 경품을 설정하면 설문 QR과 현장 모니터를 열 수 있습니다.')}</p></div><div class="ta-actions">${focus?button('open','운영 화면 열기',focus.id,'ta-white')+button('qr','설문 QR',focus.id,'ta-hero-btn'):button('new','행사 만들기','','ta-white')}</div></div>`+
+        `<div class="ta-statgrid">${stat('진행 중인 행사',events.filter(e=>e.status==='진행').length)}${stat('답변 대기 문의',waiting.length)}${stat('결제 미확인',events.filter(e=>!e.paid&&e.status!=='종료').length)}</div>`+
+        `<div class="ta-split">${panel('현장 일정',(next.length?next:events).slice(0,5).map(eventRow).join('')||empty('등록된 행사가 없습니다.'),button('nav','전체 보기','events','ta-link'))}${panel('답변 대기',waiting.length?waiting.slice(0,5).map(i=>`<div class="ta-listrow"><div class="ta-row-copy"><strong>${esc(i.title||'행사 문의')}</strong><small>${esc(i.service||'행사 기획·대행')}</small></div>${button('inquiry','보기',i.id,'ta-link')}</div>`).join(''):empty('답변을 기다리는 문의가 없습니다.'),button('nav','전체 보기','inquiries','ta-link'))}</div>`;
+    }
+    function eventList() {
+      const shown=events.filter(e=>eventFilter==='전체'||e.status===eventFilter);
+      return head('EVENTS','행사·룰렛','행사별 대여 조건과 설문, 경품, 현장 화면을 관리합니다.',button('new','＋ 행사 만들기','','ta-primary'))+
+        `<div class="ta-tabs" aria-label="행사 상태">${['전체',...statuses].map(s=>`<button data-ta="event-filter" data-id="${s}" aria-pressed="${eventFilter===s}">${s}</button>`).join('')}</div>`+
+        panel('행사 목록',shown.length?shown.map(eventRow).join(''):empty('이 상태의 행사가 없습니다.'));
+    }
+    function detail() {
+      const e=event();
+      if(!e)return eventList();
+      const prizes=(e.prizes||[]).map(p=>`<tr><td>${esc(p.rank)}등</td><td>${esc(p.name)}</td><td>${esc(p.quantity)}명</td></tr>`).join('');
+      return head('EVENT / CONTROL',e.title,period(e)+' · '+(e.client||'주최 미정'),button('nav','행사 목록','events')+button('edit','설정 수정',e.id,'ta-primary'))+
+        `<div class="ta-hero"><div><p class="ta-eyebrow">현장 운영</p><h2>설문과 룰렛을 여세요.</h2><p>방문객에게는 설문 QR을, 행사장 화면에는 모니터 링크를 사용합니다.</p></div><div class="ta-actions">${button('qr','설문 QR · 인쇄',e.id,'ta-white')}${external(urlFor('monitor',e.id),'모니터 열기','ta-hero-btn')}${external(location.href.split('#')[0]+'#program?preview='+encodeURIComponent(e.id),'룰렛 미리보기','ta-hero-btn')}</div></div>`+
+        `<div class="ta-split">${panel('행사 정보',`<dl class="ta-kv"><div><dt>운영 상태</dt><dd>${eventChip(e)}</dd></div><div><dt>대여 기간</dt><dd>${esc(period(e))}</dd></div><div><dt>결제</dt><dd>${e.paid?'확인 완료':'미확인'}</dd></div><div><dt>섭외 인력</dt><dd>${esc(e.crew||'미정')}</dd></div><div><dt>렌탈 물품</dt><dd>${esc(e.equipment||'미정')}</dd></div></dl>`,button('copy','행사 복제',e.id,'ta-link'))}${panel('설문 문항',(e.questions||[]).length?`<ol class="ta-questions">${e.questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>`:empty('등록한 문항이 없습니다.'),external(urlFor('survey',e.id),'설문 열기','ta-link'))}</div>`+
+        panel('경품 구성',`<div class="ta-table-scroll"><table><thead><tr><th>등수</th><th>경품명</th><th>당첨 인원</th></tr></thead><tbody>${prizes}</tbody></table></div>`,button('records','참여 기록 보기',e.id,'ta-link'));
+    }
+    const questionRow=(text,locked=false)=>`<div class="ta-dynrow"><input name="question" value="${esc(text)}" required maxlength="180" ${locked?'readonly':''} aria-label="설문 문항"><button type="button" class="ta-mini" data-ta="remove-row" ${locked?'disabled':''} aria-label="문항 삭제">삭제</button></div>`;
+    function prizeRow(p) {
+      const used=draft._used?.[p.rank]||0;
+      return `<div class="ta-dynrow ta-prizerow"><label>등수${input('rank',p.rank,'type="number" readonly')}</label><label>경품명${input('prize',p.name,'maxlength="80" required '+(used?'readonly':''))}</label><label>당첨 인원${input('quantity',p.quantity,`type="number" min="${used}" max="999999" required`)}</label><small>${used?'이미 당첨 '+used+'명':''}</small></div>`;
+    }
+    function editor() {
+      const e=draft;
+      return head('EVENT / SETTINGS',e._edit?'행사 설정':e._copy?'행사 복제':'행사 만들기','실제 고객 정보 대신 가상 정보를 입력해 주세요. 행사별 설문과 모니터 링크를 공유하면 다른 기기에서도 참여할 수 있습니다.')+
+      `<form class="ta-form" data-ta-form="event">${panel('기본 정보',`<div class="ta-fields">${group('행사명',input('title',e.title,'maxlength="120" required'),true)}${group('주최·고객사',input('client',e.client,'maxlength="120" placeholder="예시 브랜드"'))}${group('운영 상태','<select name="status">'+options(statuses,e.status)+'</select>')}${group('대여 시작일',input('startDate',e.startDate,'type="date"'))}${group('대여 종료일',input('endDate',e.endDate,'type="date"'))}<label class="ta-check ta-wide"><input type="checkbox" name="paid" ${e.paid?'checked':''}> 프로그램 대여료 결제 확인</label></div>`)}
+      ${panel('설문 문항',`<div class="ta-dyn" data-ta-questions>${(e.questions||[]).map(q=>questionRow(q,e._locked)).join('')}</div>`,e._locked?chip('참여가 시작되어 문항 고정'):button('add-question','＋ 문항 추가','','ta-link'))}
+      ${panel('등수별 경품과 당첨 인원',`<div class="ta-dyn" data-ta-prizes>${(e.prizes||[]).map(prizeRow).join('')}</div>`)}
+      ${panel('섭외·렌탈 배정',`<div class="ta-fields">${group('섭외 인력',input('crew',e.crew,'maxlength="1800" placeholder="예시 · 민재 MC, 수빈 프로모터"'))}${group('렌탈 물품',input('equipment',e.equipment,'maxlength="1800" placeholder="예시 · 모니터 1대, 테이블 2개"'))}</div>`)}<div class="ta-cardfoot">${button('cancel-edit','취소')}<button type="submit" class="ta-btn ta-primary">행사 저장 →</button></div></form>`;
+    }
+
+    const prizeText=r=>elide(r.prizeName)?(r.prizeRank?String(r.prizeRank)+'등 · ':'')+r.prizeName:'추첨 대기';
+    function entryRows() {
+      const query=normalize(entryFilter);
+      const filtered=entries.filter(r=>[r.ticket,r.participant,r.prizeName].some(v=>normalize(v).includes(query)));
+      if(!filtered.length)return `<tr><td colspan="5">${empty(query?'검색 결과가 없습니다.':'아직 참여 기록이 없습니다.')}</td></tr>`;
+      return filtered.map(r=>`<tr><td><strong class="ta-ticket">${esc(r.ticket)}</strong><small>${esc(when(r.createdAt))}</small></td><td>${esc(r.participant||'익명 참여')}</td><td>${esc(prizeText(r))}</td><td>${r.delivered?chip('지급 완료','green'):r.prizeName?chip('지급 대기','amber'):chip('추첨 대기')}</td><td>${button('entry','상세',r.ticket,'ta-link')} ${r.prizeName&&!r.delivered?button('deliver','지급 확인',r.ticket):''}</td></tr>`).join('');
+    }
+    function records() {
+      const e=event();
+      return head('PARTICIPANTS','참여·경품 기록','응모권 번호로 추첨 결과와 지급 상태를 확인하세요.',button('reload','새로고침')+(e?button('csv','CSV 내려받기','','ta-primary'):''))+
+       `<div class="ta-tools">${group('행사 선택',`<select data-ta-event-select>${events.length?events.map(v=>`<option value="${esc(v.id)}" ${v.id===chosen?'selected':''}>${esc(v.title)}</option>`).join(''):'<option>등록된 행사 없음</option>'}</select>`)}${e?group('참여 기록 검색',`<input data-ta-entry-search type="search" placeholder="응모권 · 참여자 · 경품" value="${esc(entryFilter)}">`):''}</div>`+
+       (e?`<div class="ta-statgrid">${stat('설문 참여',entries.length)}${stat('추첨 완료',entries.filter(r=>r.prizeName).length)}${stat('경품 지급',entries.filter(r=>r.delivered).length)}</div>`+
+       panel('참여자 목록',`<div class="ta-table-scroll"><table><thead><tr><th>응모권 / 발급</th><th>참여자</th><th>추첨 결과</th><th>지급 상태</th><th>처리</th></tr></thead><tbody data-ta-entry-rows>${entryRows()}</tbody></table></div>`,button('report','결과 요약',e.id,'ta-link')):empty('행사를 먼저 만들면 참여 현황을 확인할 수 있습니다.'));
+    }
+    function inquiryList() {
+      const shown=inquiries.filter(i=>requestFilter==='전체'||(i.status||'접수')===requestFilter);
+      return head('REQUESTS','문의·견적','대행·프로그램·섭외·렌탈 문의를 확인하고 확정된 내용을 행사로 전환합니다.',button('reload','새로고침')+button('inbox-link','테스트 문의 링크 복사','','ta-primary'))+
+       `<div class="ta-tabs" aria-label="문의 상태">${['전체',...inquiryStates].map(s=>`<button data-ta="request-filter" data-id="${s}" aria-pressed="${requestFilter===s}">${s}</button>`).join('')}</div>`+
+       panel('접수 목록',shown.length?shown.map(i=>`<div class="ta-eventrow"><div class="ta-row-copy"><strong>${esc(i.title||'행사 문의')}</strong><small>${esc(i.service||'행사 기획·대행')} · ${esc(i.date||'일정 미정')}</small></div>${chip(i.status||'접수',i.status==='확정'?'green':'gray')}${button('inquiry','문의 보기',i.id,'ta-link')}</div>`).join(''):empty('이 상태의 문의가 없습니다.'));
+    }
+    function schedule() {
+      const shown=events.filter(e=>(scheduleView==='전체'?e.crew||e.equipment:scheduleView==='섭외 인력'?e.crew:e.equipment)&&(!dateFilter||(e.startDate&&e.startDate<=dateFilter&&(e.endDate||e.startDate)>=dateFilter))).sort((a,b)=>(a.startDate||'9999').localeCompare(b.startDate||'9999'));
+      return head('BOOKINGS','섭외·렌탈 일정','행사에 배정한 진행 인력과 장비를 날짜별로 확인합니다.',button('new','＋ 행사 만들기','','ta-primary'))+
+       `<div class="ta-tools">${group('일정 분류','<select data-ta-schedule-kind>'+options(['전체','섭외 인력','렌탈 물품'],scheduleView)+'</select>')}${group('조회 날짜',`<input type="date" data-ta-schedule-date value="${esc(dateFilter)}">`)}${dateFilter?button('clear-date','전체 기간'):''}</div>`+
+       panel('배정 현황',shown.length?`<div class="ta-table-scroll"><table><thead><tr><th>일정</th><th>행사</th><th>섭외 인력</th><th>렌탈 물품</th><th>관리</th></tr></thead><tbody>${shown.map(e=>`<tr><td>${esc(period(e))}</td><td>${esc(e.title)}</td><td>${esc(e.crew||'—')}</td><td>${esc(e.equipment||'—')}</td><td>${button('edit','배정 수정',e.id,'ta-link')}</td></tr>`).join('')}</tbody></table></div>`:empty('이 조건에 배정된 인력·물품이 없습니다. 행사 설정에서 배정을 입력할 수 있습니다.'));
+    }
+    function shell(view) {
+      const name=tabs.find(t=>t[0]===section)?.[1]||'운영 콘솔';
+      return `<div class="ta-layout"><aside class="ta-side"><div class="ta-sidebrand"><strong class="ta-brand">TURN OUT</strong><span>운영 콘솔</span></div><nav class="ta-nav" aria-label="관리자 메뉴">${tabs.map(([key,label])=>`<button type="button" data-ta="nav" data-id="${key}" ${key===section?'aria-current="page"':''}>${esc(label)}</button>`).join('')}</nav><div class="ta-side-foot"><a href="#home">공개 사이트 ↗</a>${button('logout','로그아웃','','ta-link')}</div></aside><div class="ta-main"><div class="ta-topbar"><span>운영 콘솔 / ${esc(name)}</span><b>이 브라우저의 테스트 공간</b></div><div class="ta-work"><div data-ta-notice aria-live="polite">${notice?`<p class="ta-alert">${esc(notice)}</p>`:''}</div><div data-ta-error role="alert">${problem?`<p class="ta-alert" data-tone="error">${esc(problem)} ${button('reload','다시 불러오기','','ta-link')}</p>`:''}</div>${view}</div></div></div><dialog class="ta-dialog" aria-labelledby="ta-dlg-title"><button type="button" class="ta-close" data-ta="close" aria-label="닫기">×</button><div data-ta-modal></div></dialog><section class="ta-print" aria-label="설문 안내 인쇄물"></section>`;
+    }
+    function paint() {
+      if(!live)return;
+      if(!authorize()){host.innerHTML=loginView();return;}
+      const renderer=section==='events'?(mode==='edit'?editor:mode==='detail'?detail:eventList):({entries:records,inquiries:inquiryList,schedule,dashboard:dash}[section]||dash);
+      host.innerHTML=shell(loading&&!events.length&&!inquiries.length?'<p class="ta-loader" role="status">운영 정보를 불러오는 중…</p>':renderer());
+    }
+    function noteError(error) {
+      problem=error?.message||'작업을 완료할 수 없습니다. 다시 시도해 주세요.';
+      const slot=host.querySelector('[data-ta-error]');
+      if(slot)slot.innerHTML=`<p class="ta-alert" data-tone="error">${esc(problem)}</p>`;
+      const dialog=host.querySelector('dialog[open] [data-ta-modal]');
+      if(dialog){let warn=dialog.querySelector('[data-ta-modal-error]');if(!warn){warn=document.createElement('p');warn.setAttribute('role','alert');warn.setAttribute('data-ta-modal-error','');warn.className='ta-alert';dialog.appendChild(warn);}warn.textContent=problem;}
+    }
+    async function reload() {
+      if(!live||!authorize())return;
+      const token=++generation;
+      try {
+        const [newEvents,newInquiries]=await Promise.all([db.listEvents(),db.listInquiries()]);
+        if(!live||token!==generation||!authorize())return;
+        events=newEvents||[];inquiries=newInquiries||[];
+        const sel=selected(), id=sel?.id||'';
+        const newEntries=section==='entries'&&id?await db.listEntries(id):[];
+        if(!live||token!==generation||!authorize())return;
+        chosen=id;entries=newEntries||[];loading=false;problem='';paint();
+      } catch(err){if(live&&token===generation){loading=false;paint();noteError(err);}}
+    }
+    function navigate(key,eventId='') {
+      if(!tabs.some(([k])=>k===key))return;
+      section=key;mode='list';draft=null;notice='';problem='';entryFilter='';
+      if(eventId)chosen=eventId;
+      ++generation;
+      if(key==='entries')entries=[];
+      paint();reload();
+    }
+    function newEvent(source,duplicate=false,previousEntries=[]) {
+      generation++;section='events';mode='edit';notice='';problem='';
+      draft=source?{...source,questions:[...(source.questions||[])],prizes:(source.prizes||[]).map(p=>({...p})),_edit:!duplicate,_copy:duplicate}:
+        {id:uid(),title:'',client:'',startDate:isoToday(),endDate:isoToday(),paid:false,status:'준비',questions:['어떤 프로그램에 관심이 있나요?'],prizes:(db.demoPrizes||[]).map(p=>({...p})),crew:'',equipment:''};
+      if(duplicate){draft.id=uid();draft.title=source.title+' (복제)';draft.paid=false;draft.status='준비';}
+      draft.prizes=defaultPrizes().map(base=>draft.prizes.find(p=>Number(p.rank)===base.rank)||base);
+      draft._locked=previousEntries.length>0;
+      draft._used={};
+      previousEntries.filter(r=>r.prizeRank!=null).forEach(r=>{draft._used[r.prizeRank]=(draft._used[r.prizeRank]||0)+1;});
+      paint();host.querySelector('[name="title"]')?.focus({preventScroll:true});
+    }
+    function openDialog(title,body) {
+      const dlg=host.querySelector('dialog');
+      if(!dlg)return;
+      generation++;
+      if(!dlg.open)lastFocus=document.activeElement;
+      dlg.querySelector('[data-ta-modal]').innerHTML=`<h2 id="ta-dlg-title">${esc(title)}</h2>${body}`;
+      if(!dlg.open)dlg.showModal();
+    }
+    function closeDialog() {
+      const dlg=host.querySelector('dialog');
+      if(dlg?.open)dlg.close();
+      if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});
+      lastFocus=null;
+    }
+    function qr(e) {
+      const url=urlFor('survey',e.id), image=window.turnoutQR(url);
+      openDialog('현장 설문 QR',`<p>${esc(e.title)} · 방문객이 휴대폰으로 스캔해 설문에 참여합니다.</p><div class="ta-qrcode">${image}</div><label class="ta-share">설문 링크<input aria-label="설문 링크" readonly value="${esc(url)}"></label><div class="ta-actions">${external(url,'설문 열기')}${button('print','인쇄 · PDF 저장',e.id,'ta-primary')}</div>`);
+    }
+    function ticketInfo(ticket) {
+      const r=entries.find(x=>x.ticket===ticket),e=event();
+      if(!r||!e)return;
+      openDialog('참여 기록 상세',`<dl class="ta-kv"><div><dt>응모권</dt><dd>${esc(r.ticket)}</dd></div><div><dt>참여자</dt><dd>${esc(r.participant||'익명 참여')}</dd></div><div><dt>지급 경품</dt><dd>${esc(prizeText(r))}</dd></div></dl><h3>설문 응답</h3>${(r.answers||[]).length?`<ol class="ta-questions">${r.answers.map((a,i)=>`<li><strong>${esc(e.questions?.[i]||'문항 '+(i+1))}</strong><p>${esc(a)}</p></li>`).join('')}</ol>`:empty('저장된 응답이 없습니다.')}<div class="ta-cardfoot">${r.prizeName&&!r.delivered?button('deliver','경품 지급 확인',ticket,'ta-primary'):button('close','닫기')}</div>`);
+    }
+    function report() {
+      const e=event();if(!e)return;
+      const ranked=new Map((e.prizes||[]).map(p=>[p.rank+'|'+p.name,{label:p.rank+'등 · '+p.name,count:0,done:0}]));
+      entries.filter(r=>r.prizeName).forEach(r=>{const key=r.prizeRank+'|'+r.prizeName, row=ranked.get(key)||{label:prizeText(r),count:0,done:0};row.count++;if(r.delivered)row.done++;ranked.set(key,row);});
+      openDialog('행사 결과 요약',`<p>${esc(e.title)} · 참여 ${entries.length}건</p><div class="ta-table-scroll"><table><thead><tr><th>경품</th><th>당첨</th><th>지급 완료</th></tr></thead><tbody>${Array.from(ranked.values(),r=>`<tr><td>${esc(r.label)}</td><td>${r.count}</td><td>${r.done}</td></tr>`).join('')}</tbody></table></div><div class="ta-cardfoot">${button('csv','전체 기록 CSV','','ta-primary')}</div>`);
+    }
+    function inquiryInfo(id) {
+      const i=inquiries.find(x=>x.id===id);if(!i)return;
+      const linked=events.find(e=>e.id===i.id);
+      const fields=[['문의 분야',i.service],['희망 일정',i.date],['장소',i.place],['인원',i.size],['요청 사항',i.description]].filter(x=>x[1]);
+      openDialog(i.title||'행사 문의',`<dl class="ta-kv">${fields.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl><form class="ta-form" data-ta-form="inquiry" data-id="${esc(i.id)}">${group('처리 상태','<select name="status">'+options(i.status&&!inquiryStates.includes(i.status)?[...inquiryStates,i.status]:inquiryStates,i.status||'접수')+'</select>')}<div class="ta-cardfoot">${linked?button('open','연결된 행사 보기',linked.id):button('convert','행사로 전환',i.id)}<button type="submit" class="ta-btn ta-primary">상태 저장</button></div></form>`);
+    }
+    function exportCSV() {
+      const e=event();if(!e)return;
+      const count=entries.reduce((n,r)=>Math.max(n,r.answers?.length||0),e.questions?.length||0);
+      const rows=[['응모권','참여자','발급 시각','등수','경품','지급 상태',...Array.from({length:count},(_,i)=>e.questions?.[i]||'문항 '+(i+1))],...entries.map(r=>[r.ticket,r.participant,r.createdAt,r.prizeRank,r.prizeName,r.delivered?'지급 완료':r.prizeName?'지급 대기':'추첨 대기',...Array.from({length:count},(_,i)=>r.answers?.[i]||'')])];
+      const cell=v=>{let text=String(v??'');if(/^\s*[=+@-]|^[\t\r\n]/.test(text))text="'"+text;return '"'+text.replace(/"/g,'""')+'"';};
+      const url=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+      const link=document.createElement('a');link.href=url;link.download=(e.title||'행사').replace(/[\\/:*?"<>|]/g,'_')+'_참여기록.csv';
+      document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    }
+
+    async function mutation(fn) {
+      if(busy)return;
+      busy=true;host.setAttribute('aria-busy','true');
+      try{await fn();}catch(error){if(live)noteError(error);}finally{busy=false;host.removeAttribute('aria-busy');}
+    }
+    async function saveEditor(form) {
+      const f=new FormData(form), values=name=>f.getAll(name).map(elide);
+      const data={id:draft.id,title:elide(f.get('title')),client:elide(f.get('client')),startDate:elide(f.get('startDate')),endDate:elide(f.get('endDate')),status:elide(f.get('status')),paid:f.has('paid'),crew:elide(f.get('crew')),equipment:elide(f.get('equipment')),questions:values('question'),prizes:values('prize').map((name,i)=>({rank:i+1,name,quantity:Number(values('quantity')[i])}))};
+      if(!data.title)throw Error('행사명을 입력해 주세요.');
+      if(data.startDate&&data.endDate&&data.endDate<data.startDate)throw Error('종료일을 시작일 이후로 설정해 주세요.');
+      if(data.questions.length<1||data.questions.length>20||data.questions.some(q=>!q||q.length>180))throw Error('설문은 1~20개이며 각 문항은 180자 이내로 입력해 주세요.');
+      if(data.prizes.length!==5||data.prizes.some(p=>!p.name||p.name.length>80||!Number.isInteger(p.quantity)||p.quantity<0||p.quantity>999999))throw Error('1~5등의 경품명과 0 이상의 수량을 확인해 주세요.');
+      await db.saveEvent(data);if(!live)return;
+      chosen=data.id;draft=null;section='events';mode='detail';notice='행사를 저장했습니다.';await reload();
+    }
+    function openEvent(id) {
+      const e=events.find(x=>x.id===id);if(!e)return;
+      ++generation;closeDialog();chosen=id;section='events';mode='detail';draft=null;notice='';problem='';paint();
+    }
+    async function convertInquiry(i) {
+      if(!i)return;
+      const saved=events.find(e=>e.id===i.id);
+      if(!saved){
+        const e={id:i.id,title:i.title||'문의 행사',client:'',startDate:i.date||'',endDate:i.date||'',paid:false,status:'준비',questions:['어떤 프로그램에 관심이 있나요?'],prizes:defaultPrizes(),crew:i.service==='프로모터·행사 MC'?elide(i.description):'',equipment:i.service==='물품 렌탈'?elide(i.description):''};
+        await db.saveEvent(e);if(!live)return;
+        events=[...events.filter(item=>item.id!==e.id),e];
+      }
+      await db.saveInquiry({...i,status:'행사 전환'});if(!live)return;
+      closeDialog();chosen=i.id;section='events';mode='detail';notice='문의에서 행사를 만들었습니다.';await reload();
+    }
+    function printQR(e) {
+      const url=urlFor('survey',e.id), sheet=host.querySelector('.ta-print');
+      sheet.innerHTML=`<p class="ta-eyebrow">TURN OUT / EVENT ENTRY</p><h1>${esc(e.title)}</h1><h2>QR을 스캔해 설문에 참여하세요.</h2><div class="ta-qrcode">${window.turnoutQR(url)}</div><p>설문을 마치면 룰렛 참여용 응모권을 받을 수 있습니다.</p><small>${esc(url)}</small>`;
+      closeDialog();document.documentElement.classList.add('to-print-admin');
+      try{window.print();}catch(error){endPrint();throw error;}
+    }
+    function endPrint(){document.documentElement.classList.remove('to-print-admin');}
+    function defaultPrizes() {
+      const defaults=Array.isArray(db.demoPrizes)?db.demoPrizes:[];
+      return Array.from({length:5},(_,i)=>{
+        const p=defaults.find(item=>Number(item.rank)===i+1);
+        return {rank:i+1,name:p?.name||['기프트 카드','텀블러','에코백','커피 쿠폰','스티커'][i],quantity:p?.quantity??0};
+      });
+    }
+    function act(e) {
+      const target=e.target.closest?.('[data-ta]');
+      if(!target||!host.contains(target))return;
+      const action=target.dataset.ta,id=target.dataset.id||'';
+      if(busy&&action!=='close')return;
+      if(!authorize()){paint();return;}
+      const item=events.find(o=>o.id===id);
+      try{
+        if(action==='nav'){closeDialog();navigate(id);return;}
+        if(action==='logout'){
+          closeDialog();db.logout();generation++;events=[];entries=[];inquiries=[];draft=null;chosen='';section='dashboard';mode='list';problem='';notice='';paint();return;
+        }
+        if(action==='new'){newEvent();return;}
+        if(action==='edit'&&item){mutation(async()=>{const rows=await db.listEntries(item.id);if(live)newEvent(item,false,rows||[]);});return;}
+        if(action==='copy'&&item){newEvent(item,true);return;}
+        if(action==='open'){openEvent(id);return;}
+        if(action==='cancel-edit'){if(draft?._edit)openEvent(draft.id);else navigate('events');return;}
+        if(action==='event-filter'){eventFilter=id;paint();return;}
+        if(action==='request-filter'){requestFilter=id;paint();return;}
+        if(action==='reload'){notice='';reload();return;}
+        if(action==='records'){navigate('entries',id);return;}
+        if(action==='qr'&&item){qr(item);return;}
+        if(action==='print'&&item){printQR(item);return;}
+        if(action==='entry'){ticketInfo(id);return;}
+        if(action==='report'){report();return;}
+        if(action==='csv'){exportCSV();return;}
+        if(action==='close'){closeDialog();return;}
+        if(action==='inquiry'){inquiryInfo(id);return;}
+        if(action==='inbox-link'){
+          mutation(async()=>{
+            const inbox=await db.inquiryLink();if(!live)return;
+            const url=location.href.split('#')[0]+'#agency?inbox='+encodeURIComponent(inbox);
+            let copied=false;
+            try{if(window.navigator?.clipboard?.writeText){await window.navigator.clipboard.writeText(url);copied=true;}}catch{}
+            if(!live)return;
+            openDialog(copied?'문의 링크를 복사했습니다.':'테스트 문의 링크',`<p>이 링크로 접수한 테스트 문의는 이 브라우저의 문의함으로 들어옵니다. 실제 연락처 대신 가상 정보를 입력해 주세요.</p><label class="ta-share">문의 접수 링크<input data-ta-copy-url readonly value="${esc(url)}"></label><div class="ta-actions">${external(url,'문의 페이지 열기')}${button('copy-url','링크 복사','','ta-primary')}</div>`);
+            if(!copied){const field=host.querySelector('[data-ta-copy-url]');field?.focus();field?.select();}
+          });return;
+        }
+        if(action==='copy-url'){
+          const input=host.querySelector('[data-ta-copy-url]');
+          if(input){input.focus();input.select();mutation(async()=>{try{await navigator.clipboard.writeText(input.value);target.textContent='복사 완료';}catch{target.textContent='선택한 주소 복사';}});}
+          return;
+        }
+        if(action==='clear-date'){dateFilter='';paint();return;}
+        if(action==='deliver'){
+          const row=entries.find(x=>x.ticket===id);if(!row||row.delivered||!row.prizeName)return;
+          openDialog('경품을 전달했나요?',`<p>응모권 <strong>${esc(row.ticket)}</strong>에 당첨된 <strong>${esc(prizeText(row))}</strong>의 지급 상태를 기록합니다.</p><div class="ta-cardfoot">${button('close','취소')}${button('confirm-deliver','지급 완료로 기록',id,'ta-primary')}</div>`);return;
+        }
+        if(action==='confirm-deliver'){mutation(async()=>{await db.deliver(chosen,id);if(!live)return;closeDialog();notice='경품 지급을 기록했습니다.';await reload();});return;}
+        if(action==='convert'){const i=inquiries.find(x=>x.id===id);mutation(()=>convertInquiry(i));return;}
+        if(action==='add-question'){
+          if(draft?._locked)return;
+          const wrap=host.querySelector('[data-ta-questions]');
+          if(wrap.children.length>=20)throw Error('설문 문항은 최대 20개까지 등록할 수 있습니다.');
+          wrap.insertAdjacentHTML('beforeend',questionRow(''));wrap.lastElementChild.querySelector('input').focus();return;
+        }
+        if(action==='remove-row'){
+          if(draft?._locked)return;
+          const row=target.closest('.ta-dynrow'),wrap=row?.parentElement;
+          if(wrap&&wrap.children.length>1){row.remove();wrap.querySelector('input')?.focus();}else throw Error('설문 문항은 한 개 이상 필요합니다.');
+        }
+      }catch(error){noteError(error);}
+    }
+    async function submit(e) {
+      const form=e.target.closest?.('[data-ta-form]');
+      if(!form)return;
+      e.preventDefault();
+      if(form.dataset.taForm==='login'){
+        if(busy)return;busy=true;form.setAttribute('aria-busy','true');
+        const submitButton=form.querySelector('[type="submit"]');submitButton.disabled=true;
+        try{
+          if(!db)throw Error('테스트 저장소를 불러오지 못했습니다.');
+          const f=new FormData(form);
+          await db.login(elide(f.get('username')),String(f.get('password')||''));if(!live)return;
+          loading=true;paint();await reload();
+        }catch(err){
+          const message=form.querySelector('[data-ta-login-error]');message.hidden=false;message.textContent=err?.message||'로그인 정보를 확인해 주세요.';
+        }finally{busy=false;form.removeAttribute('aria-busy');submitButton.disabled=false;}
+        return;
+      }
+      if(!authorize()){paint();return;}
+      if(form.dataset.taForm==='event'){await mutation(()=>saveEditor(form));return;}
+      if(form.dataset.taForm==='inquiry'){
+        const i=inquiries.find(x=>x.id===form.dataset.id);if(!i)return;
+        const value=String(new FormData(form).get('status')||'접수');
+        await mutation(async()=>{
+          if(value==='행사 전환'){await convertInquiry(i);return;}
+          await db.saveInquiry({...i,status:value});if(!live)return;closeDialog();notice='문의 상태를 저장했습니다.';await reload();
+        });
+      }
+    }
+    function changed(e) {
+      const target=e.target;
+      if(target.matches?.('[data-ta-event-select]')){navigate('entries',target.value);return;}
+      if(target.matches?.('[data-ta-schedule-date]')){dateFilter=target.value;paint();return;}
+      if(target.matches?.('[data-ta-schedule-kind]')){scheduleView=target.value;paint();}
+    }
+    function searched(e) {
+      if(!e.target.matches?.('[data-ta-entry-search]'))return;
+      entryFilter=e.target.value;
+      const tbody=host.querySelector('[data-ta-entry-rows]');if(tbody)tbody.innerHTML=entryRows();
+    }
+    let polling=false;
+    async function refreshLive() {
+      if(!live||polling||busy||!authorize()||section!=='entries'||!chosen||document.hidden||host.querySelector('dialog[open]'))return;
+      const id=chosen, token=generation;polling=true;
+      try{
+        const data=await db.listEntries(id);
+        if(!live||busy||token!==generation||id!==chosen||section!=='entries'||host.querySelector('dialog[open]'))return;
+        if(JSON.stringify(data||[])===JSON.stringify(entries))return;
+        entries=data||[];
+        const rows=host.querySelector('[data-ta-entry-rows]');if(rows)rows.innerHTML=entryRows();
+        const grid=host.querySelector('.ta-statgrid');
+        if(grid)grid.innerHTML=stat('설문 참여',entries.length)+stat('추첨 완료',entries.filter(r=>r.prizeName).length)+stat('경품 지급',entries.filter(r=>r.delivered).length);
+      }catch(error){if(live&&token===generation)noteError(error);}finally{polling=false;}
+    }
+    host.addEventListener('click',act);host.addEventListener('submit',submit);host.addEventListener('change',changed);host.addEventListener('input',searched);
+    window.addEventListener('focus',refreshLive);window.addEventListener('afterprint',endPrint);
+    timer=window.setInterval(refreshLive,10000);
+    loading=authorize();paint();if(loading)reload();
+    return ()=>{
+      live=false;generation++;clearInterval(timer);endPrint();
+      host.removeEventListener('click',act);host.removeEventListener('submit',submit);host.removeEventListener('change',changed);host.removeEventListener('input',searched);
+      window.removeEventListener('focus',refreshLive);window.removeEventListener('afterprint',endPrint);
+    };
+  };
+})();
+
+
+(() => {
+  'use strict';
+
+  const memory = new Map();
+  const submissions = new Map();
+  const draws = new Map();
+  const UUID = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
+
+  function element(tag, cls, value) {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (value !== undefined) el.textContent = value;
+    return el;
+  }
+  function action(text, type='button') {
+    const button = element('button','tf-action',text);
+    button.type = type;
+    return button;
+  }
+  function read(key) {
+    if (memory.has(key)) return memory.get(key);
+    try { return JSON.parse(window.sessionStorage.getItem(key)) || null; } catch { return null; }
+  }
+  function write(key,value) {
+    if (value) memory.set(key,value); else memory.delete(key);
+    try {
+      if (value) window.sessionStorage.setItem(key,JSON.stringify(value));
+      else window.sessionStorage.removeItem(key);
+    } catch { /* Private browsers can still complete the current visit. */ }
+  }
+  function message(error,fallback) {
+    const detail=typeof error?.message==='string'?error.message.trim():'';
+    return /[가-힣]/.test(detail) && detail.length<300 ? detail : fallback;
+  }
+  function status(cls='tf-status') {
+    const node=element('p',cls);
+    node.setAttribute('role','status');
+    node.setAttribute('aria-live','polite');
+    node.setAttribute('aria-atomic','true');
+    return node;
+  }
+  function focus(el) {
+    if (!document.hidden) el?.focus({preventScroll:true});
+  }
+
+  window.turnFieldHTML = route => {
+    const monitor=route==='monitor';
+    const title=monitor?'현장 룰렛':'현장 설문';
+    return '<article class="subpage tf-field '+(monitor?'tf-monitor':'tf-survey')+'" data-turn-field="'+(monitor?'monitor':'survey')+'">' +
+      '<header class="tf-header"><p class="tf-kicker">TURN OUT <span>/</span> '+title+'</p><h1 data-field-title>'+title+'</h1></header>' +
+      '<div class="tf-body" data-field-body aria-busy="true"><p class="tf-loading" role="status">행사 정보를 불러오는 중이에요.</p></div></article>';
+  };
+
+  window.mountTurnField = (root,route,id) => {
+    const page=root?.matches?.('[data-turn-field]')?root:root?.querySelector?.('[data-turn-field]');
+    if (!page) return () => {};
+    const mode=route==='monitor'?'monitor':'survey';
+    const body=page.querySelector('[data-field-body]');
+    const title=page.querySelector('[data-field-title]');
+    const eventId=String(id||'').trim().toLowerCase();
+    const cacheKey='turnout:field:1:'+mode+':'+eventId;
+    const store=window.TurnoutStore;
+    let active=true;
+    let releasePanel=()=>{};
+    let version=0;
+
+    function panel(...children) {
+      releasePanel(); releasePanel=()=>{};
+      body.replaceChildren(...children);
+      body.setAttribute('aria-busy','false');
+    }
+    function notice(heading,text,retry) {
+      const box=element('section','tf-notice');
+      box.append(element('h2','',heading),element('p','',text));
+      if(retry) {
+        const button=action('다시 불러오기');
+        button.addEventListener('click',load);
+        box.append(button);
+      }
+      panel(box);
+    }
+    function ticketPage(ticket) {
+      const card=element('section','tf-voucher');
+      const heading=element('h2','','응모권이 발급됐어요.');
+      heading.tabIndex=-1;
+      const code=element('strong','tf-code',ticket);
+      code.setAttribute('data-field-ticket','');
+      const copy=action('번호 복사');
+      const info=status();
+      copy.addEventListener('click',async()=>{
+        try {
+          await navigator.clipboard.writeText(ticket);
+          if(active) info.textContent='응모권 번호를 복사했어요.';
+        } catch {
+          if(!active)return;
+          const range=document.createRange();
+          range.selectNodeContents(code);
+          const selection=window.getSelection();
+          selection?.removeAllRanges();selection?.addRange(range);
+          info.textContent='표시된 응모권 번호를 길게 눌러 복사해 주세요.';
+        }
+      });
+      card.append(heading,element('p','','이 번호를 현장 룰렛에 입력하면 한 번 추첨할 수 있어요.'),code,copy,info);
+      panel(card);focus(heading);
+    }
+    function survey(event) {
+      const cached=read(cacheKey);
+      if(typeof cached?.ticket==='string' && cached.ticket){ticketPage(cached.ticket);return;}
+      const form=element('form','tf-form');
+      form.setAttribute('data-field-survey','');
+      const help=element('p','tf-guide-copy','테스트용 별명과 설문 응답을 입력하면 현장 룰렛 응모권이 발급돼요. 실제 이름이나 연락처는 입력하지 마세요.');
+      form.append(help);
+      const nickLabel=element('label','tf-label','테스트용 별명');
+      const nickname=element('input');
+      nickname.name='participant';nickname.required=true;nickname.maxLength=70;
+      nickname.placeholder='예시 · 참가자 A';nickname.autocomplete='off';
+      nickLabel.append(nickname);form.append(nickLabel);
+      const inputs=event.questions.map((text,i)=>{
+        const group=element('label','tf-label');group.append(element('span','tf-question',String(i+1)+'. '+text));
+        const input=element('textarea');input.name='answer-'+i;input.required=true;input.maxLength=600;input.rows=2;
+        input.placeholder='응답을 입력해 주세요.';group.append(input);form.append(group);return input;
+      });
+      const button=action('설문 제출하고 응모권 받기','submit');
+      const warning=status();form.append(button,warning);panel(form);
+      let busy=false;
+      async function waitForTicket(promise) {
+        busy=true;button.disabled=true;nickname.readOnly=true;inputs.forEach(el=>{el.readOnly=true;});
+        warning.textContent='응모권을 발급하고 있어요.';
+        try {
+          const result=await promise;
+          if(active)ticketPage(result.ticket);
+        } catch(error){
+          if(!active)return;
+          warning.textContent=message(error,'응모권을 발급하지 못했어요. 연결 상태를 확인하고 다시 눌러 주세요.');
+          button.disabled=false;nickname.readOnly=false;inputs.forEach(el=>{el.readOnly=false;});busy=false;
+        }
+      }
+      form.addEventListener('submit',e=>{
+        e.preventDefault();if(busy || !active)return;
+        const blank=[nickname,...inputs].find(input=>!input.value.trim());
+        if(blank){warning.textContent='별명과 모든 설문 응답을 입력해 주세요.';focus(blank);return;}
+        let promise=submissions.get(cacheKey);
+        if(!promise){
+          promise=Promise.resolve().then(()=>store.submitEntry(eventId,nickname.value.trim(),inputs.map(el=>el.value.trim()))).then(result=>{
+            if(typeof result?.ticket!=='string'||!result.ticket.trim())throw new Error('응모권 번호를 확인하지 못했어요. 다시 시도해 주세요.');
+            const issued={ticket:result.ticket.trim()};write(cacheKey,issued);return issued;
+          }).finally(()=>{submissions.delete(cacheKey);});
+          submissions.set(cacheKey,promise);
+        }
+        waitForTicket(promise);
+      });
+      const inFlight=submissions.get(cacheKey);
+      if(inFlight)waitForTicket(inFlight);
+    }
+    function monitor(event) {
+      const prizes=event.prizes;
+      if(!prizes.length){notice('아직 경품이 준비되지 않았어요.','행사 담당자에게 현장 경품 설정을 확인해 주세요.',true);return;}
+      const wrap=element('div','tf-draw-layout');
+      const stage=element('div','tf-stage');
+      const wheel=element('div','tf-wheel');
+      wheel.setAttribute('aria-hidden','true');
+      if(typeof window.turnRankedWheel==='function')wheel.innerHTML=window.turnRankedWheel(prizes);
+      stage.append(wheel);
+      const box=element('section','tf-console');
+      wrap.append(stage,box);panel(wrap);
+      const disc=wheel.querySelector('[data-sp-rotor]');
+      const media=window.matchMedia('(prefers-reduced-motion: reduce)');
+      const reduced=()=>media.matches||document.documentElement.classList.contains('motion-off')||document.hidden;
+      let animation=null;
+      let stopSpin=null;
+      let angle=0;
+      let busy=false;
+
+      function cancelSpin() {
+        if(animation){animation.onfinish=null;animation.cancel();animation=null;}
+        stopSpin=null;
+      }
+      function syncMotion() {
+        if(stopSpin && reduced())stopSpin();
+      }
+      window.addEventListener('turnmotionchange',syncMotion);
+      document.addEventListener('visibilitychange',syncMotion);
+      media.addEventListener?.('change',syncMotion);
+      releasePanel=()=>{
+        cancelSpin();
+        window.removeEventListener('turnmotionchange',syncMotion);
+        document.removeEventListener('visibilitychange',syncMotion);
+        media.removeEventListener?.('change',syncMotion);
+      };
+      function landingIndex(result) {return prizes.findIndex(prize=>Number(prize.rank)===Number(result.rank));}
+      function destination(index){return ((360-index*360/prizes.length)%360+360)%360;}
+      function showWin(result,moveFocus=true) {
+        box.replaceChildren();
+        const line=element('p','tf-result-label','추첨 결과');
+        const h=element('h2','tf-win-heading');
+        h.append(element('span','tf-win-rank',String(result.rank)+'등 당첨!'),element('strong','tf-win-prize',result.name));
+        h.setAttribute('data-field-win','');h.tabIndex=-1;
+        const next=action('다음 참가자 받기');
+        next.addEventListener('click',()=>{
+          if(!active)return;
+          write(cacheKey,null);busy=false;monitorForm('',true);
+        });
+        box.append(line,h,element('p','tf-guide-copy','행사 담당자에게 당첨 경품을 확인해 주세요.'),next);
+        if(moveFocus)focus(h);
+      }
+      function spin(result) {
+        const index=landingIndex(result);
+        const end=index>=0?destination(index):angle;
+        const from=angle;
+        const stop=from+1080+(end-from+360)%360;
+        function finish(){
+          if(!active)return;
+          cancelSpin();angle=end;
+          if(disc && index>=0)disc.style.transform='rotate('+end+'deg)';
+          showWin(result);
+        }
+        if(index<0 || !disc || !disc.animate || reduced()){finish();return;}
+        disc.style.transform='rotate('+end+'deg)';
+        try {
+          animation=disc.animate([{transform:'rotate('+from+'deg)'},{transform:'rotate('+stop+'deg)'}],{duration:3000,easing:'cubic-bezier(.16,.52,.16,1)'});
+          stopSpin=finish;animation.onfinish=finish;
+        } catch {finish();}
+      }
+      function monitorForm(pendingCode='',moveFocus=false) {
+        box.replaceChildren();
+        const form=element('form','tf-entry');
+        form.setAttribute('data-field-draw','');
+        form.append(element('h2','','응모권으로 룰렛 돌리기'),element('p','tf-guide-copy','휴대폰 설문을 마치고 발급받은 번호를 입력해 주세요.'));
+        const group=element('label','tf-label','응모권 번호');const input=element('input','tf-ticket-input');
+        input.name='ticket';input.required=true;input.maxLength=100;input.autocomplete='off';input.spellcheck=false;input.autocapitalize='characters';
+        input.placeholder='응모권 번호 입력';input.value=pendingCode;
+        group.append(input);
+        const button=action('룰렛 돌리기','submit');
+        const info=status();
+        if(pendingCode)info.textContent='이전 응모권 번호가 남아 있어요. 같은 번호로 다시 확인할 수 있어요.';
+        const catalog=element('ul','tf-prizes');
+        catalog.setAttribute('aria-label','행사 경품');
+        prizes.forEach(prize=>{
+          const row=element('li');
+          row.append(element('b','',String(prize.rank)+'등'),element('span','',prize.name));
+          catalog.append(row);
+        });
+        form.append(group,button,info);box.append(form,catalog);
+        if(moveFocus)focus(input);
+        async function waitForDraw(promise){
+          busy=true;input.readOnly=true;button.disabled=true;
+          info.textContent='응모권을 확인하고 있어요.';
+          try {
+            const result=await promise;
+            if(!active)return;
+            info.textContent='룰렛이 돌아가고 있어요.';spin(result);
+          } catch(error) {
+            if(!active)return;
+            busy=false;input.readOnly=false;button.disabled=false;
+            info.textContent=message(error,'추첨 결과를 확인하지 못했어요. 연결 상태를 확인하고 같은 번호로 다시 시도해 주세요.');
+            focus(input);
+          }
+        }
+        form.addEventListener('submit',e=>{
+          e.preventDefault();if(busy||!active)return;
+          const match=/^TO-?([\dA-F]{10})$/.exec(input.value.trim().toUpperCase());
+          if(!match){info.textContent='TO로 시작하는 응모권 번호 전체를 확인해 주세요.';focus(input);return;}
+          const ticket='TO-'+match[1];
+          input.value=ticket;
+          write(cacheKey,{pending:ticket});
+          const promise=Promise.resolve().then(()=>store.draw(eventId,ticket)).then(drawn=>{
+            if(drawn?.rank==null || !String(drawn.name||'').trim())throw new Error('지급 결과를 확인하지 못했어요. 같은 응모권 번호로 다시 확인해 주세요.');
+            const result={rank:drawn.rank,name:String(drawn.name)};
+            write(cacheKey,{result});return result;
+          }).finally(()=>{draws.delete(cacheKey);});
+          draws.set(cacheKey,promise);waitForDraw(promise);
+        });
+        const inFlight=draws.get(cacheKey);
+        if(inFlight)waitForDraw(inFlight);
+      }
+      const last=read(cacheKey);
+      if(last?.result?.rank!=null && typeof last.result.name==='string') {
+        const index=landingIndex(last.result);
+        if(index>=0 && disc){angle=destination(index);disc.style.transform='rotate('+angle+'deg)';}
+        showWin(last.result,false);
+      }else{monitorForm(typeof last?.pending==='string'?last.pending:'');}
+    }
+
+    async function load() {
+      const request=++version;
+      if(!UUID.test(eventId)){notice('행사 링크를 확인해 주세요.','현장에 비치된 QR을 다시 스캔하거나 담당자에게 행사 링크를 받아 주세요.',false);return;}
+      const loading=status('tf-loading');loading.textContent='행사 정보를 불러오는 중이에요.';
+      panel(loading);body.setAttribute('aria-busy','true');
+      try {
+        if(!store)throw new Error('행사 연결을 준비하고 있어요. 잠시 후 다시 확인해 주세요.');
+        const event=await store.getEvent(eventId);
+        if(!active || request!==version)return;
+        if(!event){notice('행사를 찾을 수 없어요.','현장에 비치된 QR과 행사 링크를 확인해 주세요.',true);return;}
+        title.textContent=event.title || (mode==='monitor'?'현장 룰렛':'현장 설문');
+        if(event.status!=='진행'){
+          notice(event.status==='종료'?'종료된 행사예요.':'아직 참여 시간이 아니에요.','일정과 참여 가능 여부는 행사 담당자에게 확인해 주세요.',true);return;
+        }
+        if(mode==='monitor')monitor({...event,prizes:Array.isArray(event.prizes)?event.prizes:[]});
+        else survey({...event,questions:Array.isArray(event.questions)?event.questions:[]});
+      }catch(error){
+        if(active && request===version)notice('행사를 불러오지 못했어요.',message(error,'인터넷 연결을 확인한 뒤 다시 시도해 주세요.'),true);
+      }
+    }
+    load();
+    return ()=>{active=false;version++;releasePanel();};
   };
 })();
 </script><script>(function () {
@@ -2205,7 +4974,7 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
   const motion = document.querySelector('#motion');
   const pageProgress = document.querySelector('.page-progress');
   const motionPref = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const names = {home:'홈',program:'이벤트 프로그램',agency:'이벤트대행 접수',people:'프로모터·행사 MC',rental:'물품렌탈'};
+  const names = {home:'홈',program:'이벤트 프로그램',agency:'이벤트대행 접수',people:'프로모터·행사 MC',rental:'물품렌탈',admin:'테스트 관리자',survey:'현장 설문',monitor:'현장 룰렛'};
   const items = [
     ['portrait1','people','서윤 · 행사 MC'],
     ['portrait2','people','하윤 · 프로모터'],
@@ -2255,14 +5024,16 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
     const j=motionOff?1:progress(home.story,h,stickyTop,home.dwell.offsetHeight);
     const mid=motionOff?1:smooth((j-.05)/.49);
     const fin=motionOff?1:smooth((j-.59)/.30);
-    const intoTicket=smooth((j-.19)/.20);
-    const intoRecord=smooth((j-.57)/.20);
-    const reading=[1-intoTicket,intoTicket-intoRecord,intoRecord];
+    // One wipe edge removes the outgoing colour and reveals the next panel.
+    // The background and its contrasting lettering travel together.
+    const intoTicket=smooth((j-.21)/.16);
+    const intoRecord=smooth((j-.59)/.16);
     const stage=j<.29?0:j<.67?1:2;
     for (const [key,value] of [['--j',j],['--mid',mid],['--fin',fin],['--enter',motionOff?1:smooth((h-home.story.getBoundingClientRect().top)/(h*.65))]]) {
       home.story.style.setProperty(key,value.toFixed(3));
     }
-    home.steps.forEach((item,i)=>item.style.setProperty('--reading',motionOff?'1':reading[i].toFixed(3)));
+    home.story.style.setProperty('--ticket-sweep',(intoTicket*100).toFixed(2)+'%');
+    home.story.style.setProperty('--record-sweep',(intoRecord*100).toFixed(2)+'%');
     const highlighted=motionOff?null:stage;
     if(home.stage!==highlighted){
       home.stage=highlighted;home.counter.textContent='0'+(stage+1);
@@ -2305,6 +5076,13 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
   function buildHome() {
     main.appendChild(document.querySelector('#home-layout').content.cloneNode(true));
     releaseHero=window.mountEventHero(main.querySelector('#event-hero'));
+    const steps=main.querySelectorAll('.j-steps li');
+    steps.forEach(step=>{
+      const ink=step.querySelector('.j-step-face').cloneNode(true);
+      ink.classList.add('j-step-ink');
+      ink.setAttribute('aria-hidden','true');
+      step.appendChild(ink);
+    });
     const grid=main.querySelector('.visual-grid');
     items.forEach(([asset,route,label],index)=>{
       const link=document.createElement('a'),photo=document.createElement('span'),img=document.createElement('img');
@@ -2315,7 +5093,7 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
       caption.className='gl-cap';number.textContent='0'+(index+1);caption.append(number,document.createTextNode(label));link.append(photo,caption);grid.appendChild(link);
     });
     releaseWake=window.mountHomeWake(main);
-    home={dwell:main.querySelector('.j-dwell'),cards:Array.from(grid.children),contactPin:main.querySelector('.contact-pin'),story:main.querySelector('.journey'),storyPin:main.querySelector('.journey-pin'),grid,agency:main.querySelector('.hp-agency'),steps:main.querySelectorAll('.j-steps li'),counter:main.querySelector('.j-counter b'),stage:-1};
+    home={dwell:main.querySelector('.j-dwell'),cards:Array.from(grid.children),contactPin:main.querySelector('.contact-pin'),story:main.querySelector('.journey'),storyPin:main.querySelector('.journey-pin'),grid,agency:main.querySelector('.hp-agency'),steps,counter:main.querySelector('.j-counter b'),stage:-1};
   }
   function render() {
     const wanted=location.hash.slice(1).split('?')[0]||'home';
@@ -2328,7 +5106,14 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
     document.title=key==='home'?'TURN OUT':'TURN OUT | '+names[key];
     main.replaceChildren();
     if(key==='home')buildHome();
-    else{main.innerHTML=window.epPage(key);window.bindEpPage(key);if(window.bindEpMotion)releasePage=window.bindEpMotion(main)}
+    else if(key==='admin'){
+      main.innerHTML=window.turnAdminHTML();
+      releasePage=window.mountTurnAdmin(main);
+    }else if(key==='survey'||key==='monitor'){
+      const id=new URLSearchParams(location.hash.split('?')[1]||'').get('id');
+      main.innerHTML=window.turnFieldHTML(key);
+      releasePage=window.mountTurnField(main,key,id);
+    }else{main.innerHTML=window.epPage(key);window.bindEpPage(key);if(window.bindEpMotion)releasePage=window.bindEpMotion(main)}
     window.mountButtonFills(main);
     window.scrollTo({top:0,left:0,behavior:'instant'});
     for(const anchor of nav.querySelectorAll('[data-route]')){
