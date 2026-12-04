@@ -124,7 +124,22 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
    background:var(--fan-front,#86cfff);
    transform:translate(calc(3% * var(--fold) * var(--row-direction)),calc(1.5% * var(--fold))) rotate(calc(4deg * var(--fold) * var(--row-direction)));
  }
- .sp-rental .sp-fan-photo{
+ [data-studio-photo="portrait1"]{--studio-color:#c0bcba}
+ [data-studio-photo="portrait2"]{--studio-color:#9eb1c5}
+ [data-studio-photo="portrait3"]{--studio-color:#cdbdac}
+ [data-studio-photo="portrait4"]{--studio-color:#748dae}
+ [data-studio-photo="portrait5"]{--studio-color:#aeaec7}
+ [data-studio-photo="portrait6"]{--studio-color:#a6b2c4}
+ [data-studio-photo="portrait7"]{--studio-color:#aea4ce}
+ [data-studio-photo="portrait8"]{--studio-color:#5d7a9e}
+ [data-studio-photo="portrait9"]{--studio-color:#839cba}
+ [data-studio-photo="rent1"]{--studio-color:#aacbf2}
+ [data-studio-photo="rent2"]{--studio-color:#bfa6dd}
+ [data-studio-photo="rent3"]{--studio-color:#c1cff9}
+ [data-studio-photo="rent4"]{--studio-color:#b0d5df}
+ [data-studio-photo="rent5"]{--studio-color:#abc7ea}
+ [data-studio-photo="rent6"]{--studio-color:#c2c5ef}
+ :is(.gl-photo,.sp-fan-photo)[data-studio-photo]{
    --fan-back:color-mix(in srgb,var(--studio-color) 65%,#45515f);
    --fan-front:color-mix(in srgb,var(--studio-color) 68%,#f4f7fa);
  }
@@ -881,19 +896,19 @@ html:has(.sp-beta-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
 .sp-program .sp-beta-dialog .beta-header h2 { margin: 0; font: 820 clamp(22px,2.5vw,37px)/1.17 var(--type); letter-spacing: -.065em; }
 .sp-beta-dialog .beta-state { color: #475972; font-size: clamp(14px,1.05vw,18px); font-weight: 650; }
 .sp-beta-dialog .beta-layout {
-  flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+  flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0,1.24fr) minmax(0,1fr);
   align-content: safe center; gap: clamp(14px,2.3vw,36px);
   padding: clamp(16px,2.8dvh,34px) clamp(18px,2.8vw,44px);
   overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
 }
 .sp-beta-dialog .beta-stage {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: clamp(17px,2.6dvh,28px); min-width: 0; padding: 4px clamp(8px,1vw,16px) 8px;
+  min-width: 0; padding: clamp(10px,1.7dvh,18px) clamp(8px,1vw,16px) clamp(15px,2.4dvh,26px);
   /* The rotor's square rotates past its visible circle. Keep those corners inside this column. */
   overflow: clip;
 }
 .sp-beta-dialog .beta-wheel-mount {
-  flex: none; width: min(100%, 49dvh, 545px); min-width: 0; aspect-ratio: 1; position: relative;
+  flex: none; width: min(100%, 59dvh, 610px); min-width: 0; aspect-ratio: 1; position: relative;
 }
 .sp-program .sp-beta-dialog .sp-wheel-wrap { width: 100%; height: 100%; margin: 0; transform: none; }
 .sp-program .sp-beta-dialog .sp-wheel-disc { height: 100%; transition: none; transform-origin: 50% 50%; }
@@ -903,9 +918,10 @@ html:has(.sp-beta-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
 }
 .sp-beta-dialog .beta-wheel-target:disabled { cursor: default; }
 .sp-program .sp-beta-dialog :focus-visible { outline: 3px solid #2146cd; outline-offset: 3px; }
+.sp-beta-dialog .beta-controls { display: grid; align-self: center; gap: clamp(12px,1.6dvh,18px); min-width: 0; padding-bottom: 4px; }
 .sp-beta-dialog .beta-prizes {
   --prize-inset: clamp(14px,1.55vw,25px);
-  display: flex; flex-direction: column; min-width: 0; margin: 4px 0 8px;
+  display: flex; flex-direction: column; min-width: 0;
   border: 1px solid #34475f; border-radius: 12px; background: #253347; color: #fff;
   box-shadow: 0 8px 22px #162b4414;
 }
@@ -973,17 +989,17 @@ html:has(.sp-beta-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
   .sp-beta-dialog .beta-header { flex-wrap: wrap; justify-content: flex-start; gap: 4px 12px; min-height: 56px; padding: 12px 54px 12px 15px; }
   .sp-program .sp-beta-dialog .beta-header h2 { font-size: clamp(19px,4.4vw,25px); }
   .sp-beta-dialog .beta-layout { grid-template-columns: minmax(0,1fr); align-content: start; padding: 12px; gap: 12px; }
-  .sp-beta-dialog .beta-stage { gap: 15px; padding: 16px 18px 12px; }
-  .sp-beta-dialog .beta-wheel-mount { width: min(84%, 29dvh, 275px); }
+  .sp-beta-dialog .beta-stage { padding: 16px 8px 12px; }
+  .sp-beta-dialog .beta-wheel-mount { width: min(100%, 36dvh, 330px); }
   .sp-beta-dialog .beta-prizes { --prize-inset: 12px; margin: 0; }
   .sp-beta-dialog .beta-list-heading h3 { font-size: 20px; }
   .sp-beta-dialog .beta-list li { padding-block: 9px; gap: 8px; }
 }
 @media (min-width: 761px) and (max-height: 540px) {
+  .sp-program .sp-dialog.sp-beta-dialog { height: 94dvh; }
   .sp-beta-dialog .beta-header { min-height: 56px; padding-block: 10px; }
   .sp-beta-dialog .beta-layout { padding-block: 12px; }
-  .sp-beta-dialog .beta-stage { gap: 12px; }
-  .sp-beta-dialog .beta-wheel-mount { width: min(100%, 43dvh); }
+  .sp-beta-dialog .beta-wheel-mount { width: min(100%, 52dvh); }
   .sp-beta-dialog .beta-list li { padding-block: 4px; }
   .sp-beta-dialog .beta-row-rank { min-width: 30px; }
 }
@@ -3791,6 +3807,12 @@ window.turnoutQR = value => {
             ${window.turnRankedWheel(prizes)}
             <button type="button" class="beta-wheel-target" data-beta-wheel aria-label="룰렛판을 눌러 돌리기"></button>
           </div>
+        </div>
+        <div class="beta-controls">
+          <section class="beta-prizes" aria-labelledby="beta-prizes-heading">
+            <div class="beta-list-heading"><h3 id="beta-prizes-heading">이벤트 상품</h3><span>당첨 인원</span></div>
+            <ol class="beta-list"></ol>
+          </section>
           <button type="button" class="beta-spin" data-beta-spin>
             <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M19.5 10a7.5 7.5 0 1 0-.9 6.2M20 4.8v5.8h-5.8"/>
@@ -3798,10 +3820,6 @@ window.turnoutQR = value => {
             <span data-beta-spin-label>룰렛 돌리기</span>
           </button>
         </div>
-        <section class="beta-prizes" aria-labelledby="beta-prizes-heading">
-          <div class="beta-list-heading"><h3 id="beta-prizes-heading">이벤트 상품</h3><span>당첨 인원</span></div>
-          <ol class="beta-list"></ol>
-        </section>
       </div>
       <div class="beta-announcement" data-beta-announcement hidden>
         <div class="beta-win-card">
@@ -3948,23 +3966,23 @@ window.turnoutQR = value => {
 
 (() => {
   const people = [
-    { name:'서윤', job:'행사 MC', area:'서울·경기', tags:['기업 행사','신제품 론칭','전시·박람회'], desc:'신제품의 첫 공개부터 기업 행사까지, 브랜드의 이야기를 관객에게 전하는 진행.', image:window.epAssets.portrait1 },
-    { name:'하윤', job:'브랜드 프로모터', area:'서울·경기', tags:['팝업스토어','제품 체험','고객 응대'], desc:'제품 체험과 방문객 응대를 맡아 현장에서 자연스러운 참여를 이끄는 운영.', image:window.epAssets.portrait2 },
-    { name:'지원', job:'행사 MC', area:'부산·경남', tags:['컨퍼런스','시상식','전시 안내'], desc:'컨퍼런스와 시상식의 순서를 조율하고 현장 안내까지 이어가는 진행.', image:window.epAssets.portrait3 },
-    { name:'민재', job:'행사 MC', area:'서울·인천', tags:['토크 콘서트','패널 토론','관객 Q&A'], desc:'패널의 답변에서 다음 질문을 끌어내고, 객석에서 받은 질문을 대화에 연결합니다.', image:window.epAssets.portrait4 },
-    { name:'수빈', job:'브랜드 프로모터', area:'대전·세종', tags:['시음·시식','샘플링','신제품 안내'], desc:'시식대에서 제품별 맛의 차이를 소개하고, 방문객이 고른 샘플과 현장 반응을 기록합니다.', image:window.epAssets.portrait5 },
-    { name:'도윤', job:'브랜드 프로모터', area:'서울·경기', tags:['디지털 체험','기기 시연','전시 부스'], desc:'처음 접하는 기기도 직접 써볼 수 있도록 시연하고, 체험 중 자주 나오는 질문을 정리합니다.', image:window.epAssets.portrait6 },
-    { name:'시은', job:'행사 MC', area:'광주·전남', tags:['지역 축제','문화 공연','개막식'], desc:'출연팀의 이야기로 무대를 열고, 다음 공연이나 관객 참여 순서로 자연스럽게 넘어갑니다.', image:window.epAssets.portrait7 },
-    { name:'현우', job:'행사 MC', area:'대구·경북', tags:['스포츠 행사','팀 레크리에이션','사내 체육대회'], desc:'경기 규칙을 짧게 설명하고 팀별 응원과 현장 중계를 맡아, 대기 중인 관객도 경기에 참여하게 합니다.', image:window.epAssets.portrait8 },
-    { name:'다온', job:'브랜드 프로모터', area:'부산·울산', tags:['가족 행사','체험 접수','방문객 안내'], desc:'가족 단위 방문객에게 체험별 소요 시간과 대기 순서를 안내하고, 연령에 맞는 프로그램 접수를 돕습니다.', image:window.epAssets.portrait9 }
+    { name:'서윤', job:'행사 MC', area:'서울·경기', tags:['기업 행사','신제품 론칭','전시·박람회'], desc:'신제품의 첫 공개부터 기업 행사까지, 브랜드의 이야기를 관객에게 전하는 진행.', asset:'portrait1' },
+    { name:'하윤', job:'브랜드 프로모터', area:'서울·경기', tags:['팝업스토어','제품 체험','고객 응대'], desc:'제품 체험과 방문객 응대를 맡아 현장에서 자연스러운 참여를 이끄는 운영.', asset:'portrait2' },
+    { name:'지원', job:'행사 MC', area:'부산·경남', tags:['컨퍼런스','시상식','전시 안내'], desc:'컨퍼런스와 시상식의 순서를 조율하고 현장 안내까지 이어가는 진행.', asset:'portrait3' },
+    { name:'민재', job:'행사 MC', area:'서울·인천', tags:['토크 콘서트','패널 토론','관객 Q&A'], desc:'패널의 답변에서 다음 질문을 끌어내고, 객석에서 받은 질문을 대화에 연결합니다.', asset:'portrait4' },
+    { name:'수빈', job:'브랜드 프로모터', area:'대전·세종', tags:['시음·시식','샘플링','신제품 안내'], desc:'시식대에서 제품별 맛의 차이를 소개하고, 방문객이 고른 샘플과 현장 반응을 기록합니다.', asset:'portrait5' },
+    { name:'도윤', job:'브랜드 프로모터', area:'서울·경기', tags:['디지털 체험','기기 시연','전시 부스'], desc:'처음 접하는 기기도 직접 써볼 수 있도록 시연하고, 체험 중 자주 나오는 질문을 정리합니다.', asset:'portrait6' },
+    { name:'시은', job:'행사 MC', area:'광주·전남', tags:['지역 축제','문화 공연','개막식'], desc:'출연팀의 이야기로 무대를 열고, 다음 공연이나 관객 참여 순서로 자연스럽게 넘어갑니다.', asset:'portrait7' },
+    { name:'현우', job:'행사 MC', area:'대구·경북', tags:['스포츠 행사','팀 레크리에이션','사내 체육대회'], desc:'경기 규칙을 짧게 설명하고 팀별 응원과 현장 중계를 맡아, 대기 중인 관객도 경기에 참여하게 합니다.', asset:'portrait8' },
+    { name:'다온', job:'브랜드 프로모터', area:'부산·울산', tags:['가족 행사','체험 접수','방문객 안내'], desc:'가족 단위 방문객에게 체험별 소요 시간과 대기 순서를 안내하고, 연령에 맞는 프로그램 접수를 돕습니다.', asset:'portrait9' }
   ];
   const equipment = [
-    { name:'55인치 대형 모니터', group:'디스플레이', detail:'룰렛 화면과 행사 콘텐츠를 큰 화면으로 보여주는 디스플레이.', image:window.epAssets.rent1, studioColor:'#aacbf2' },
-    { name:'이동형 모니터 스탠드', group:'디스플레이', detail:'행사장 동선에 따라 화면 위치를 조정하는 이동식 거치대.', image:window.epAssets.rent2, studioColor:'#bfa6dd' },
-    { name:'행사 운영 노트북', group:'디지털 기기', detail:'행사 프로그램을 실행하고 모니터에 화면을 연결하는 운영 기기.', image:window.epAssets.rent3, studioColor:'#c1cff9' },
-    { name:'설문 참여 태블릿', group:'디지털 기기', detail:'개인 스마트폰으로 참여하기 어려운 방문객을 위한 설문 기기.', image:window.epAssets.rent4, studioColor:'#b0d5df' },
-    { name:'이벤트 테이블', group:'행사 가구', detail:'경품 전달, 방문객 응대, 운영 기기 배치를 위한 테이블.', image:window.epAssets.rent5, studioColor:'#abc7ea' },
-    { name:'이벤트 체어', group:'행사 가구', detail:'체험 공간과 운영 데스크에 배치하는 행사 의자.', image:window.epAssets.rent6, studioColor:'#c2c5ef' }
+    { name:'55인치 대형 모니터', group:'디스플레이', detail:'룰렛 화면과 행사 콘텐츠를 큰 화면으로 보여주는 디스플레이.', asset:'rent1' },
+    { name:'이동형 모니터 스탠드', group:'디스플레이', detail:'행사장 동선에 따라 화면 위치를 조정하는 이동식 거치대.', asset:'rent2' },
+    { name:'행사 운영 노트북', group:'디지털 기기', detail:'행사 프로그램을 실행하고 모니터에 화면을 연결하는 운영 기기.', asset:'rent3' },
+    { name:'설문 참여 태블릿', group:'디지털 기기', detail:'개인 스마트폰으로 참여하기 어려운 방문객을 위한 설문 기기.', asset:'rent4' },
+    { name:'이벤트 테이블', group:'행사 가구', detail:'경품 전달, 방문객 응대, 운영 기기 배치를 위한 테이블.', asset:'rent5' },
+    { name:'이벤트 체어', group:'행사 가구', detail:'체험 공간과 운영 데스크에 배치하는 행사 의자.', asset:'rent6' }
   ];
   const arrow = '<span aria-hidden="true">↗</span>';
   const direction = '<span aria-hidden="true">→</span>';
@@ -4062,16 +4080,16 @@ window.turnoutQR = value => {
     if(key==='people'){
       const profiles = Array.from(people.entries()).filter(([, person]) => filter==='전체' || person.job===filter);
       page.querySelector('[data-sp-people-count]').textContent=profiles.length+'명 · 가상 프로필 · AI 이미지';
-      page.querySelector('[data-sp-people]').innerHTML=profiles.map(([i,p])=>'<button class="sp-person" data-sp-profile="'+i+'"><div class="sp-fan-photo"><div class="sp-portrait"><img alt="'+p.name+' 샘플 프로필" src="'+p.image+'"><span>'+arrow+'</span></div></div><div class="sp-person-name"><h2>'+p.name+'</h2><b>'+p.job+'</b></div><p>'+p.tags.join(' · ')+'</p></button>').join('');
+      page.querySelector('[data-sp-people]').innerHTML=profiles.map(([i,p])=>'<button class="sp-person" data-sp-profile="'+i+'"><div class="sp-fan-photo" data-studio-photo="'+p.asset+'"><div class="sp-portrait"><img alt="'+p.name+' 샘플 프로필" src="'+window.epAssets[p.asset]+'"><span>'+arrow+'</span></div></div><div class="sp-person-name"><h2>'+p.name+'</h2><b>'+p.job+'</b></div><p>'+p.tags.join(' · ')+'</p></button>').join('');
     }else{
       const products = Array.from(equipment.entries()).filter(([, item]) => filter==='전체' || item.group===filter);
       page.querySelector('[data-sp-rental-count]').textContent = products.length+'개 품목 · 샘플 카탈로그';
       page.querySelector('[data-sp-rentals]').innerHTML = products.map(([i,p]) => {
         const quantity = rentalSelection.get(i) || 0;
         return `<article class="sp-product">
-          <div class="sp-directory-photo" style="--studio-color:${p.studioColor}">
-            <div class="sp-fan-photo"><div class="sp-portrait sp-product-frame" style="--sp-product-image:url('${p.image}')">
-              <img alt="${p.name} 예시" src="${p.image}">
+          <div class="sp-directory-photo">
+            <div class="sp-fan-photo" data-studio-photo="${p.asset}"><div class="sp-portrait sp-product-frame" style="--sp-product-image:url('${window.epAssets[p.asset]}')">
+              <img alt="${p.name} 예시" src="${window.epAssets[p.asset]}">
             </div></div>
             <div class="sp-qty" role="group" aria-label="${p.name} 대여 수량">
               <button type="button" aria-label="${p.name} 수량 줄이기" data-sp-qty="${i}" data-sp-delta="-1" ${quantity===0?'disabled':''}>−</button>
@@ -4206,7 +4224,7 @@ window.turnoutQR = value => {
       }
       if(b.hasAttribute('data-sp-profile')){
         const p=people[Number(b.dataset.spProfile)];
-        showDialog(page,'<p class="sp-label">가상 프로필 · AI 이미지</p><div class="sp-bio"><img alt="'+p.name+' 샘플 프로필" src="'+p.image+'"><div><h2 id="sp-dlg-title">'+p.name+'</h2><strong>'+p.job+'</strong><p>'+p.area+'</p></div></div><p>'+p.desc+'</p><p class="sp-profile-tags">'+p.tags.join(' · ')+'</p><a class="sp-pill" data-sp-request="프로모터·행사 MC|'+p.name+' 섭외 문의" href="#agency">섭외 문의서 미리보기 '+arrow+'</a>');
+        showDialog(page,'<p class="sp-label">가상 프로필 · AI 이미지</p><div class="sp-bio"><img alt="'+p.name+' 샘플 프로필" src="'+window.epAssets[p.asset]+'"><div><h2 id="sp-dlg-title">'+p.name+'</h2><strong>'+p.job+'</strong><p>'+p.area+'</p></div></div><p>'+p.desc+'</p><p class="sp-profile-tags">'+p.tags.join(' · ')+'</p><a class="sp-pill" data-sp-request="프로모터·행사 MC|'+p.name+' 섭외 문의" href="#agency">섭외 문의서 미리보기 '+arrow+'</a>');
       }
       if(b.hasAttribute('data-sp-qty')){
         const i=Number(b.dataset.spQty), d=Number(b.dataset.spDelta);
@@ -5360,7 +5378,7 @@ window.turnoutQR = value => {
       const caption=document.createElement('span'),number=document.createElement('b');
       link.className='gl-item';link.href='#'+route;link.setAttribute('aria-label',label+' · '+names[route]+' 목록 보기');
       if(route==='people')link.setAttribute('data-cast','');
-      photo.className='gl-photo';img.alt='';img.loading='eager';img.decoding='sync';img.src=window.epAssets[asset];photo.appendChild(img);
+      photo.className='gl-photo';photo.dataset.studioPhoto=asset;img.alt='';img.loading='eager';img.decoding='sync';img.src=window.epAssets[asset];photo.appendChild(img);
       caption.className='gl-cap';number.textContent='0'+(index+1);caption.append(number,document.createTextNode(label));link.append(photo,caption);grid.appendChild(link);
     });
     releaseWake=window.mountHomeWake(main);
