@@ -56,12 +56,50 @@ begin
 end $$;
 
 create function turnout_test.inquiry_config(p jsonb) returns jsonb language plpgsql set search_path='' as $$
+declare
+  schedule text := p->>'schedule';
+  location_status text := p->>'locationStatus';
+  method text := p->>'replyMethod';
+  cfg jsonb;
 begin
-  if nullif(trim(p->>'title'),'') is null or length(p->>'title')>120 or octet_length(p::text)>16000
-    then raise exception '문의할 행사명을 확인해 줘.'; end if;
-  return jsonb_build_object('id',(p->>'id')::uuid,'title',trim(p->>'title'),'service',left(coalesce(p->>'service',''),100),
-    'place',left(coalesce(p->>'place',''),160),'size',left(coalesce(p->>'size',''),12),'date',left(coalesce(p->>'date',''),10),
-    'description',left(coalesce(p->>'description',''),1500),'status',left(coalesce(p->>'status','접수'),40));
+  if jsonb_typeof(p) is distinct from 'object' or p->>'id' is null or
+     nullif(trim(p->>'title'),'') is null or length(p->>'title')>120 or octet_length(p::text)>16000
+    then raise exception '문의할 행사명을 확인해 주세요.'; end if;
+  cfg := jsonb_build_object('id',(p->>'id')::uuid,'title',trim(p->>'title'),'service',left(coalesce(p->>'service',''),100),
+    'description',left(coalesce(p->>'description',''),1500),'status','접수');
+  -- Browsers still serving the previous form submit this smaller set of fields.
+  if not (p ?| array['schedule','locationStatus','setting','contactName','organization','replyMethod','phone','email','period']) then
+    return cfg || jsonb_strip_nulls(jsonb_build_object('place',left(p->>'place',160),'date',left(p->>'date',10),
+      'size',nullif(left(p->>'size',12),'')));
+  end if;
+  if exists(select 1 from jsonb_each(p) f where jsonb_typeof(f.value)<>'string')
+     or coalesce(p->>'service','') not in ('행사 기획·대행','이벤트 프로그램','프로모터·행사 MC','물품 렌탈')
+     or length(p->>'title')>80 or length(p->>'description')>1500
+     or coalesce(schedule,'') not in ('미정','날짜 확정','대략적인 시기')
+     or coalesce(location_status,'') not in ('미정','지역 입력')
+     or coalesce(p->>'setting','') not in ('미정','실내','야외','실내·야외')
+    then raise exception '행사 정보와 요청 사항을 확인해 주세요.'; end if;
+  if schedule='날짜 확정' then
+    if coalesce(p->>'date','') !~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' then raise exception '확정 날짜를 확인해 주세요.'; end if;
+    perform (p->>'date')::date;
+  elsif schedule='대략적인 시기' and length(trim(coalesce(p->>'period',''))) not between 1 and 80 then
+    raise exception '예상 시기를 입력해 주세요.';
+  end if;
+  if location_status='지역 입력' and length(trim(coalesce(p->>'place',''))) not between 1 and 100 then
+    raise exception '개최 지역을 입력해 주세요.'; end if;
+  if length(trim(coalesce(p->>'contactName',''))) not between 1 and 50 or length(p->>'organization')>80
+     or coalesce(method,'') not in ('전화','문자','이메일') then raise exception '담당자와 연락 방법을 확인해 주세요.'; end if;
+  if method='이메일' then
+    if length(p->>'email')>150 or coalesce(p->>'email','') !~ '^[^@[:space:]]+@[^@[:space:]]+$' then raise exception '이메일 주소를 확인해 주세요.'; end if;
+  elsif length(p->>'phone')>25 or coalesce(p->>'phone','') !~ '^[+]?[0-9]([ -]?[0-9]){7,14}$' then
+    raise exception '휴대폰 번호를 확인해 주세요.';
+  end if;
+  return cfg || jsonb_strip_nulls(jsonb_build_object(
+    'schedule',schedule,'date',case when schedule='날짜 확정' then p->>'date' end,
+    'period',case when schedule='대략적인 시기' then trim(p->>'period') end,
+    'locationStatus',location_status,'place',case when location_status='지역 입력' then trim(p->>'place') end,
+    'setting',p->>'setting','contactName',trim(p->>'contactName'),'organization',nullif(trim(p->>'organization'),''),
+    'replyMethod',method,'phone',case when method<>'이메일' then p->>'phone' end,'email',case when method='이메일' then p->>'email' end));
 end $$;
 
 create function turnout_test.workspace_api(action text, payload jsonb, credential text) returns jsonb
@@ -110,9 +148,24 @@ from (select gen_random_uuid() as id) seed;
       if not found then raise exception '지급할 당첨 기록을 찾을 수 없어.'; end if; return 'true';
     when 'inquiries' then select coalesce(jsonb_agg(details||jsonb_build_object('createdAt',created_at) order by created_at desc,id),'[]') into result from turnout_test.inquiries where workspace_id=wid;
     when 'saveInquiry' then
-      cfg:=turnout_test.inquiry_config(payload);
-      update turnout_test.inquiries set details=cfg where workspace_id=wid and id=(cfg->>'id')::uuid;
-      if not found then raise exception '이 테스트 공간의 문의를 선택해 줘.'; end if; return cfg;
+      if coalesce(payload->>'status','') not in ('접수','상담 중','확정','행사 전환','종료') then raise exception '문의 상태를 확인해 주세요.'; end if;
+      update turnout_test.inquiries set details=details||jsonb_build_object('status',payload->>'status')
+        where workspace_id=wid and id=(payload->>'id')::uuid returning details into result;
+      if not found then raise exception '이 테스트 공간의 문의를 선택해 줘.'; end if;
+    when 'convertInquiry' then
+      eid:=(payload->>'id')::uuid;
+      select details into cfg from turnout_test.inquiries where workspace_id=wid and id=eid for update;
+      if not found then raise exception '이 테스트 공간의 문의를 선택해 줘.'; end if;
+      perform pg_advisory_xact_lock(hashtextextended(eid::text,0));
+      if not exists(select 1 from turnout_test.events where workspace_id=wid and id=eid) then
+        perform turnout_test.workspace_api('saveEvent',jsonb_build_object(
+          'id',eid,'title',cfg->>'title','client',cfg->>'organization','startDate',cfg->>'date','endDate',cfg->>'date',
+          'paid',false,'status','준비','questions',payload->'questions','prizes',payload->'prizes',
+          'crew',case when cfg->>'service'='프로모터·행사 MC' then cfg->>'description' end,
+          'equipment',case when cfg->>'service'='물품 렌탈' then cfg->>'description' end),credential);
+      end if;
+      update turnout_test.inquiries set details=details||jsonb_build_object('status','행사 전환') where workspace_id=wid and id=eid;
+      return 'true';
     else raise exception '지원하지 않는 관리 작업이야.';
   end case;
   return result;

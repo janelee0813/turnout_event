@@ -413,8 +413,11 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 .subpage .sp-selection small{font-weight:650;font-size:11px;color:#49556b}
 .subpage .sp-selection{display:flex;align-items:center;justify-content:space-between;background:#eaf0fb;gap:15px;padding:20px clamp(15px,2vw,32px);margin-top:35px}
 .subpage .sp-selection p{margin-top:3px;font-size:14px;line-height:1.4}
-.subpage .sp-agency-grid{display:grid;grid-template-columns:.83fr 1.17fr;align-items:stretch;gap:clamp(25px,4.2vw,95px);margin:clamp(22px,3.2vw,52px) var(--sp-pad) clamp(45px,6vw,85px)}
-.subpage .sp-form{container-type:inline-size;min-width:0;display:grid;align-content:start;gap:clamp(22px,2vw,32px)}
+.subpage .sp-agency-grid{display:grid;gap:clamp(24px,3vw,44px);margin:0 var(--sp-pad);padding:clamp(45px,6.4vw,114px) 0}
+.subpage .sp-agency-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;border-top:1px solid var(--sp-ink);padding-top:20px}
+.subpage .sp-agency-intro h2{margin:12px 0 0}
+.subpage .sp-brief-card{container-type:inline-size}
+.subpage .sp-form{min-width:0;display:grid;align-content:start;gap:clamp(22px,2vw,32px)}
 .subpage .sp-dialog-body>p:not(.sp-label){font-size:14px;line-height:1.7;color:#45536a}
 .subpage .sp-dialog form>label{display:block;font-size:13px;font-weight:650;line-height:1.7}
 .subpage .sp-dialog :is(input:not([type=radio]),select,textarea){width:100%;display:block;margin-top:5px;border:1px solid var(--sp-hair);border-radius:0;background:#fff;padding:11px 12px;font-size:14px;font-weight:450}
@@ -501,8 +504,8 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 
 /* Enquiry. Three sheets open in perspective and a quiet sticky column accompanies the form. */
 .subpage .sp-brief-head{background:#0d172b;color:#fff;padding-top:clamp(35px,4.2vw,72px);padding-bottom:clamp(40px,5.2vw,87px);overflow:hidden}
-.subpage .sp-brief-copy .sp-type{font-size:clamp(90px,10.3vw,190px)}
-.subpage .sp-brief-copy .sp-type>span{transform:translateX(calc(var(--leave) * 4vw))}
+.subpage .sp-brief-copy .sp-type{font-size:clamp(90px,10.3vw,190px);line-height:.91}
+.subpage .sp-brief-copy .sp-type>span:last-child{transform:translateX(calc(var(--leave) * 4vw))}
 .subpage .sp-brief-head .sp-label,.subpage .sp-brief-head .sp-type i,.subpage .sp-brief-copy .sp-text-btn{color:#91aeff}
 .subpage .sp-brief-copy>p:not(.sp-label){color:#d0dced}
 .subpage .sp-brief-copy .sp-text-btn{margin-top:20px}
@@ -511,11 +514,27 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 .subpage .sp-sheet-back{background:#2247ff;transform:translate(-8%,0%) rotate(calc(-21deg + var(--leave) * 20deg))}
 .subpage .sp-sheet-mid{background:#a9c2ff;transform:translate(4%,0) rotate(calc(16deg - var(--leave) * 17deg))}
 .subpage .sp-sheet-front{display:flex;flex-direction:column;justify-content:center;align-items:stretch;background:linear-gradient(125deg,white 55%,#d9e4f7 100%);color:var(--sp-ink);padding:8% 6% 6%;transform:translateY(-3%) rotate(calc(-4deg + var(--leave) * 8deg))}
+@keyframes brief-paper-float{
+  0%,100%{translate:0 0;rotate:0deg}
+  50%{translate:0 var(--paper-lift,-10px);rotate:var(--paper-turn,1.5deg)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .subpage .sp-sheet{animation:brief-paper-float 5.8s ease-in-out infinite}
+  .subpage .sp-sheet-back{--paper-lift:-5px;--paper-turn:-2.8deg;animation-delay:-2.6s}
+  .subpage .sp-sheet-mid{--paper-lift:-8px;--paper-turn:2.2deg;animation-delay:-1.4s}
+  .sp-brief-head:has([data-draw-dormant]) .sp-sheet{animation-play-state:paused}
+}
+.motion-off .sp-sheet,[data-sp-quiet] .sp-sheet{animation:none!important}
 .subpage .sp-sheet-corner{position:absolute;top:0;right:0;width:16%;aspect-ratio:1;background:linear-gradient(45deg,#97adcb 0%,#dfe9f7 49%,#0f1b32 51%);clip-path:polygon(0 0,100% 0,100% 100%)}
 .subpage .sp-print-lines{position:absolute;top:8%;left:10%;width:30%;height:7%;background:repeating-linear-gradient(to bottom,var(--sp-blue) 0 2px,transparent 2px 5px)}
 .subpage .sp-sheet-front>span{font-size:clamp(35px,4.4vw,84px);font-weight:750;line-height:.99;letter-spacing:-.095em;margin:16% 0 9%}
 .subpage .sp-print-row{border-top:1px solid #687e9e;font-size:clamp(7px,.8vw,13px);padding:3% 0;line-height:1.1;font-weight:700}
-.subpage .sp-agency-grid{grid-template-columns:.82fr 1.18fr;gap:clamp(30px,8vw,155px);margin:0 var(--sp-pad);padding:clamp(45px,6.4vw,114px) 0}
+@media(min-width:901px){
+  .subpage .sp-form{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-rows:auto 1fr;align-items:start}
+  .subpage .sp-form>.sp-brief-card:first-child{grid-row:1 / 3}
+  .subpage .sp-form>.sp-pill{grid-column:2}
+}
+@media(max-width:650px){.subpage .sp-agency-intro{display:grid;gap:0}}
 .subpage .sp-dialog{border-top:4px solid var(--sp-blue)}
 .subpage [id^=sp-]{scroll-margin-top:85px}
 
@@ -557,7 +576,6 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
  .subpage .sp-portrait>span{width:28px;height:28px;font-size:16px}
  .subpage .sp-selection{align-items:flex-start;flex-direction:column}
  .subpage .sp-brief-copy .sp-type{display:flex;gap:.18em;font-size:clamp(44px,13.8vw,80px)}
- .subpage .sp-brief-copy .sp-type br{display:none}
  .subpage .sp-brief-copy .sp-text-btn{margin-top:12px}
  .subpage .sp-paper-stage{min-height:0;aspect-ratio:1.9}
  .subpage .sp-sheet{width:33%}
@@ -1380,7 +1398,9 @@ html:has(.sp-beta-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
 .to-admin .ta-ticket+small { display: block; margin-top: 2px; color: var(--ta-muted); font-size: 11px; white-space: nowrap; }
 .to-admin .ta-dialog [data-ta-modal]>.ta-qrcode { margin: 15px 0; }
 .to-admin .ta-share { margin: 12px 0 15px; }
-.to-admin .ta-dialog .ta-kv+.ta-form { margin-top: 15px; }
+.to-admin .ta-dialog .ta-kv+.ta-form,.to-admin .ta-dialog .ta-empty+.ta-form { margin-top: 18px; }
+.to-admin .ta-dialog h3:has(+.ta-kv),.to-admin .ta-dialog h3:has(+.ta-empty) { margin:16px 0 5px; padding:8px 12px; background:#edf3fb; color:#20395f; font-size:14px; }
+.to-admin .ta-dialog .ta-kv dd { white-space:pre-line; }
 .to-admin .ta-alert[data-tone=error] { color: #81273e; background: #fdf1f4; border-left-color: #bd4366; }
 .to-admin .ta-hero *,.to-admin .ta-row-copy,.to-admin .ta-pagehead>div { overflow-wrap: anywhere; }
 .to-admin .ta-eventrow .ta-row-copy,.to-admin .ta-listrow .ta-row-copy { flex: 1; }
@@ -3430,6 +3450,20 @@ window.turnoutQR = value => {
 };
 })();
 
+function turnoutInquirySchedule(inquiry, fallback='미정') {
+  if (inquiry.date) return inquiry.date;
+  return inquiry.period ? inquiry.period+' (예상)' : fallback;
+}
+
+function turnoutInquiryFields(i) {
+  return {
+    event: [['문의 분야',i.service],['행사명',i.title],['행사 일정',turnoutInquirySchedule(i)],
+      ['개최 지역',i.place || '미정'],['행사 공간',i.setting],['예산 및 요청 사항',i.description],['이전 접수 인원',i.size]],
+    contact: [['담당자명',i.contactName],['회사·단체명',i.organization],['선호 연락 방법',i.replyMethod],
+      ['휴대폰 번호',i.phone],['이메일 주소',i.email]]
+  };
+}
+
 (() => {
   'use strict';
   const base = 'https://tqpvkqpdqihmendtsbbg.supabase.co/rest/v1/rpc/';
@@ -3503,6 +3537,7 @@ window.turnoutQR = value => {
     listEvents:()=>manage('events'), saveEvent:p=>manage('saveEvent',p),
     listEntries:id=>manage('entries',{id}), deliver:(id,ticket)=>manage('deliver',{id,ticket}),
     listInquiries:()=>manage('inquiries'), saveInquiry:p=>manage('saveInquiry',p),
+    convertInquiry:p=>manage('convertInquiry',p),
     getEvent:id=>publicCall('event',{id}),
     submitEntry:(id,participant,answers)=>once('submit',id,JSON.stringify([participant,answers]),{participant,answers}),
     draw:(id,value)=>{const ticket=value.trim().toUpperCase();return once('draw',id,ticket,{ticket});},
@@ -4061,8 +4096,8 @@ window.turnoutQR = value => {
     </section>`
   );
   const agencyPage = () => shell('agency', `
-    <header class="sp-brief-head" data-sp-stage><div class="sp-brief-copy"><p class="sp-label">이벤트대행 접수</p><h1 class="sp-type" aria-label="Event Brief">Event<br><span>Brief<i>.</i></span></h1><h2>어떤 행사를 준비할까요?</h2><p>기획부터 현장 운영까지,<br>필요한 서비스와 행사 조건을 알려주세요.</p><button class="sp-text-btn" data-sp-jump="sp-agency-form">문의서 작성 ↓</button></div><div class="sp-paper-stage" aria-hidden="true"><div class="sp-sheet sp-sheet-back"></div><div class="sp-sheet sp-sheet-mid"></div><div class="sp-sheet sp-sheet-front"><div class="sp-sheet-corner"></div><div class="sp-print-lines"></div><span>행사<br>문의서</span><div class="sp-print-row">일정</div><div class="sp-print-row">장소</div><div class="sp-print-row">연락처</div></div></div></header>
-    <section class="sp-agency-grid" data-sp-stage id="sp-agency-form"><div class="sp-section-heading sp-sticky"><p class="sp-label">이벤트대행 접수</p><h2>행사 문의서</h2><p>테스트용 문의서입니다. 예시 행사와 가상의 연락처로 작성해 주세요. 일정과 장소가 정해지기 전에도 작성할 수 있어요.</p></div>
+    <header class="sp-brief-head" data-sp-stage><div class="sp-brief-copy"><p class="sp-label">이벤트대행 접수</p><h1 class="sp-type" data-sp-wave-title aria-label="Event Brief"><span>Event</span><span>Brief<i>.</i></span></h1><h2>어떤 행사를 준비할까요?</h2><p>기획부터 현장 운영까지,<br>필요한 서비스와 행사 조건을 알려주세요.</p><button class="sp-text-btn" data-sp-jump="sp-agency-form">문의서 작성 ↓</button></div><div class="sp-paper-stage" aria-hidden="true"><div class="sp-sheet sp-sheet-back"></div><div class="sp-sheet sp-sheet-mid"></div><div class="sp-sheet sp-sheet-front"><div class="sp-sheet-corner"></div><div class="sp-print-lines"></div><span>행사<br>문의서</span><div class="sp-print-row">일정</div><div class="sp-print-row">장소</div><div class="sp-print-row">연락처</div></div></div></header>
+    <section class="sp-agency-grid" data-sp-stage id="sp-agency-form"><header class="sp-section-heading sp-agency-intro"><div><p class="sp-label">이벤트대행 접수</p><h2>행사 문의서</h2></div><p>일정과 장소는 미정으로 접수할 수 있어요.<br>테스트 문의에는 예시 행사와 가상의 연락처를 입력해 주세요.</p></header>
     <form class="sp-form" data-sp-form>
       <section class="sp-brief-card" aria-labelledby="sp-brief-event">
         <header class="sp-ledger-h"><h3 id="sp-brief-event">행사 정보</h3></header>
@@ -4089,7 +4124,7 @@ window.turnoutQR = value => {
       <section class="sp-brief-card" aria-labelledby="sp-brief-contact">
         <header class="sp-ledger-h"><h3 id="sp-brief-contact">담당자 정보</h3></header>
         <div class="sp-brief-row">
-          <label>담당자명 <span class="sp-required">필수</span><input name="contactName" required maxlength="50" pattern=".*[^ ].*" placeholder="예: 김민지"></label>
+          <label>담당자명 <span class="sp-required">필수</span><input name="contactName" pattern=".*[^ ].*" required maxlength="50" placeholder="예: 김민지"></label>
           <label>회사·단체명<input name="organization" maxlength="80" placeholder="예: ○○대학교 학생회"></label>
         </div>
         <div class="sp-brief-row">
@@ -4300,21 +4335,15 @@ window.turnoutQR = value => {
       e.preventDefault();
       const f=e.target, fields=new FormData(f);
       if(f.matches('[data-sp-form]')){
-        const draft = Object.fromEntries(['service','title','date','place','description'].map(key=>[key,String(fields.get(key)||'')]));
-        if(!inquiryDraft || Object.keys(draft).some(key=>draft[key]!==inquiryDraft[key])) inquiryDraft={...draft,id:window.crypto.randomUUID()};
-        // Contact details and additional planning fields belong only to the on-screen preview.
-        const rows = [
-          ['문의 분야',draft.service],['행사명',draft.title],
-          ['행사 일정',draft.date || fields.get('period') || '미정'],
-          ['개최 지역',draft.place || '미정'],['행사 공간',fields.get('setting')],
-          ['예산·요청 사항',draft.description],['담당자명',fields.get('contactName')],
-          ['회사·단체명',fields.get('organization')],['선호 연락 방법',fields.get('replyMethod')],
-          ['휴대폰 번호',fields.get('phone')],['이메일 주소',fields.get('email')]
-        ];
+        const draft = Object.fromEntries(Array.from(fields, ([key,value])=>[key,value.trim()]));
+        if(!inquiryDraft || Object.keys(draft).length+1!==Object.keys(inquiryDraft).length ||
+           Object.keys(draft).some(key=>draft[key]!==inquiryDraft[key])) inquiryDraft={...draft,id:window.crypto.randomUUID()};
+        const {event,contact}=turnoutInquiryFields(draft);
+        const rows=[...event,...contact];
         const review = rows.filter(([,value])=>value).map(([label,value])=>
           '<div><dt>'+label+'</dt><dd>'+escapeText(value)+'</dd></div>'
         ).join('');
-        showDialog(page,'<p class="sp-label">문의서 미리보기</p><h2 id="sp-dlg-title">작성 내용을<br>확인하세요.</h2><dl class="sp-review">'+review+'</dl><p data-sp-inquiry-note role="status">테스트 접수 시 문의 분야, 행사명, 확정 날짜, 지역, 요청 사항만 저장합니다. 담당자 정보와 추가 행사 조건은 미리보기에서만 확인할 수 있어요.</p><button class="sp-pill" type="button" data-sp-inquiry-send>테스트 문의 접수</button> <button class="sp-text-btn" type="button" data-sp-close>돌아가기 '+direction+'</button>');
+        showDialog(page,'<p class="sp-label">문의서 미리보기</p><h2 id="sp-dlg-title">작성 내용을<br>확인하세요.</h2><dl class="sp-review">'+review+'</dl><p data-sp-inquiry-note role="status">테스트 문의를 접수하면 행사 정보와 선택한 연락처가 관리자 문의함에 저장됩니다.</p><button class="sp-pill" type="button" data-sp-inquiry-send>테스트 문의 접수</button> <button class="sp-text-btn" type="button" data-sp-close>돌아가기 '+direction+'</button>');
       }
     });
   };
@@ -4420,7 +4449,6 @@ window.turnoutQR = value => {
   const chip = (label,tone='gray') => `<span class="ta-status" data-tone="${tone}">${esc(label)}</span>`;
   const eventChip = e => chip(e.status || '준비',e.status==='진행'?'green':e.status==='종료'?'gray':'blue');
   const empty = text => `<p class="ta-empty">${esc(text)}</p>`;
-  const period = e => [e.startDate,e.endDate!==e.startDate?e.endDate:''].filter(Boolean).join(' – ') || '일정 미정';
   const isoToday = () => new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   function when(s) {
     if(!s || !Number.isFinite(Date.parse(s))) return '—';
@@ -4435,8 +4463,8 @@ window.turnoutQR = value => {
   const stat=(name,value)=>`<div class="ta-stat"><small>${esc(name)}</small><strong>${esc(value)}</strong></div>`;
   const normalize=s=>elide(s).replace(/\s+/g,'').toLowerCase();
   const uid=()=>crypto.randomUUID();
-  function eventRow(e) {
-    return `<div class="ta-eventrow"><div class="ta-row-copy"><strong>${esc(e.title)}</strong><small>${esc(period(e))} · ${esc(e.client || '주최 미정')}</small></div>${eventChip(e)}${button('open','행사 열기',e.id,'ta-link')}</div>`;
+  function inquirySummary(i) {
+    return [i.service,turnoutInquirySchedule(i,'일정 미정'),i.place,i.organization || i.contactName].filter(Boolean).join(' · ');
   }
   function loginView() {
     return `<div class="ta-login"><div class="ta-login-art"><p class="ta-eyebrow">TURN OUT / ADMIN</p><h1 lang="en">Event<br>Control<i>.</i></h1><div class="ta-login-orbit" aria-hidden="true"><i></i><i></i><i></i></div><small>행사 운영 콘솔</small></div><div class="ta-login-panel"><form class="ta-login-form ta-form" data-ta-form="login"><p class="ta-eyebrow">TEST WORKSPACE</p><h2>운영자 로그인</h2><p>이 브라우저의 테스트 공간에서 행사와 현장 기록을 관리합니다. 실제 고객명이나 연락처 대신 가상 정보로 이용해 주세요.</p>${group('아이디',input('username','','required autocomplete="username" autocapitalize="none" spellcheck="false"'))}${group('비밀번호','<input name="password" type="password" required autocomplete="current-password">')}<button class="ta-btn ta-primary" type="submit">로그인 <span aria-hidden="true">→</span></button><p class="ta-alert" data-ta-login-error role="alert" hidden></p><a class="ta-link" href="#home">사이트 홈으로 ↗</a></form></div></div>`;
@@ -4452,6 +4480,15 @@ window.turnoutQR = value => {
     let notice='', problem='';
     const event=()=>events.find(e=>e.id===chosen);
     const authorize=()=>{try{return Boolean(db?.isLoggedIn());}catch{return false;}};
+    function period(e) {
+      const dates=[e.startDate,e.endDate!==e.startDate?e.endDate:''].filter(Boolean).join(' – ');
+      if(dates) return dates;
+      const estimate=inquiries.find(i=>i.id===e.id)?.period;
+      return estimate ? estimate+' (예상)' : '일정 미정';
+    }
+    function eventRow(e) {
+      return `<div class="ta-eventrow"><div class="ta-row-copy"><strong>${esc(e.title)}</strong><small>${esc(period(e))} · ${esc(e.client || '주최 미정')}</small></div>${eventChip(e)}${button('open','행사 열기',e.id,'ta-link')}</div>`;
+    }
     function selected() {
       return events.find(e=>e.id===chosen) || events.find(e=>e.status==='진행') || events[0];
     }
@@ -4465,7 +4502,7 @@ window.turnoutQR = value => {
       return head('OPERATIONS / OVERVIEW','운영 대시보드','한국 시간 '+today,button('new','＋ 행사 만들기','','ta-primary'))+
         `<div class="ta-hero"><div><p class="ta-eyebrow">${current?'운영할 현장':focus?'다가오는 행사':'행사 운영'}</p><h2>${esc(focus?.title||'새 현장을 준비하세요.')}</h2><p>${esc(focus?period(focus)+' · '+(focus.client||'주최 미정'):'일정과 경품을 설정하면 설문 QR과 현장 모니터를 열 수 있습니다.')}</p></div><div class="ta-actions">${focus?button('open','운영 화면 열기',focus.id,'ta-white')+button('qr','설문 QR',focus.id,'ta-hero-btn'):button('new','행사 만들기','','ta-white')}</div></div>`+
         `<div class="ta-statgrid">${stat('진행 중인 행사',events.filter(e=>e.status==='진행').length)}${stat('답변 대기 문의',waiting.length)}${stat('결제 미확인',events.filter(e=>!e.paid&&e.status!=='종료').length)}</div>`+
-        `<div class="ta-split">${panel('현장 일정',(next.length?next:events).slice(0,5).map(eventRow).join('')||empty('등록된 행사가 없습니다.'),button('nav','전체 보기','events','ta-link'))}${panel('답변 대기',waiting.length?waiting.slice(0,5).map(i=>`<div class="ta-listrow"><div class="ta-row-copy"><strong>${esc(i.title||'행사 문의')}</strong><small>${esc(i.service||'행사 기획·대행')}</small></div>${button('inquiry','보기',i.id,'ta-link')}</div>`).join(''):empty('답변을 기다리는 문의가 없습니다.'),button('nav','전체 보기','inquiries','ta-link'))}</div>`;
+        `<div class="ta-split">${panel('현장 일정',(next.length?next:events).slice(0,5).map(eventRow).join('')||empty('등록된 행사가 없습니다.'),button('nav','전체 보기','events','ta-link'))}${panel('답변 대기',waiting.length?waiting.slice(0,5).map(i=>`<div class="ta-listrow"><div class="ta-row-copy"><strong>${esc(i.title||'행사 문의')}</strong><small>${esc(inquirySummary(i))}</small></div>${button('inquiry','보기',i.id,'ta-link')}</div>`).join(''):empty('답변을 기다리는 문의가 없습니다.'),button('nav','전체 보기','inquiries','ta-link'))}</div>`;
     }
     function eventList() {
       const shown=events.filter(e=>eventFilter==='전체'||e.status===eventFilter);
@@ -4477,7 +4514,7 @@ window.turnoutQR = value => {
       const e=event();
       if(!e)return eventList();
       const prizes=(e.prizes||[]).map(p=>`<tr><td>${esc(p.rank)}등</td><td>${esc(p.name)}</td><td>${esc(p.quantity)}명</td></tr>`).join('');
-      return head('EVENT / CONTROL',e.title,period(e)+' · '+(e.client||'주최 미정'),button('nav','행사 목록','events')+button('edit','설정 수정',e.id,'ta-primary'))+
+      return head('EVENT / CONTROL',e.title,period(e)+' · '+(e.client||'주최 미정'),button('nav','행사 목록','events')+(inquiries.some(i=>i.id===e.id)?button('inquiry','원본 문의서',e.id):'')+button('edit','설정 수정',e.id,'ta-primary'))+
         `<div class="ta-hero"><div><p class="ta-eyebrow">현장 운영</p><h2>설문과 룰렛을 여세요.</h2><p>방문객에게는 설문 QR을, 행사장 화면에는 모니터 링크를 사용합니다.</p></div><div class="ta-actions">${button('qr','설문 QR · 인쇄',e.id,'ta-white')}${external(urlFor('monitor',e.id),'모니터 열기','ta-hero-btn')}${external(location.href.split('#')[0]+'#program?preview='+encodeURIComponent(e.id),'룰렛 미리보기','ta-hero-btn')}</div></div>`+
         `<div class="ta-split">${panel('행사 정보',`<dl class="ta-kv"><div><dt>운영 상태</dt><dd>${eventChip(e)}</dd></div><div><dt>대여 기간</dt><dd>${esc(period(e))}</dd></div><div><dt>결제</dt><dd>${e.paid?'확인 완료':'미확인'}</dd></div><div><dt>섭외 인력</dt><dd>${esc(e.crew||'미정')}</dd></div><div><dt>렌탈 물품</dt><dd>${esc(e.equipment||'미정')}</dd></div></dl>`,button('copy','행사 복제',e.id,'ta-link'))}${panel('설문 문항',(e.questions||[]).length?`<ol class="ta-questions">${e.questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>`:empty('등록한 문항이 없습니다.'),external(urlFor('survey',e.id),'설문 열기','ta-link'))}</div>`+
         panel('경품 구성',`<div class="ta-table-scroll"><table><thead><tr><th>등수</th><th>경품명</th><th>당첨 인원</th></tr></thead><tbody>${prizes}</tbody></table></div>`,button('records','참여 기록 보기',e.id,'ta-link'));
@@ -4514,7 +4551,7 @@ window.turnoutQR = value => {
       const shown=inquiries.filter(i=>requestFilter==='전체'||(i.status||'접수')===requestFilter);
       return head('REQUESTS','문의·견적','대행·프로그램·섭외·렌탈 문의를 확인하고 확정된 내용을 행사로 전환합니다.',button('reload','새로고침')+button('inbox-link','테스트 문의 링크 복사','','ta-primary'))+
        `<div class="ta-tabs" aria-label="문의 상태">${['전체',...inquiryStates].map(s=>`<button data-ta="request-filter" data-id="${s}" aria-pressed="${requestFilter===s}">${s}</button>`).join('')}</div>`+
-       panel('접수 목록',shown.length?shown.map(i=>`<div class="ta-eventrow"><div class="ta-row-copy"><strong>${esc(i.title||'행사 문의')}</strong><small>${esc(i.service||'행사 기획·대행')} · ${esc(i.date||'일정 미정')}</small></div>${chip(i.status||'접수',i.status==='확정'?'green':'gray')}${button('inquiry','문의 보기',i.id,'ta-link')}</div>`).join(''):empty('이 상태의 문의가 없습니다.'));
+       panel('접수 목록',shown.length?shown.map(i=>`<div class="ta-eventrow"><div class="ta-row-copy"><strong>${esc(i.title||'행사 문의')}</strong><small>${esc(inquirySummary(i))}</small></div>${chip(i.status||'접수',i.status==='확정'?'green':'gray')}${button('inquiry','문의 보기',i.id,'ta-link')}</div>`).join(''):empty('이 상태의 문의가 없습니다.'));
     }
     function schedule() {
       const shown=events.filter(e=>(scheduleView==='전체'?e.crew||e.equipment:scheduleView==='섭외 인력'?e.crew:e.equipment)&&(!dateFilter||(e.startDate&&e.startDate<=dateFilter&&(e.endDate||e.startDate)>=dateFilter))).sort((a,b)=>(a.startDate||'9999').localeCompare(b.startDate||'9999'));
@@ -4603,8 +4640,12 @@ window.turnoutQR = value => {
     function inquiryInfo(id) {
       const i=inquiries.find(x=>x.id===id);if(!i)return;
       const linked=events.find(e=>e.id===i.id);
-      const fields=[['문의 분야',i.service],['희망 일정',i.date],['장소',i.place],['인원',i.size],['요청 사항',i.description]].filter(x=>x[1]);
-      openDialog(i.title||'행사 문의',`<dl class="ta-kv">${fields.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl><form class="ta-form" data-ta-form="inquiry" data-id="${esc(i.id)}">${group('처리 상태','<select name="status">'+options(i.status&&!inquiryStates.includes(i.status)?[...inquiryStates,i.status]:inquiryStates,i.status||'접수')+'</select>')}<div class="ta-cardfoot">${linked?button('open','연결된 행사 보기',linked.id):button('convert','행사로 전환',i.id)}<button type="submit" class="ta-btn ta-primary">상태 저장</button></div></form>`);
+      const {event,contact}=turnoutInquiryFields(i);
+      const details=(heading,rows)=>{
+        const values=rows.filter(([,value])=>value);
+        return '<h3>'+heading+'</h3>'+(values.length?'<dl class="ta-kv">'+values.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')+'</dl>':empty('이전 문의에는 담당자 정보가 없습니다.'));
+      };
+      openDialog(i.title||'행사 문의',`${details('행사 정보',event.filter(([label])=>label!=='행사명'))}${details('담당자 정보',contact)}<form class="ta-form" data-ta-form="inquiry" data-id="${esc(i.id)}">${group('처리 상태','<select name="status">'+options(i.status&&!inquiryStates.includes(i.status)?[...inquiryStates,i.status]:inquiryStates,i.status||'접수')+'</select>')}<div class="ta-cardfoot">${linked?button('open','연결된 행사 보기',linked.id):button('convert','행사로 전환',i.id)}<button type="submit" class="ta-btn ta-primary">상태 저장</button></div></form>`);
     }
     function exportCSV() {
       const e=event();if(!e)return;
@@ -4637,13 +4678,8 @@ window.turnoutQR = value => {
     }
     async function convertInquiry(i) {
       if(!i)return;
-      const saved=events.find(e=>e.id===i.id);
-      if(!saved){
-        const e={id:i.id,title:i.title||'문의 행사',client:'',startDate:i.date||'',endDate:i.date||'',paid:false,status:'준비',questions:['어떤 프로그램에 관심이 있나요?'],prizes:defaultPrizes(),crew:i.service==='프로모터·행사 MC'?elide(i.description):'',equipment:i.service==='물품 렌탈'?elide(i.description):''};
-        await db.saveEvent(e);if(!live)return;
-        events=[...events.filter(item=>item.id!==e.id),e];
-      }
-      await db.saveInquiry({...i,status:'행사 전환'});if(!live)return;
+      await db.convertInquiry({id:i.id,questions:['어떤 프로그램에 관심이 있나요?'],prizes:defaultPrizes()});
+      if(!live)return;
       closeDialog();chosen=i.id;section='events';mode='detail';notice='문의에서 행사를 만들었습니다.';await reload();
     }
     function printQR(e) {
@@ -4748,7 +4784,7 @@ window.turnoutQR = value => {
         const value=String(new FormData(form).get('status')||'접수');
         await mutation(async()=>{
           if(value==='행사 전환'){await convertInquiry(i);return;}
-          await db.saveInquiry({...i,status:value});if(!live)return;closeDialog();notice='문의 상태를 저장했습니다.';await reload();
+          await db.saveInquiry({id:i.id,status:value});if(!live)return;closeDialog();notice='문의 상태를 저장했습니다.';await reload();
         });
       }
     }
