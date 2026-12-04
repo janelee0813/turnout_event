@@ -21,17 +21,24 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 .section-name{font:700 11px/1 var(--mono);letter-spacing:.075em;margin:0}
 .action-link,.g-link{display:inline-flex;gap:clamp(16px,2vw,30px);align-items:center;justify-content:space-between;font-size:14px;font-weight:720;line-height:1.1}.action-link{padding:15px 19px;border:1px solid currentColor;border-radius:3px}.action-link.light{color:#fff}.action-link.dark{color:#071026;background:#fff;border-color:#fff}.action-link span[aria-hidden]:not(.wipe-face),.g-link span{transition:transform .23s}.action-link:hover span[aria-hidden]:not(.wipe-face),.g-link:hover span{transform:translate(3px,-3px)}
 .journey{--read-hold:clamp(300px,60svh,640px);position:relative;background:#091127;color:#fff;height:calc(210svh + var(--read-hold));--j:0;--mid:0;--fin:0}
-.journey-pin{position:sticky;top:var(--bar);min-height:560px;height:calc(100svh - var(--bar));overflow:clip}
+.journey-pin{position:sticky;top:min(var(--bar),calc(100svh - var(--story-panel,calc(100svh - var(--bar)))));min-height:calc(100svh - var(--bar));overflow:clip}
 .journey-pin{display:flex;flex-flow:column;justify-content:center;padding:clamp(24px,4vh,56px) var(--shell-pad);background:radial-gradient(ellipse at 83% 54%,#162957 0%,#0b1530 38%,#091127 77%)}
 .j-head{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #7886a35e;padding-top:12px;color:#c4d5ff;transform:translateY(calc((1 - var(--enter,1))*20px))}
 .j-counter{font:700 12px/1 var(--mono);letter-spacing:.05em}.j-counter b{color:#fff}
 .j-main{flex:1;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;gap:4vw}
 .j-copy h2,.contact-stage h2{margin:0;font-weight:820;letter-spacing:-.075em;line-height:.99;font-size:clamp(42px,min(6.1vw,9.3vh),116px)}
-.j-copy h2{transform:translate3d(0,calc((1 - var(--enter,1))*44px - var(--j)*6px),0)}.j-copy h2 em{font-style:normal}.j-copy h2 em{color:#91a9ff}
-.j-steps{list-style:none;padding:0;margin:clamp(16px,4vh,48px) 0 clamp(16px,3vh,38px);max-width:560px}
-.j-steps li{display:flex;align-items:baseline;gap:15px;padding:clamp(6px,1.25vh,15px) 0;border-top:1px solid #c5d5ff35;color:#bac9e3;position:relative}
-.j-steps li::before{content:"";height:2px;position:absolute;top:-1px;left:0;width:100%;background:#778eff;transform-origin:left;transform:scaleX(0);transition:transform .38s}.j-steps li.is-active::before{transform:scaleX(1)}
-.j-steps li>span{font:700 11px/1 var(--mono);color:#9daaca}.j-steps strong{font-size:clamp(15px,1.35vw,23px);font-weight:670}.j-steps p{margin:4px 0 0;font-size:clamp(12px,.93vw,16px);line-height:1.46;color:#a8b7d1}.j-steps .is-active{color:#fff}.j-steps .is-active>span{color:#a2b2ff}
+.j-copy h2{transform:translate3d(0,calc((1 - var(--enter,1))*8px - var(--j)*4px),0)}.j-copy h2 em{font-style:normal}.j-copy h2 em{color:#91a9ff}
+.j-steps{list-style:none;padding:0;margin:clamp(18px,3.6vh,42px) 0 clamp(17px,2.8vh,35px);max-width:640px}
+.j-steps li{--reading:0;display:flex;align-items:baseline;gap:clamp(10px,1.1vw,18px);padding:clamp(8px,1.25vh,16px) 14px;border-top:1px solid #c5d5ff42;position:relative;isolation:isolate}
+.j-steps li.is-active{--reading:1}
+.j-steps li::before,.j-steps li::after{content:"";position:absolute;pointer-events:none;opacity:var(--reading)}
+.j-steps li::before{z-index:-1;inset:0;background:linear-gradient(100deg,#233b76 0%,#1a2e60 58%,transparent 100%)}
+.j-steps li::after{inset:5px auto 5px 0;width:3px;transform:scaleY(calc(.18 + var(--reading)*.82));transform-origin:center;background:#abc2ff}
+.j-steps li>span{flex:none;font:700 12px/1 var(--mono);color:#b5c9ee}
+.j-steps li>div{min-width:0;transform:translateX(calc(4px * var(--reading)));word-break:keep-all;overflow-wrap:anywhere}
+.j-steps strong{display:block;color:#eff4ff;color:color-mix(in srgb,#e0ebff,white calc(100% * var(--reading)));font-size:clamp(18px,1.78vw,28px);line-height:1.18;letter-spacing:-.045em;font-weight:780}
+.j-steps p{margin:5px 0 0;color:#d0ddf2;color:color-mix(in srgb,#d0ddf2,white calc(100% * var(--reading)));font-size:clamp(15px,1.16vw,19px);font-weight:530;line-height:1.47;letter-spacing:-.018em}
+.j-copy .action-link:focus-visible{outline:3px solid #b6c8ff;outline-offset:4px}
 .j-art{position:relative;min-width:0;height:min(61vh,49vw);max-height:680px;isolation:isolate;perspective:1100px}
 .j-rules{position:absolute;inset:0;background-image:radial-gradient(#9bbaff69 .7px,transparent .8px);background-size:18px 18px;mask-image:radial-gradient(ellipse,#000 25%,transparent 69%);transform:scale(calc(.88 + var(--j)*.15))}
 .j-light{position:absolute;inset:0;background:radial-gradient(ellipse,#4262fc4a,transparent 65%);transform:translateY(calc((var(--j) - .5)*60px))}
@@ -113,9 +120,9 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 .contact-pin:has(a:focus-visible) .contact-fill .action-link{outline:3px solid #6685ff;outline-offset:4px}
 @media(min-width:1700px){#site-nav a{font-size:15px}}
 @media(max-width:850px){:root{--bar:56px}.menu-toggle{display:flex;align-items:center;gap:8px;margin-left:auto;padding:9px 0;font-size:13px;font-weight:700}.burger{width:15px;height:9px;border-top:2px solid;border-bottom:2px solid}#site-nav{display:none;position:absolute;top:calc(var(--bar) - 1px);left:0;right:0;background:#fff;margin:0;padding:12px var(--shell-pad) 23px;border-bottom:1px solid #b7c4d6;box-shadow:0 14px 24px #12254215}#site-nav.is-open{display:flex;align-items:stretch;flex-direction:column;gap:4px}#site-nav a{font-size:15px;padding:12px}#site-nav .nav-agency{align-self:flex-start}.site-bar{gap:14px}.j-main{gap:2vw}}
-@media(max-width:650px){.journey{height:calc(185svh + var(--read-hold))}.journey-pin{min-height:0}.journey-pin{padding-top:16px;padding-bottom:13px}.j-head{padding-top:8px}.j-main{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:0}.j-copy h2{font-size:clamp(33px,7.8vw,48px);line-height:1.02}.j-copy .j-steps{margin:12px 0}.j-steps li{padding:5px 0;gap:9px}.j-steps strong{font-size:13px}.j-steps p{font-size:11px;margin:2px 0 0}.j-copy .action-link{font-size:12px;padding:10px 12px}.j-art{width:min(100%,330px);height:clamp(135px,27svh,245px);margin:8px auto 0}.survey-sheet{padding:10px;top:3%;width:47%;left:9%}.survey-sheet>strong{font-size:16px;padding:9% 0}.survey-sheet>i{font-size:8px;padding:3% 0}.draw-pass{height:94%;width:40%;top:0;left:44%;padding:10px}.pass-number{font-size:clamp(47px,11svh,88px)}.pass-top span{font-size:9px}.pass-top small,.pass-bottom b{font-size:7px}.pass-bottom i{height:12px}.result-sheet{bottom:0;width:47%}.sheet-kicker{padding-bottom:5px}.contact-arrow{font-size:25vw;right:3%;top:45%}.site-foot{gap:10px;flex-wrap:wrap;font-size:10px}.site-foot p{font-size:10px}.site-foot button{font-size:11px}}
+@media(max-width:650px){.journey{height:calc(185svh + var(--read-hold))}.journey-pin{padding-top:16px;padding-bottom:13px}.j-head{padding-top:8px}.j-main{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:0}.j-copy h2{font-size:clamp(33px,7.8vw,48px);line-height:1.02}.j-copy .j-steps{margin:14px 0}.j-steps li{padding:7px 9px;gap:8px}.j-steps li>span{font-size:10px}.j-steps strong{font-size:clamp(16px,3.7vw,20px)}.j-steps p{font-size:clamp(14px,3.15vw,16px);line-height:1.4;margin:3px 0 0}.j-copy .action-link{font-size:12px;padding:10px 12px}.j-art{width:min(100%,330px);height:clamp(135px,27svh,245px);margin:8px auto 0}.survey-sheet{padding:10px;top:3%;width:47%;left:9%}.survey-sheet>strong{font-size:16px;padding:9% 0}.survey-sheet>i{font-size:8px;padding:3% 0}.draw-pass{height:94%;width:40%;top:0;left:44%;padding:10px}.pass-number{font-size:clamp(47px,11svh,88px)}.pass-top span{font-size:9px}.pass-top small,.pass-bottom b{font-size:7px}.pass-bottom i{height:12px}.result-sheet{bottom:0;width:47%}.sheet-kicker{padding-bottom:5px}.contact-arrow{font-size:25vw;right:3%;top:45%}.site-foot{gap:10px;flex-wrap:wrap;font-size:10px}.site-foot p{font-size:10px}.site-foot button{font-size:11px}}
 @media(max-height:640px) and (min-width:651px),(max-height:610px) and (max-width:650px){.journey{height:auto}.journey-pin{height:auto;min-height:100svh}.j-main{padding:24px 0}}
-.motion-off .journey{height:auto}.motion-off .journey-pin{position:relative;top:auto;height:auto;min-height:min(85svh,770px)}.motion-off .j-main{padding:32px 0}.motion-off .j-meter{display:none}.motion-off .page-progress{display:none}
+.motion-off .journey{height:auto}.motion-off .journey-pin{position:relative;top:auto;height:auto;min-height:min(85svh,770px)}.motion-off .j-main{padding:32px 0}.motion-off .j-meter,.motion-off .j-steps li::before,.motion-off .j-steps li::after{display:none}.motion-off .j-steps li>div{transform:none}.motion-off .j-counter{visibility:hidden}.motion-off .page-progress{display:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
 @media print{.site-bar,.site-foot,.action-link,.g-actions{display:none}.journey{height:auto}.journey-pin{position:static;height:auto;min-height:0}.hp-agency,.journey{break-inside:avoid}}
 
@@ -306,17 +313,8 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 .subpage .sp-person-name{border-bottom:1px solid var(--sp-hair);display:flex;align-items:center;justify-content:space-between;gap:6px;padding:15px 0 10px}
 .subpage .sp-person-name h2{font-size:clamp(23px,2.4vw,36px);font-weight:800;letter-spacing:-.065em}
 .subpage .sp-person-name b{font-size:12px;font-weight:600;color:#3b475e}
-.subpage .sp-person>p{font-size:12px;line-height:1.6;color:#48566b;margin-top:9px}
-.subpage .sp-equipment-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(14px,2vw,32px)}
-.subpage .sp-product-photo{aspect-ratio:1.45;background:#eef2f8;overflow:hidden}
-.subpage .sp-product-photo img{display:block;width:100%;height:100%;object-fit:cover}
-.subpage .sp-product-info{position:relative;padding:14px 0 0}
-.subpage .sp-product-info small,.subpage .sp-selection small{font-weight:650;font-size:11px;color:#49556b}
-.subpage .sp-product h2{font-size:clamp(20px,1.65vw,31px);font-weight:750;letter-spacing:-.055em;margin:5px 0 8px}
-.subpage .sp-product-info>p{color:#49556b;font-size:13px;line-height:1.65;max-width:31em}
-.subpage .sp-qty{display:inline-flex;align-items:center;border-bottom:1px solid var(--sp-ink);margin-top:12px}
-.subpage .sp-qty button{background:none;border:0;padding:5px 8px;font-size:18px;line-height:1}
-.subpage .sp-qty span{font-size:13px;font-variant-numeric:tabular-nums;min-width:24px;text-align:center}
+.subpage :is(.sp-person,.sp-product)>p{font-size:12px;line-height:1.6;color:#48566b;margin-top:9px}
+.subpage .sp-selection small{font-weight:650;font-size:11px;color:#49556b}
 .subpage .sp-selection{display:flex;align-items:center;justify-content:space-between;background:#eaf0fb;gap:15px;padding:20px clamp(15px,2vw,32px);margin-top:35px}
 .subpage .sp-selection p{margin-top:3px;font-size:14px;line-height:1.4}
 .subpage .sp-agency-grid{display:grid;grid-template-columns:.83fr 1.17fr;align-items:stretch;gap:clamp(25px,4.2vw,95px);margin:clamp(22px,3.2vw,52px) var(--sp-pad) clamp(45px,6vw,85px)}
@@ -363,12 +361,12 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 .subpage .sp-text-btn{color:var(--sp-blue);font-weight:700;font-size:14px}
 .subpage .sp-sticky{position:sticky;top:clamp(74px,13vh,135px);align-self:start}
 .subpage .sp-section-heading>p:not(.sp-label){max-width:32em;line-height:1.75;font-size:15px;color:#45536a}
-.subpage .sp-step-no,.subpage .sp-step-progress,.subpage .sp-qty>span,.subpage .sp-stage-top>span{font-family:"Turn Mono",monospace;font-variant-numeric:tabular-nums}
+.subpage .sp-step-no,.subpage .sp-step-progress,.subpage .sp-stage-top>span{font-family:"Turn Mono",monospace;font-variant-numeric:tabular-nums}
 .subpage .sp-draw-hero,.subpage .sp-brief-head{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;column-gap:clamp(24px,4.2vw,90px);padding:clamp(30px,3.5vw,66px) var(--sp-pad) clamp(45px,5vw,88px)}
-.subpage .sp-draw-title,.subpage .sp-brief-copy,.subpage .sp-rental-copy{display:flex;flex-flow:column;justify-content:center;align-items:flex-start}
-.subpage .sp-draw-title .sp-type,.subpage .sp-brief-copy .sp-type,.subpage .sp-rental-copy .sp-type{margin:clamp(24px,2.3vw,41px) 0 clamp(25px,2.6vw,44px)}
-.subpage .sp-draw-title h2,.subpage .sp-brief-copy h2,.subpage .sp-rental-copy h2,.subpage .sp-cast-intro h2{font-size:clamp(21px,2.05vw,35px);line-height:1.28;letter-spacing:-.075em}
-.subpage .sp-draw-title .sp-lead,.subpage .sp-brief-copy>p:not(.sp-label),.subpage .sp-rental-copy>p:not(.sp-label),.subpage .sp-cast-intro p{font-size:clamp(13px,1.06vw,17px);line-height:1.65;letter-spacing:-.035em;color:#46536a;max-width:30em;margin:10px 0 0}
+.subpage .sp-draw-title,.subpage .sp-brief-copy{display:flex;flex-flow:column;justify-content:center;align-items:flex-start}
+.subpage .sp-draw-title .sp-type,.subpage .sp-brief-copy .sp-type{margin:clamp(24px,2.3vw,41px) 0 clamp(25px,2.6vw,44px)}
+.subpage .sp-draw-title h2,.subpage .sp-brief-copy h2,.subpage .sp-cast-intro h2{font-size:clamp(21px,2.05vw,35px);line-height:1.28;letter-spacing:-.075em}
+.subpage .sp-draw-title .sp-lead,.subpage .sp-brief-copy>p:not(.sp-label),.subpage .sp-cast-intro p{font-size:clamp(13px,1.06vw,17px);line-height:1.65;letter-spacing:-.035em;color:#46536a;max-width:30em;margin:10px 0 0}
 .subpage .sp-actions{margin-top:clamp(18px,1.8vw,31px)}
 .subpage .sp-wheel-stage{position:relative;isolation:isolate;display:grid;place-items:center;align-self:stretch;min-height:clamp(400px,38vw,670px);overflow:hidden;background:radial-gradient(ellipse at 28% 18%,#f8fbff 0%,#e4edfc 48%,#c8d5ec 100%)}
 .subpage .sp-wheel-stage:before,.subpage .sp-wheel-stage:after{content:"";width:115%;aspect-ratio:1;border:1px solid #b7c4db;border-radius:50%;position:absolute;z-index:-1;transform:rotate(-24deg) scaleY(.56);pointer-events:none}
@@ -410,31 +408,11 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 .subpage .sp-filters button{border-radius:2px}
 .subpage .sp-filters button:hover:not([aria-pressed=true]){color:var(--sp-blue);border-color:var(--sp-blue)}
 .subpage .sp-people-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:clamp(14px,2.9vw,65px);padding:4px 0 clamp(45px,7vw,121px)}
-.subpage .sp-person{--lift:60px;--tilt:-3deg;--side:13px;transform-origin:center 20%;transform:translate(calc((1 - var(--open)) * var(--side)),calc((1 - var(--open)) * var(--lift))) rotate(calc((1 - var(--open)) * var(--tilt)))}
-.subpage .sp-person:nth-child(3n + 2){--lift:7px;--tilt:2deg;--side:-7px}
-.subpage .sp-person:nth-child(3n){--lift:100px;--tilt:-1deg;--side:-8px}
+.subpage :is(.sp-person,.sp-product){--lift:60px;--tilt:-3deg;--side:13px;transform-origin:center 20%;transform:translate(calc((1 - var(--open)) * var(--side)),calc((1 - var(--open)) * var(--lift))) rotate(calc((1 - var(--open)) * var(--tilt)))}
+.subpage :is(.sp-person,.sp-product):nth-child(3n + 2){--lift:7px;--tilt:2deg;--side:-7px}
+.subpage :is(.sp-person,.sp-product):nth-child(3n){--lift:100px;--tilt:-1deg;--side:-8px}
 .subpage .sp-portrait>span{color:white;background:var(--sp-blue);border-radius:0;bottom:0;right:0;width:40px;height:40px}
 .subpage .sp-person:hover .sp-person-name h2{color:var(--sp-blue)}
-
-/* Equipment index. A triptych acts as visible entry points into the catalogue. */
-.subpage .sp-rental-head{display:grid;grid-template-columns:.82fr 1.18fr;align-items:center;gap:clamp(25px,4.6vw,92px);margin:0 var(--sp-pad);padding:clamp(37px,4vw,75px) 0 clamp(51px,6vw,100px)}
-.subpage .sp-rental-copy .sp-type{font-size:clamp(80px,9.9vw,195px)}
-.subpage .sp-rental-copy .sp-type>span{transform:translateX(calc(var(--leave) * 3vw))}
-.subpage .sp-rental-reel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,.9vw,17px);align-items:start;padding:clamp(25px,4vw,65px) 0;min-width:0}
-.subpage .sp-rental-reel button{--rest:15px;--angle:-4deg;--lift:12px;position:relative;color:var(--sp-ink);border:0;padding:0;background:transparent;text-align:left;min-width:0;transform-origin:50% 40%;transform:translateY(calc(var(--rest) + (1 - var(--leave)) * var(--lift))) rotate(calc((1 - var(--leave)) * var(--angle)))}
-.subpage .sp-rental-reel button:nth-child(2){--rest:-15px;--angle:1deg;--lift:-16px}
-.subpage .sp-rental-reel button:nth-child(3){--rest:2px;--angle:5deg;--lift:48px}
-.subpage .sp-rental-reel button>div{aspect-ratio:.53;overflow:hidden;background:#e4eaf3}
-.subpage .sp-rental-reel img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}
-.subpage .sp-rental-reel button:hover img,.subpage .sp-rental-reel button:focus-visible img{transform:scale(1.08)}
-.subpage .sp-rental-reel span{display:flex;align-items:center;justify-content:space-between;gap:3px;padding:8px 0 5px;border-bottom:1px solid #63718a;font-size:clamp(10px,.95vw,15px);font-weight:700}
-.subpage .sp-rental-reel b{color:var(--sp-blue);font-size:1.25em}
-.subpage .sp-product-photo{transform:translateY(calc((1 - var(--open)) * 24px)) scale(calc(.9 + var(--open) * .1));transform-origin:bottom left}
-.subpage .sp-product:nth-child(3n + 2) .sp-product-photo{transform:translateY(calc((1 - var(--open)) * 40px)) scale(calc(.78 + var(--open) * .22));transform-origin:bottom right}
-.subpage .sp-product-info small{color:#183ec6}
-.subpage .sp-qty{align-items:center;border:1px solid var(--sp-hair)}
-.subpage .sp-qty button{width:32px;height:32px}
-.subpage .sp-qty button:hover:not(:disabled){background:#e9efff;color:var(--sp-blue)}
 .subpage .sp-selection{background:var(--sp-ink);color:white;padding:clamp(20px,2.2vw,42px)}
 .subpage .sp-selection small{color:#b8ceff}
 .subpage .sp-selection .sp-pill{background:#fff;color:var(--sp-ink);border-color:white}
@@ -472,18 +450,16 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
  .subpage .sp-stage-title{font-size:clamp(74px,11.2vw,102px)}
  .subpage .sp-draw-hero,.subpage .sp-brief-head{column-gap:22px}
  .subpage .sp-wheel-stage{min-height:360px}
- .subpage .sp-rental-head{gap:20px}
- .subpage .sp-product h2{font-size:20px}
 }
 @media(max-width:650px){
  .subpage{--sp-pad:20px}
- .subpage .sp-draw-hero,.subpage .sp-band,.subpage .sp-price,.subpage .sp-agency-grid,.subpage .sp-rental-head,.subpage .sp-brief-head,.subpage .sp-cast-head{grid-template-columns:minmax(0,1fr)}
+ .subpage .sp-draw-hero,.subpage .sp-band,.subpage .sp-price,.subpage .sp-agency-grid,.subpage .sp-brief-head,.subpage .sp-cast-head{grid-template-columns:minmax(0,1fr)}
  .subpage .sp-draw-hero,.subpage .sp-brief-head{padding:28px var(--sp-pad) 38px;gap:24px}
- .subpage .sp-type,.subpage .sp-brief-copy .sp-type,.subpage .sp-rental-copy .sp-type{font-size:clamp(75px,17vw,112px)}
- .subpage .sp-draw-title .sp-type,.subpage .sp-brief-copy .sp-type,.subpage .sp-rental-copy .sp-type{margin:20px 0 19px}
+ .subpage .sp-type,.subpage .sp-brief-copy .sp-type{font-size:clamp(75px,17vw,112px)}
+ .subpage .sp-draw-title .sp-type,.subpage .sp-brief-copy .sp-type{margin:20px 0 19px}
  .subpage .sp-draw-head{display:flex;gap:.18em;font-size:clamp(42px,14.15vw,80px)}
- .subpage .sp-draw-title h2,.subpage .sp-brief-copy h2,.subpage .sp-rental-copy h2,.subpage .sp-cast-intro h2{font-size:23px}
- .subpage .sp-draw-title .sp-lead,.subpage .sp-brief-copy>p:not(.sp-label),.subpage .sp-rental-copy>p:not(.sp-label),.subpage .sp-cast-intro p{font-size:13px}
+ .subpage .sp-draw-title h2,.subpage .sp-brief-copy h2,.subpage .sp-cast-intro h2{font-size:23px}
+ .subpage .sp-draw-title .sp-lead,.subpage .sp-brief-copy>p:not(.sp-label),.subpage .sp-cast-intro p{font-size:13px}
  .subpage .sp-actions{gap:18px;margin-top:14px}
  .subpage .sp-pill{font-size:13px;padding:12px 16px}
  .subpage .sp-wheel-stage{min-height:0;aspect-ratio:1.24}
@@ -506,20 +482,11 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
  .subpage .sp-directory-top{align-items:flex-start;flex-direction:column;gap:9px;padding:11px 0 15px}
  .subpage .sp-filters{gap:4px}.subpage .sp-filters button{font-size:11px;padding:7px 9px}
  .subpage .sp-people-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
- .subpage .sp-person:nth-child(odd){--lift:20px;--tilt:-1deg;--side:1px}
- .subpage .sp-person:nth-child(even){--lift:0px;--tilt:1deg;--side:0px}
+ .subpage :is(.sp-person,.sp-product):nth-child(odd){--lift:20px;--tilt:-1deg;--side:1px}
+ .subpage :is(.sp-person,.sp-product):nth-child(even){--lift:0px;--tilt:1deg;--side:0px}
  .subpage .sp-person-name{flex-wrap:wrap;gap:4px;padding:9px 0 7px}
- .subpage .sp-person-name b{font-size:10px}.subpage .sp-person-name h2{font-size:22px}.subpage .sp-person>p{font-size:11px}
+ .subpage .sp-person-name b{font-size:10px}.subpage .sp-person-name h2{font-size:22px}.subpage :is(.sp-person,.sp-product)>p{font-size:11px}
  .subpage .sp-portrait>span{width:28px;height:28px;font-size:16px}
- .subpage .sp-rental-head{padding:28px 0 35px;gap:19px}
- .subpage .sp-rental-copy .sp-type{font-size:clamp(49px,15.2vw,83px);display:flex}
- .subpage .sp-rental-reel{padding:20px 7px 29px;gap:10px}
- .subpage .sp-rental-reel button>div{aspect-ratio:.8}
- .subpage .sp-rental-reel button:nth-child(1){--rest:5px;--lift:7px}
- .subpage .sp-rental-reel button:nth-child(2){--rest:-3px;--lift:-8px}
- .subpage .sp-rental-reel button:nth-child(3){--rest:3px;--lift:17px}
- .subpage .sp-equipment-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:21px 13px}
- .subpage .sp-product-info{padding-top:8px}.subpage .sp-product h2{font-size:19px}.subpage .sp-product-info>p{font-size:12px}
  .subpage .sp-selection{align-items:flex-start;flex-direction:column}
  .subpage .sp-brief-copy .sp-type{display:flex;gap:.18em;font-size:clamp(44px,13.8vw,80px)}
  .subpage .sp-brief-copy .sp-type br{display:none}
@@ -533,11 +500,37 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 }
 @media(max-width:365px){
  .subpage{--sp-pad:15px}
- .subpage .sp-people-grid,.subpage .sp-equipment-grid{gap:20px 9px}
+ .subpage .sp-people-grid{gap:20px 9px}
  .subpage .sp-cast-intro p br{display:initial}
 }
 @media(prefers-reduced-motion:reduce){
  .subpage *{transition-duration:.001s!important;animation-duration:.001s!important;scroll-behavior:auto!important}
+}
+
+/* Square studio photographs retain the whole product in the same 4:5 frame as the cast portraits.
+   The outer strips repeat the photograph's own edge against the studio background. */
+.subpage .sp-product{min-width:0}
+.subpage .sp-product-frame::before,.subpage .sp-product-frame::after{
+  content:"";position:absolute;left:0;right:0;height:10.2%;pointer-events:none;
+  background-image:var(--sp-product-image);background-repeat:no-repeat;background-size:100% 5000%;transform:scaleY(-1)
+}
+.subpage .sp-product-frame::before{top:0;background-position:center top}
+.subpage .sp-product-frame::after{bottom:0;background-position:center bottom}
+.subpage .sp-product-frame>img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center;transition:none}
+.subpage .sp-product .sp-person-name{flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.subpage .sp-product .sp-person-name h2{overflow-wrap:anywhere}
+.subpage .sp-selection{margin-top:0}
+.subpage .sp-qty{position:absolute;bottom:0;right:0;z-index:1;display:grid;grid-template-columns:auto 2ch auto;align-items:center;gap:4px;background:#fff;color:var(--sp-ink)}
+.subpage .sp-qty button{width:40px;height:40px;display:grid;place-items:center;padding:0;background:#fff;color:var(--sp-ink);border:0;border-radius:0;font:500 20px/1 "Turn Korean",sans-serif}
+.subpage .sp-qty button[data-sp-delta="1"]{background:var(--sp-blue);color:#fff}
+.subpage .sp-qty button:hover:not(:disabled){background:var(--sp-ink);color:#fff}
+.subpage .sp-qty button:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+.subpage .sp-qty>span{font:700 13px/1 "Turn Mono",monospace;text-align:center}
+@media(max-width:650px){
+ .subpage .sp-qty{gap:2px}
+ .subpage .sp-qty button{width:34px;height:34px;font-size:17px}
+ .subpage .sp-qty>span{font-size:12px}
+ .subpage .sp-product .sp-person-name{align-items:baseline}
 }
 
 /* The stationary hub and pointer are siblings of this disc. */
@@ -661,6 +654,13 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 .wipe-button:not(:disabled, [aria-pressed="false"]):is(:hover, :focus-visible, :active) > .wipe-face {
   clip-path: inset(0);
 }
+#site-nav .nav-agency > .wipe-face {
+  color: #fff;
+  background: var(--blue);
+}
+#site-nav .nav-agency[aria-current="page"] > .wipe-face {
+  background: #1734bd;
+}
 .ep-hero .th-link.wipe-button, #site-nav .nav-agency.wipe-button {
   outline: 1px solid var(--ink);
   outline-offset: -1px;
@@ -705,10 +705,10 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
     <div class="j-head"><p class="section-name" lang="en">FIELD PROGRAM</p><span class="j-counter" aria-hidden="true"><b>01</b> / 03</span></div>
     <div class="j-main">
       <div class="j-copy"><h2 id="journey-title">현장에선 설렘을.<br><em>행사 뒤엔 데이터를.</em></h2>
-        <ol class="j-steps" aria-label="현장 이벤트 진행 순서">
-          <li class="is-active"><span>01</span><div><strong>QR로 설문에 참여하고</strong><p>참가자가 휴대폰으로 현장 QR을 스캔해 설문을 작성해요.</p></div></li>
-          <li><span>02</span><div><strong>응모권 한 장으로 룰렛을 돌리면</strong><p>발급된 번호를 현장 모니터에 입력해요. 한 번호로 한 번 추첨해요.</p></div></li>
-          <li><span>03</span><div><strong>누가 무엇을 받았는지 남아요</strong><p>참여자 정보, 설문 응답, 지급 경품을 한 기록에서 확인해요.</p></div></li>
+        <ol class="j-steps" role="list" aria-label="현장 이벤트 진행 순서">
+          <li class="is-active" aria-current="step"><span aria-hidden="true">01</span><div><strong>QR로 설문에 참여하고</strong><p>참가자가 휴대폰으로 현장 QR을 스캔해 설문을 작성해요.</p></div></li>
+          <li><span aria-hidden="true">02</span><div><strong>응모권 한 장으로 룰렛을 돌리면</strong><p>발급된 번호를 현장 모니터에 입력해요. 한 번호로 한 번 추첨해요.</p></div></li>
+          <li><span aria-hidden="true">03</span><div><strong>누가 무엇을 받았는지 남아요</strong><p>참여자 정보, 설문 응답, 지급 경품을 한 기록에서 확인해요.</p></div></li>
         </ol>
         <a class="action-link light" href="#program">이벤트 프로그램 체험하기 <span aria-hidden="true">↗</span></a>
       </div>
@@ -1230,10 +1230,16 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
     <section class="sp-directory sp-cast-list" data-sp-stage><div class="sp-directory-top"><div class="sp-filters" aria-label="진행 분야">${filterBar(['전체','행사 MC','브랜드 프로모터'])}</div><span data-sp-people-count aria-live="polite"></span></div><div class="sp-people-grid" data-sp-people></div></section>`
   );
   const rentalPage = () => shell('rental', `
-    <header class="sp-rental-head" data-sp-stage><div class="sp-rental-copy"><p class="sp-label">물품 렌탈</p><h1 class="sp-type" aria-label="Equipment">Equip<span>ment<i>.</i></span></h1><h2>현장에 필요한 장비와 가구.</h2><p>이미 갖춘 장비는 그대로 활용하고,<br>필요한 품목과 수량만 골라 문의하세요.</p></div>
-      <div class="sp-rental-reel" aria-label="분류별 품목 바로 보기">${[0,2,5].map((n,i)=>`<button type="button" data-sp-choose-group="${equipment[n].group}" aria-label="${equipment[n].group} 목록 보기"><div><img alt="" src="${equipment[n].image}"></div><span>${equipment[n].group}<b aria-hidden="true">↘</b></span></button>`).join('')}</div>
+    <header class="sp-cast-head" data-sp-stage>
+      <p class="sp-label">물품 렌탈</p>
+      <h1 class="sp-type sp-stage-title" aria-label="On Site"><span>On</span><span>Site<i>.</i></span></h1>
+      <div class="sp-cast-intro"><h2>현장에 필요한 장비와 가구.</h2><p>행사에 필요한 품목을 살펴보고,<br>수량을 정해 렌탈을 문의하세요.</p></div>
     </header>
-    <section class="sp-directory" data-sp-stage id="sp-rental-list"><div class="sp-directory-top"><div class="sp-filters" aria-label="물품 분류">${filterBar(['전체','디스플레이','디지털 기기','행사 가구'])}</div><span>샘플 카탈로그</span></div><div class="sp-equipment-grid" data-sp-rentals></div><div class="sp-selection"><div><small>문의할 품목</small><p data-sp-selection aria-live="polite"></p></div><button class="sp-pill" data-sp-rent-inquire>렌탈 문의 ${arrow}</button></div></section>`
+    <section class="sp-directory" data-sp-stage id="sp-rental-list">
+      <div class="sp-directory-top"><div class="sp-filters" aria-label="물품 분류">${filterBar(['전체','디스플레이','디지털 기기','행사 가구'])}</div><span data-sp-rental-count aria-live="polite"></span></div>
+      <div class="sp-people-grid" data-sp-rentals></div>
+      <div class="sp-selection"><div><small>문의할 품목</small><p data-sp-selection aria-live="polite"></p></div><button class="sp-pill" data-sp-rent-inquire>렌탈 문의 ${arrow}</button></div>
+    </section>`
   );
   const agencyPage = () => shell('agency', `
     <header class="sp-brief-head" data-sp-stage><div class="sp-brief-copy"><p class="sp-label">이벤트대행 접수</p><h1 class="sp-type" aria-label="Event Brief">Event<br><span>Brief<i>.</i></span></h1><h2>어떤 행사를 준비할까요?</h2><p>기획부터 현장 운영까지,<br>필요한 서비스와 행사 조건을 알려주세요.</p><button class="sp-text-btn" data-sp-jump="sp-agency-form">문의서 작성 ↓</button></div><div class="sp-paper-stage" aria-hidden="true"><div class="sp-sheet sp-sheet-back"></div><div class="sp-sheet sp-sheet-mid"></div><div class="sp-sheet sp-sheet-front"><div class="sp-sheet-corner"></div><div class="sp-print-lines"></div><span>행사<br>문의서</span><div class="sp-print-row">일정</div><div class="sp-print-row">장소</div><div class="sp-print-row">규모</div></div></div></header>
@@ -1260,7 +1266,22 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
       page.querySelector('[data-sp-people-count]').textContent=profiles.length+'명 · 가상 프로필 · AI 이미지';
       page.querySelector('[data-sp-people]').innerHTML=profiles.map(([i,p])=>'<button class="sp-person" data-sp-profile="'+i+'"><div class="sp-portrait"><img alt="'+p.name+' 샘플 프로필" src="'+p.image+'"><span>'+arrow+'</span></div><div class="sp-person-name"><h2>'+p.name+'</h2><b>'+p.job+'</b></div><p>'+p.tags.join(' · ')+'</p></button>').join('');
     }else{
-      page.querySelector('[data-sp-rentals]').innerHTML=equipment.map((p,i)=>p.group!==filter&&filter!=='전체'?'':'<article class="sp-product"><div class="sp-product-photo"><img alt="'+p.name+' 예시" src="'+p.image+'"></div><div class="sp-product-info"><small>'+p.group+'</small><h2>'+p.name+'</h2><p>'+p.detail+'</p><div class="sp-qty"><button aria-label="'+p.name+' 수량 줄이기" data-sp-qty="'+i+'" data-sp-delta="-1" '+(!rentalSelection.get(i)?'disabled':'')+'>−</button><span>'+ (rentalSelection.get(i)||0)+'</span><button aria-label="'+p.name+' 수량 늘리기" data-sp-qty="'+i+'" data-sp-delta="1">＋</button></div></div></article>').join('');
+      const products = Array.from(equipment.entries()).filter(([, item]) => filter==='전체' || item.group===filter);
+      page.querySelector('[data-sp-rental-count]').textContent = products.length+'개 품목 · 샘플 카탈로그';
+      page.querySelector('[data-sp-rentals]').innerHTML = products.map(([i,p]) => {
+        const quantity = rentalSelection.get(i) || 0;
+        return `<article class="sp-product">
+          <div class="sp-portrait sp-product-frame" style="--sp-product-image:url('${p.image}')">
+            <img alt="${p.name} 예시" src="${p.image}">
+            <div class="sp-qty" role="group" aria-label="${p.name} 대여 수량">
+              <button type="button" aria-label="${p.name} 수량 줄이기" data-sp-qty="${i}" data-sp-delta="-1" ${quantity===0?'disabled':''}>−</button>
+              <span aria-label="${quantity}개">${quantity}</span>
+              <button type="button" aria-label="${p.name} 수량 늘리기" data-sp-qty="${i}" data-sp-delta="1" ${quantity===99?'disabled':''}>＋</button>
+            </div>
+          </div>
+          <div class="sp-person-name"><h2>${p.name}</h2><b>${p.group}</b></div><p>${p.detail}</p>
+        </article>`;
+      }).join('');
       const entries=Array.from(rentalSelection.entries());
       page.querySelector('[data-sp-selection]').textContent=entries.length ? entries.map(([i,n])=>equipment[i].name+' '+n+'개').join(' · ') : '아직 선택한 품목이 없어요.';
       page.querySelector('[data-sp-rent-inquire]').disabled=!entries.length;
@@ -1405,14 +1426,6 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
       if(b.hasAttribute('data-sp-jump')){page.querySelector('#'+b.dataset.spJump)?.scrollIntoView({block:'start'});return;}
       if(b.hasAttribute('data-sp-show-record')){dlg.close();page.querySelector('.sp-ledger').scrollIntoView({block:'center'});return;}
       if(b.hasAttribute('data-sp-request')){requestContext=b.dataset.spRequest; if(dlg.open)dlg.close(); return;}
-      if(b.hasAttribute('data-sp-choose-group')){
-        const group=b.dataset.spChooseGroup;
-        const filter=Array.from(page.querySelectorAll('[data-sp-filter]')).find(el=>el.dataset.spFilter===group);
-        filter?.click();
-        page.querySelector('#sp-rental-list').scrollIntoView({block:'start'});
-        filter?.focus({preventScroll:true});
-        return;
-      }
       if(b.hasAttribute('data-sp-filter')){
         currentFilter=b.dataset.spFilter;
         page.querySelectorAll('[data-sp-filter]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
@@ -1427,7 +1440,8 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
         const n=Math.max(0,Math.min(99,(rentalSelection.get(i)||0)+d));
         if(n)rentalSelection.set(i,n);else rentalSelection.delete(i);
         paintDirectory(page,key,currentFilter);
-        const target=page.querySelector('[data-sp-qty="'+i+'"][data-sp-delta="'+(n?d:1)+'"]');
+        const nextDelta = n===0 ? 1 : n===99 ? -1 : d;
+        const target=page.querySelector('[data-sp-qty="'+i+'"][data-sp-delta="'+nextDelta+'"]');
         target?.focus({preventScroll:true});
       }
       if(b.hasAttribute('data-sp-rent-inquire')){
@@ -1516,7 +1530,7 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 
   const lifetime = 640;
   const lengthLimit = 370;
-  const ignored = 'button,input,select,textarea,label,option,summary,[contenteditable]:not([contenteditable="false"]),[role="button"],[role="slider"],[role="switch"]';
+  const strokeGap = 220;
   const passiveCapture = { passive: true, capture: true };
   const ribbons = [
     { side: -1, color: '#839ffa', width: 5.5, opacity: 0.13 },
@@ -1540,7 +1554,8 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
     if (!ctx) return () => {};
     main.appendChild(canvas);
 
-    let strokes = [], ripples = [], active = null, raf = 0, enabled = false, disposed = false;
+    let ripples = [], active = null, raf = 0, enabled = false, disposed = false;
+    const pressed = new Set();
     let width = 0, height = 0, pixelRatio = 1;
     const subscriptions = [];
     function listen(target, event, handler, options) {
@@ -1556,24 +1571,25 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
       ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
     }
     function reset() {
-      active = null; strokes = []; ripples = [];
+      active = null; ripples = [];
       cancelAnimationFrame(raf); raf = 0;
       if (!canvas.hidden) ctx.clearRect(0, 0, width, height);
       canvas.hidden = true;
     }
     function sync() {
       enabled = !disposed && !media.matches && !document.hidden && !document.documentElement.classList.contains('motion-off');
-      if (!enabled) reset();
+      if (!enabled) clearInput();
     }
     function schedule() {
       if (!raf && enabled) raf = requestAnimationFrame(paint);
     }
-    function down(e) {
-      if (!enabled || active || e.isPrimary === false || e.button !== 0 || e.target.closest?.(ignored)) return;
-      const t = performance.now();
-      active = { id: e.pointerId, touch: e.pointerType === 'touch', drawing: false,
-        startX: e.clientX, startY: e.clientY, lastX: e.clientX, lastY: e.clientY,
-        lastT: t, distance: 0, lastRing: 0, curlSide: -1, angle: 0, points: [] };
+    function beginHover(e, t) {
+      // A newly entered pointer may report a delta from outside the page. Paint only its last few pixels.
+      const dx = e.movementX || 0, dy = e.movementY || 0;
+      const fraction = Math.min(1, 12 / (Math.hypot(dx, dy) || 1));
+      const x = e.clientX - dx * fraction, y = e.clientY - dy * fraction;
+      active = { id: e.pointerId, lastX: x, lastY: y, lastT: t, distance: 0,
+        lastRing: 0, curlSide: -1, points: [{ x, y, t, s: 0 }] };
     }
     function addPoint(stroke, x, y, t) {
       const dx = x - stroke.lastX, dy = y - stroke.lastY;
@@ -1590,46 +1606,35 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
       }
       stroke.distance += distance;
       if (stroke.distance - stroke.lastRing > 88) {
-        ripples.push({ x, y, t, angle, curlSide: stroke.curlSide, release: false });
+        ripples.push({ x, y, t, angle, curlSide: stroke.curlSide });
         stroke.curlSide *= -1;
         stroke.lastRing = stroke.distance;
         if (ripples.length > 10) ripples.shift();
       }
-      stroke.lastX = x; stroke.lastY = y; stroke.lastT = t; stroke.angle = angle;
+      stroke.lastX = x; stroke.lastY = y; stroke.lastT = t;
       if (stroke.points.length > 110) stroke.points.splice(0, stroke.points.length - 110);
     }
     function move(e) {
-      if (!active || e.pointerId !== active.id) return;
-      if (e.pointerType === 'mouse' && typeof e.buttons === 'number' && (e.buttons & 1) === 0) { active = null; return; }
-      if (!active.drawing) {
-        const x = Math.abs(e.clientX - active.startX), y = Math.abs(e.clientY - active.startY);
-        if (Math.hypot(x, y) < (active.touch ? 8 : 4)) return;
-        if (active.touch && y > x * 1.2) { active = null; return; }
-        active.drawing = true;
-      }
+      if (!enabled) return;
+      const hoverTool = e.pointerType === 'mouse' || (e.pointerType === 'pen' && !(e.pressure > 0));
+      const hovering = hoverTool && e.isPrimary !== false && e.buttons === 0;
+      if (!hovering || pressed.size) { reset(); return; }
       const t = performance.now();
-      const tracked = strokes.includes(active);
-      if (!tracked || t - active.lastT >= lifetime) {
-        active.distance = active.lastRing = 0;
-        active.points = [{ x: active.lastX, y: active.lastY, t, s: 0 }];
-        active.lastT = t;
-        if (!tracked) strokes.push(active);
-        if (strokes.length > 4) strokes.shift();
+      const fresh = !active || e.pointerId !== active.id || t - active.lastT > strokeGap;
+      if (fresh) {
+        reset();
+        beginHover(e, t);
+      } else {
+        for (const sample of e.getCoalescedEvents?.() || []) {
+          addPoint(active, sample.clientX, sample.clientY, t);
+        }
       }
-      // A title drag may have captured the pointer. Window capture observes it without taking it over.
-      const batch = e.getCoalescedEvents?.() || [];
-      for (const sample of batch) addPoint(active, sample.clientX, sample.clientY, t);
       addPoint(active, e.clientX, e.clientY, t);
-      schedule();
+      if (active.points.length > 1) schedule();
     }
-    function finish(e) {
-      if (!active || e.pointerId !== active.id) return;
-      if (active.drawing && e.type === 'pointerup' && performance.now() - active.lastT < 180) {
-        ripples.push({ x: active.lastX, y: active.lastY, t: performance.now(), angle: active.angle, release: true });
-        schedule();
-      }
-      active = null;
-    }
+    function press(e) { pressed.add(e.pointerId); reset(); }
+    function release(e) { pressed.delete(e.pointerId); reset(); }
+    function clearInput() { pressed.clear(); reset(); }
     function vertices(stroke, t) {
       const points = stroke.points;
       while (points.length && (t - points[0].t >= lifetime || stroke.distance - points[0].s > lengthLimit)) points.shift();
@@ -1672,14 +1677,14 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
       }
     }
     function drawRipple(ring, t) {
-      const progress = Math.max(0, (t - ring.t) / (ring.release ? 410 : 480));
+      const progress = Math.max(0, (t - ring.t) / 480);
       if (progress >= 1) return false;
       const ease = 1 - (1 - progress) ** 2;
-      const radius = (ring.release ? 5 : 3.4) + ease * (ring.release ? 21 : 13);
-      const drift = ring.release ? 0 : (6 + 18 * ease) * ring.curlSide;
+      const radius = 3.4 + ease * 13;
+      const drift = (6 + 18 * ease) * ring.curlSide;
       const cx = ring.x - Math.sin(ring.angle) * drift, cy = ring.y + Math.cos(ring.angle) * drift;
-      const from = ring.release ? .36 : (ring.curlSide > 0 ? .35 : 3.8);
-      const to = ring.release ? 5.63 : from + 2.12;
+      const from = ring.curlSide > 0 ? .35 : 3.8;
+      const to = from + 2.12;
       ctx.lineWidth = 1.0;
       for (const highlight of [false, true]) {
         ctx.strokeStyle = highlight ? '#e5f6ff' : '#587ae8';
@@ -1695,19 +1700,22 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
       if (width !== window.innerWidth || height !== window.innerHeight) resize();
       canvas.hidden = false;
       ctx.clearRect(0, 0, width, height);
-      for (const stroke of strokes) drawStroke(stroke, time);
-      strokes = strokes.filter(s => s.points.length > 0);
+      if (active) drawStroke(active, time);
       ripples = ripples.filter(ring => drawRipple(ring, time));
       ctx.globalAlpha = 1;
-      if (strokes.length || ripples.length) schedule();
+      if (active?.points.length > 1 || ripples.length) schedule();
       else canvas.hidden = true;
     }
-    listen(main, 'pointerdown', down, passiveCapture);
-    listen(window, 'pointermove', move, passiveCapture);
-    listen(window, 'pointerup', finish, passiveCapture);
-    listen(window, 'pointercancel', finish, passiveCapture);
-    listen(window, 'blur', reset);
-    listen(window, 'scroll', reset, { passive: true });
+    listen(main, 'pointermove', move, passiveCapture);
+    listen(main, 'pointerleave', reset, { passive: true });
+    listen(window, 'pointerdown', press, passiveCapture);
+    listen(window, 'pointerup', release, passiveCapture);
+    listen(window, 'pointercancel', release, passiveCapture);
+    listen(window, 'pointerout', e => { if (e.relatedTarget === null) clearInput(); }, passiveCapture);
+    listen(window, 'click', reset, passiveCapture);
+    listen(window, 'blur', clearInput);
+    listen(window, 'resize', reset, { passive: true });
+    listen(window, 'scroll', reset, passiveCapture);
     listen(window, 'turnmotionchange', sync);
     listen(document, 'visibilitychange', sync);
     if (media.addEventListener) listen(media, 'change', sync);
@@ -1858,13 +1866,23 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
     const j=motionOff?1:progress(home.story,h,stickyTop,home.dwell.offsetHeight);
     const mid=motionOff?1:smooth((j-.05)/.49);
     const fin=motionOff?1:smooth((j-.59)/.30);
+    const intoTicket=smooth((j-.19)/.20);
+    const intoRecord=smooth((j-.57)/.20);
+    const reading=[1-intoTicket,intoTicket-intoRecord,intoRecord];
     const stage=j<.29?0:j<.67?1:2;
     for (const [key,value] of [['--j',j],['--mid',mid],['--fin',fin],['--enter',motionOff?1:smooth((h-home.story.getBoundingClientRect().top)/(h*.65))]]) {
       home.story.style.setProperty(key,value.toFixed(3));
     }
-    if(home.stage!==stage){
-      home.stage=stage;home.counter.textContent='0'+(stage+1);
-      home.steps.forEach((item,i)=>item.classList.toggle('is-active',stage===i));
+    home.steps.forEach((item,i)=>item.style.setProperty('--reading',motionOff?'1':reading[i].toFixed(3)));
+    const highlighted=motionOff?null:stage;
+    if(home.stage!==highlighted){
+      home.stage=highlighted;home.counter.textContent='0'+(stage+1);
+      home.steps.forEach((item,i)=>{
+        const active=i===highlighted;
+        item.classList.toggle('is-active',active);
+        if(active)item.setAttribute('aria-current','step');
+        else item.removeAttribute('aria-current');
+      });
     }
     const grid = home.grid.getBoundingClientRect();
     const mobile = window.innerWidth <= 760;
