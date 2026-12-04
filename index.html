@@ -215,7 +215,10 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 .ep-hero .th-letter{transform:translateY(calc(var(--sp) * var(--wave) * 22px));animation:th-wipe-in .89s cubic-bezier(.15,.80,.15,1) backwards;animation-delay:calc(var(--i) * 37ms + var(--line-delay))}
 .ep-hero .th-ink{animation:th-inkwave 5.9s ease-in-out infinite;animation-delay:calc(var(--i) * -200ms + var(--line-delay));font:inherit}
 .ep-hero .th-lead{margin:clamp(20px,3.8cqh,37px) 0 0;font-family:'Turn Korean',sans-serif;font-size:clamp(22px,2.2cqw,39px);font-weight:800;line-height:1.28;letter-spacing:-.055em;color:#18191d;word-break:keep-all;animation:th-detail-in .72s .16s both}
-.ep-hero .th-link{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;gap:17px;margin-top:clamp(18px,3.6cqh,34px);padding:13px 17px 13px 20px;background:#16171b;color:#fff;border:none;border-radius:999px;text-decoration:none;white-space:nowrap;font-family:'Turn Korean',sans-serif;font-weight:650;font-size:clamp(13px,1.12cqw,17px);line-height:1.4;animation:th-detail-in .72s .24s backwards;transition:background .2s ease,transform .2s ease}
+.ep-hero .th-actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px;margin-top:clamp(18px,3.6cqh,34px)}
+.ep-hero .th-link{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;gap:17px;padding:13px 17px 13px 20px;background:#16171b;color:#fff;border:none;border-radius:999px;text-decoration:none;white-space:nowrap;font-family:'Turn Korean',sans-serif;font-weight:650;font-size:clamp(13px,1.12cqw,17px);line-height:1.4;animation:th-detail-in .72s .24s backwards;transition:background .2s ease,transform .2s ease}
+.ep-hero .th-link.th-brochure{background:#2145ed}
+.ep-hero .th-brochure b{font-size:.82em;letter-spacing:.03em}
 .ep-hero .th-link b{font-family:'Turn Mono',monospace;font-weight:700;color:inherit}
 .ep-hero .th-link:hover,.ep-hero .th-link:focus-visible{transform:translateY(-2px)}
 .ep-hero .th-art{--leave:var(--sp);position:absolute;left:72.8%;top:49.5%;width:min(44cqw,76cqh);aspect-ratio:1;z-index:2;pointer-events:none;transform:translate3d(calc(-50% + var(--px)*.27),calc(-50% + var(--py)*.29 + var(--scrollpx)*-.075),0)}
@@ -242,7 +245,8 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
   .ep-hero .th-line{display:inline-block}
   .ep-hero .th-line+.th-line{margin:0 0 0 .15em}
   .ep-hero .th-lead{font-size:clamp(19px,4.35cqw,31px);margin-top:15px}
-  .ep-hero .th-link{font-size:12px;padding:10px 12px 10px 15px;gap:11px;margin-top:13px}
+  .ep-hero .th-link{font-size:12px;padding:10px 12px 10px 15px;gap:11px}
+  .ep-hero .th-actions{gap:8px;margin-top:13px}
   .ep-hero .th-art{width:min(78cqw,52cqh);left:57%;top:66%}
   .ep-hero .th-07{width:17cqw;min-width:68px;right:3.8%;bottom:4.1%}
   .ep-hero .th-12{width:8cqw;min-width:32px;left:81%;top:42%}
@@ -1072,6 +1076,7 @@ html:has(.sp-beta-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
   outline: 1px solid var(--ink);
   outline-offset: -1px;
 }
+.ep-hero .th-link.th-brochure:where(.wipe-button){outline-color:#2145ed}
 .ep-hero .th-link.wipe-button:focus-visible, #site-nav .nav-agency.wipe-button:focus-visible {
   outline: 3px solid #6386ff;
   outline-offset: 4px;
@@ -1914,7 +1919,7 @@ html[data-mobile-access="blocked"] #mobile-access-notice {
     releasePrevious();
     element.classList.add('ep-hero');
     element.setAttribute('aria-label','TURN OUT 현장 이벤트 서비스');
-    element.innerHTML = '<div class="th-copy"><h1 class="th-name" aria-label="TURN OUT"><span aria-hidden="true">'+nameLine('TURN',0)+nameLine('OUT',1)+'</span></h1><p class="th-lead">돌리는 순간, 모두가 참여한다</p><a class="th-link" href="#program">이벤트 프로그램 보기 <b aria-hidden="true">↗</b></a></div>'+wheel()+ball('12')+ball('07')+ball('24');
+    element.innerHTML = '<div class="th-copy"><h1 class="th-name" aria-label="TURN OUT"><span aria-hidden="true">'+nameLine('TURN',0)+nameLine('OUT',1)+'</span></h1><p class="th-lead">돌리는 순간, 모두가 참여한다</p><div class="th-actions"><a class="th-link" href="#program">이벤트 프로그램 보기 <b aria-hidden="true">↗</b></a><a class="th-link th-brochure" href="turn-out-services.pdf" type="application/pdf" target="_blank" rel="noopener" aria-label="서비스 소개서 PDF 새 탭에서 열기">서비스 소개서 <b aria-hidden="true">PDF</b></a></div></div>'+wheel()+ball('12')+ball('07')+ball('24');
     const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
     const releaseWheel=mountWheelCycle(element,reduce);
     const releaseTactile=window.mountTurnTactile(element);
