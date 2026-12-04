@@ -452,7 +452,7 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 .subpage .sp-ledger{transform:translateY(calc((1 - var(--open)) * 20px))}
 .subpage .sp-price{background:#1643e9}
 .subpage .sp-price .sp-label{color:#fff}
-.subpage .sp-invert:hover{background:#d1e1ff;border-color:#d1e1ff;color:#0c1323}
+.subpage .sp-invert:where(:not(.wipe-button)):hover{background:#d1e1ff;border-color:#d1e1ff;color:#0c1323}
 
 /* Cast directory. Images begin on individual axes and settle into a common line. */
 .subpage .sp-cast-head{margin:0 var(--sp-pad);padding:clamp(32px,4.3vw,75px) 0 clamp(32px,4vw,72px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:clamp(15px,2.6vw,46px)}
@@ -569,7 +569,7 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 .subpage .sp-qty{position:absolute;bottom:0;right:0;z-index:1;display:grid;grid-template-columns:auto 2ch auto;align-items:center;gap:4px;background:#fff;color:var(--sp-ink)}
 .subpage .sp-qty button{width:40px;height:40px;display:grid;place-items:center;padding:0;background:#fff;color:var(--sp-ink);border:0;border-radius:0;font:500 20px/1 "Turn Korean",sans-serif}
 .subpage .sp-qty button[data-sp-delta="1"]{background:var(--sp-blue);color:#fff}
-.subpage .sp-qty button:hover:not(:disabled){background:var(--sp-ink);color:#fff}
+.subpage .sp-qty button:where(:not(.wipe-button)):hover:not(:disabled){background:var(--sp-ink);color:#fff}
 .subpage .sp-qty button:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
 .subpage .sp-qty>span{font:700 13px/1 "Turn Mono",monospace;text-align:center}
 @media(max-width:650px){
@@ -937,7 +937,7 @@ html:has(.sp-beta-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
 }
 .sp-beta-dialog .beta-spin svg { flex: none; width: 1.3em; height: 1.3em; }
 @media (hover: hover) {
-  .sp-beta-dialog .beta-spin:hover:enabled { background: #193cbf; }
+  .sp-beta-dialog .beta-spin:where(:not(.wipe-button)):hover:enabled { background: #193cbf; }
 }
 .sp-beta-dialog .beta-spin:active:enabled { transform: translateY(2px); box-shadow: 0 1px 0 #17328d; }
 .sp-program .sp-beta-dialog .beta-spin:disabled { color: #fff; background: #4b5f82; border-color: #4b5f82; box-shadow: none; opacity: 1; cursor: default; }
@@ -957,7 +957,7 @@ html:has(.sp-beta-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
   margin-top: clamp(18px,2vw,30px); padding: 10px 23px; min-height: 40px; border: 1px solid #172d61; border-radius: 3px;
   background: #fff; color: #172d61; font: 720 15px/1.25 var(--type);
 }
-.sp-beta-dialog .beta-dismiss:hover { background: #dfeaff; }
+.sp-beta-dialog .beta-dismiss:where(:not(.wipe-button)):hover { background: #dfeaff; }
 .sp-program .sp-beta-dialog .beta-dismiss:focus-visible { outline-color: #2146cd; }
 @keyframes beta-prize-arrives { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
 .motion-off .sp-beta-dialog .beta-win-card { animation: none; }
@@ -984,7 +984,7 @@ html:has(.sp-beta-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
   .sp-beta-dialog .beta-row-rank { min-width: 30px; }
 }
 
-/* The copy on the white face stays aligned with the label below it as the edge travels. */
+/* The copy on the sliding face stays aligned with the label below it as the edge travels. */
 .wipe-button {
   position: relative;
   overflow: hidden;
@@ -1009,9 +1009,15 @@ html:has(.sp-beta-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
   pointer-events: none;
   user-select: none;
 }
-.wipe-button:not(:disabled, [aria-pressed="false"]):is(:hover, :focus-visible, :active) > .wipe-face {
+.wipe-button:not(:disabled):is(:hover, :focus-visible, :active) > .wipe-face,
+.contact-pin:has(a:is(:hover,:focus-visible,:active)) .contact-fill .wipe-face {
   clip-path: inset(0);
 }
+/* White buttons need a dark face to show the direction of the wipe. */
+:is(.sp-invert,[data-sp-rent-inquire],.action-link.dark,.beta-dismiss,[aria-pressed="false"],[data-sp-delta="-1"]).wipe-button > .wipe-face {
+  background:#142747; color:#fff;
+}
+:is(.sp-qty button,.beta-dismiss).wipe-button > .wipe-face { align-items:center; justify-content:center; }
 #site-nav .nav-agency > .wipe-face {
   color: #fff;
   background: var(--blue);
@@ -1034,7 +1040,7 @@ html:has(.sp-beta-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
 }
 .motion-off .wipe-button > .wipe-face { transition: none; }
 @media (prefers-reduced-motion: reduce) {
-  .wipe-button > .wipe-face { transition: none; }
+  .wipe-button > .wipe-face { transition: none !important; }
 }
 @media (hover: none) {
   .wipe-button:active > .wipe-face { transition-duration: 0s; }
@@ -3803,6 +3809,7 @@ window.turnoutQR = value => {
         </div>
       </div>`;
     body.replaceChildren(panel);
+    window.mountButtonFills(panel);
     dialog.classList.add('sp-beta-dialog');
     const disc = panel.querySelector('[data-sp-rotor]');
     const list = panel.querySelector('.beta-list');
@@ -3828,14 +3835,14 @@ window.turnoutQR = value => {
     const dismiss = panel.querySelector('[data-beta-dismiss]');
     const displayRank = panel.querySelector('[data-beta-rank]'), displayName = panel.querySelector('[data-beta-name]');
     const total = prizes.reduce((sum, prize) => sum + quantityOf(prize), 0);
-    const spinLabel = button.querySelector('[data-beta-spin-label]');
+    const spinLabels = button.querySelectorAll('[data-beta-spin-label]');
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
     let restingAngle = 0, pending = null, winningRow = null, active = true;
     const quiet = () => media.matches || document.documentElement.classList.contains('motion-off');
 
     function setBusy(busy, caption) {
       button.disabled = wheelButton.disabled = busy;
-      spinLabel.textContent = caption;
+      spinLabels.forEach(label => { label.textContent = caption; });
     }
     function stopAnimation(job) {
       if (!job?.animation) return;
@@ -4071,6 +4078,7 @@ window.turnoutQR = value => {
           <div class="sp-person-name"><h2>${p.name}</h2><b>${p.group}</b></div><p>${p.detail}</p>
         </article>`;
       }).join('');
+      window.mountButtonFills(page.querySelector('[data-sp-rentals]'));
       const entries=Array.from(rentalSelection.entries());
       page.querySelector('[data-sp-selection]').textContent=entries.length ? entries.map(([i,n])=>equipment[i].name+' '+n+'개').join(' · ') : '아직 선택한 품목이 없어요.';
       page.querySelector('[data-sp-rent-inquire]').disabled=!entries.length;
@@ -5225,8 +5233,8 @@ window.turnoutQR = value => {
 
 (() => {
   const controls = [
-    '.nav-agency', '.th-link', '.j-copy .action-link.light',
-    '.sp-pill:not(.sp-invert, [data-sp-rent-inquire])', '.sp-filters button'
+    '.nav-agency', '.th-link', '.action-link', '.sp-pill', '.sp-filters button',
+    '.sp-qty button', '.beta-spin', '.beta-dismiss'
   ].join(',');
 
   window.mountButtonFills = root => {
