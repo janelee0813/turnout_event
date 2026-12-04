@@ -401,8 +401,6 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 .subpage .sp-cast-head{margin:0 var(--sp-pad);padding:clamp(32px,4.3vw,75px) 0 clamp(32px,4vw,72px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:clamp(15px,2.6vw,46px)}
 .subpage .sp-cast-head>.sp-label{grid-column:1/-1}
 .subpage .sp-stage-title{font-size:clamp(84px,11.7vw,214px);display:flex;align-items:baseline;gap:.17em;white-space:nowrap}
-.subpage .sp-stage-title>span:first-child{transform:translateX(calc(var(--leave) * -8vw))}
-.subpage .sp-stage-title>span:last-child{transform:translateX(calc(var(--leave) * 2.5vw))}
 .subpage .sp-cast-intro{padding:0 0 3px}
 .subpage .sp-directory-top{border-top:1px solid var(--sp-ink);padding:15px 0 19px}
 .subpage .sp-filters button{border-radius:2px}
@@ -554,23 +552,18 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
   96.320346%, 100% { transform: rotate(calc(var(--sp-wheel-start, 0deg) + 4680deg)); }
 }
 
-/* Keep the two words in their original line boxes while the individual glyphs move. */
-.subpage.sp-program .sp-draw-head > span {
-  transform: none;
-}
-
-.sp-program .sp-draw-head .ld-glyph,
-.sp-program .sp-draw-head .ld-ink {
+[data-sp-wave-title] .ld-glyph,
+[data-sp-wave-title] .ld-ink {
   display: inline-block;
   transform-origin: 50% 76%;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .sp-program .sp-draw-head {
+  [data-sp-wave-title] {
     --ld-scroll: clamp(0, calc((var(--leave, 0) - .018) * 2.5), 1);
   }
 
-  .sp-program .sp-draw-head .ld-glyph {
+  [data-sp-wave-title] .ld-glyph {
     --ld-crest: max(0, min(1,
       calc((var(--ld-scroll) - var(--ld-cue)) * 5),
       calc((var(--ld-cue) + .40 - var(--ld-scroll)) * 5)
@@ -582,16 +575,16 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
       skewX(calc(-4deg * var(--ld-crest)));
   }
 
-  .sp-program .sp-draw-head > span:last-child {
+  [data-sp-wave-title] > span:last-child {
     --ld-lift: .055em;
   }
 
-  .sp-program .sp-draw-head .ld-ink {
+  [data-sp-wave-title] .ld-ink {
     animation: lucky-draw-wave 3.15s ease-in-out infinite;
     animation-delay: var(--ld-phase);
   }
 
-  .sp-program .sp-draw-head[data-draw-dormant] .ld-ink {
+  [data-sp-wave-title][data-draw-dormant] .ld-ink {
     animation-play-state: paused;
   }
 }
@@ -602,18 +595,18 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
   73% { transform: translateY(-.002em) rotate(.12deg); }
 }
 
-.motion-off .sp-program .sp-draw-head .ld-glyph,
-.motion-off .sp-program .sp-draw-head .ld-ink,
-.sp-program[data-sp-quiet] .sp-draw-head .ld-glyph,
-.sp-program[data-sp-quiet] .sp-draw-head .ld-ink {
+.motion-off [data-sp-wave-title] .ld-glyph,
+.motion-off [data-sp-wave-title] .ld-ink,
+[data-sp-quiet] [data-sp-wave-title] .ld-glyph,
+[data-sp-quiet] [data-sp-wave-title] .ld-ink {
   animation: none !important;
   transform: none;
   color: inherit;
 }
 
 @media print {
-  .sp-program .sp-draw-head .ld-glyph,
-  .sp-program .sp-draw-head .ld-ink {
+  [data-sp-wave-title] .ld-glyph,
+  [data-sp-wave-title] .ld-ink {
     animation: none !important;
     transform: none;
     color: inherit;
@@ -770,34 +763,46 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
   .tg-guide[data-guide-mode] .tg-nav { display:none; }
 }
 
+.sp-program .sp-dialog.sp-beta-dialog,
+.sp-beta-dialog .beta-layout, .sp-beta-dialog .beta-win-card { scrollbar-width: none; }
+.sp-program .sp-dialog.sp-beta-dialog::-webkit-scrollbar,
+.sp-beta-dialog .beta-layout::-webkit-scrollbar, .sp-beta-dialog .beta-win-card::-webkit-scrollbar { display: none; }
+html:has(.sp-beta-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
 .sp-program .sp-dialog.sp-beta-dialog {
   width: min(1309px, calc(85vw - clamp(10px,3.4vw,63px))); max-width: none;
   height: min(816px, calc(85dvh - clamp(15px,4.76dvh,60px))); max-height: calc(100dvh - 14px);
-  padding: 0; overflow: hidden; border: 1px solid #8ba8ff; border-radius: 7px; color: #fff;
-  background: radial-gradient(ellipse at 20% 42%, #476bff, #2549e4 54%, #1c38bf);
+  padding: 0; overflow: hidden; border: 1px solid #adbbce; border-radius: 7px; color: #15243b;
+  background: radial-gradient(ellipse at 36% 30%, #fcfdff 0%, #edf3ff 48%, #cbdaf1 100%);
   box-shadow: 0 24px 105px #08152f66;
 }
 .sp-program .sp-beta-dialog::backdrop { background: #07142ab8; backdrop-filter: blur(6px); }
 .sp-program .sp-beta-dialog .sp-close {
   position: absolute; top: clamp(10px,1.25vw,18px); right: clamp(12px,1.6vw,24px); z-index: 12;
-  width: clamp(36px,3vw,44px); height: clamp(36px,3vw,44px); border: 1px solid #ffffff80; border-radius: 50%;
-  display: grid; place-items: center; padding: 0 0 3px; background: #192e9a; color: #fff;
+  width: clamp(36px,3vw,44px); height: clamp(36px,3vw,44px); border: 1px solid #a8b7ca; border-radius: 50%;
+  display: grid; place-items: center; padding: 0 0 3px; background: #fff; color: #223348;
 }
 .sp-beta-dialog .sp-dialog-body, .sp-beta-dialog .beta-content { height: 100%; }
 .sp-beta-dialog .beta-content { display: flex; flex-direction: column; position: relative; }
 .sp-beta-dialog .beta-header {
   flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: clamp(15px,1.65vw,24px) clamp(63px,6.1vw,90px) clamp(15px,1.65vw,24px) clamp(18px,2.8vw,42px);
-  border-bottom: 1px solid #ffffff52;
+  border-bottom: 1px solid #bdcada;
 }
 .sp-program .sp-beta-dialog .beta-header h2 { margin: 0; font: 820 clamp(22px,2.5vw,37px)/1.17 var(--type); letter-spacing: -.065em; }
-.sp-beta-dialog .beta-state { color: #e6edff; font-size: clamp(14px,1.05vw,18px); font-weight: 650; }
+.sp-beta-dialog .beta-state { color: #475972; font-size: clamp(14px,1.05vw,18px); font-weight: 650; }
 .sp-beta-dialog .beta-layout {
   flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr);
-  overflow-y: auto; overscroll-behavior: contain;
+  overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
 }
-.sp-beta-dialog .beta-stage { display: grid; place-items: center; min-width: 0; padding: clamp(19px,2.8vw,44px); }
-.sp-beta-dialog .beta-wheel-mount { width: min(100%, 55dvh, 580px); aspect-ratio: 1; position: relative; }
+.sp-beta-dialog .beta-stage {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: clamp(17px,2.6dvh,28px); min-width: 0; padding: clamp(12px,2.2dvh,32px) clamp(19px,2.8vw,44px);
+  /* The rotor's square rotates past its visible circle. Keep those corners inside this column. */
+  overflow: clip;
+}
+.sp-beta-dialog .beta-wheel-mount {
+  flex: none; width: min(100%, 49dvh, 545px); min-width: 0; aspect-ratio: 1; position: relative;
+}
 .sp-program .sp-beta-dialog .sp-wheel-wrap { width: 100%; height: 100%; margin: 0; transform: none; }
 .sp-program .sp-beta-dialog .sp-wheel-disc { height: 100%; transition: none; transform-origin: 50% 50%; }
 .sp-beta-dialog .beta-wheel-target {
@@ -805,15 +810,15 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
   z-index: 4; cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
 .sp-beta-dialog .beta-wheel-target:disabled { cursor: default; }
-.sp-program .sp-beta-dialog :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.sp-program .sp-beta-dialog :focus-visible { outline: 3px solid #2146cd; outline-offset: 3px; }
 .sp-beta-dialog .beta-prizes { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: clamp(17px,2.5vw,40px) clamp(16px,2.8vw,44px) clamp(17px,2.5vw,40px) clamp(12px,1.4vw,24px); }
 .sp-beta-dialog .beta-list-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
 .sp-beta-dialog .beta-list-heading h3 { margin: 0; font: 810 clamp(20px,1.9vw,30px)/1.17 var(--type); letter-spacing: -.055em; }
-.sp-beta-dialog .beta-list-heading > span { color: #e1eaff; font: 650 14px/1.3 var(--type); }
-.sp-beta-dialog .beta-list { margin: 0; padding: 0; list-style: none; border: 1px solid #a5bdff70; border-radius: 5px; background: #101d4c; }
+.sp-beta-dialog .beta-list-heading > span { color: #485a71; font: 650 14px/1.3 var(--type); }
+.sp-beta-dialog .beta-list { margin: 0; padding: 0; list-style: none; border: 1px solid #33445a; border-radius: 5px; background: #253347; }
 .sp-beta-dialog .beta-list li {
   display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: clamp(8px,.9vw,15px);
-  color: #fff; padding: clamp(9px,1.55dvh,16px) clamp(10px,1.1vw,18px); border-bottom: 1px solid #7086c355;
+  color: #fff; padding: clamp(9px,1.55dvh,16px) clamp(10px,1.1vw,18px); border-bottom: 1px solid #61728a70;
 }
 .sp-beta-dialog .beta-list li:first-child { border-radius: 4px 4px 0 0; }
 .sp-beta-dialog .beta-list li:last-child { border-bottom: 0; border-radius: 0 0 4px 4px; }
@@ -823,18 +828,29 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
   font: 800 clamp(14px,1.03vw,17px)/1 var(--type); letter-spacing: -.04em;
 }
 .sp-beta-dialog .beta-row-name { font: 720 clamp(16px,1.36vw,22px)/1.3 var(--type); letter-spacing: -.04em; overflow-wrap: anywhere; }
-.sp-beta-dialog .beta-row-quantity { color: #d0defe; font-size: clamp(14px,1.12vw,18px); font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sp-beta-dialog .beta-row-quantity { color: #dce5ee; font-size: clamp(14px,1.12vw,18px); font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .sp-beta-dialog .beta-list li[data-beta-winner] { color: #091934; background: #a8e6ff; box-shadow: inset 4px 0 #fff; }
 .sp-beta-dialog [data-beta-winner] .beta-row-rank { color: #fff; background: #101d4c; }
 .sp-beta-dialog [data-beta-winner] .beta-row-quantity { color: #173661; }
-.sp-program .sp-beta-dialog .beta-spin { width: 100%; justify-content: space-between; padding: clamp(12px,1.15vw,18px) 19px; margin-top: clamp(13px,1.8dvh,20px); font-size: clamp(15px,1.15vw,18px); }
-.sp-program .sp-beta-dialog .beta-spin:disabled { opacity: .65; cursor: default; }
+.sp-beta-dialog .beta-spin {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; gap: .55em;
+  min-height: 48px; max-width: 100%; padding: 10px clamp(20px,2.6vw,38px);
+  border: 1px solid #173ab4; border-radius: 999px; background: #244bd7; color: #fff;
+  font: 780 clamp(16px,1.25vw,20px)/1.25 var(--type); letter-spacing: -.035em;
+  box-shadow: 0 3px 0 #17328d, 0 7px 14px #263c7229;
+}
+.sp-beta-dialog .beta-spin svg { flex: none; width: 1.3em; height: 1.3em; }
+@media (hover: hover) {
+  .sp-beta-dialog .beta-spin:hover:enabled { background: #193cbf; }
+}
+.sp-beta-dialog .beta-spin:active:enabled { transform: translateY(2px); box-shadow: 0 1px 0 #17328d; }
+.sp-program .sp-beta-dialog .beta-spin:disabled { color: #fff; background: #4b5f82; border-color: #4b5f82; box-shadow: none; opacity: 1; cursor: default; }
 .sp-beta-dialog .beta-announcement:not([hidden]) {
   position: absolute; z-index: 8; inset: 0; display: grid; place-items: center;
   padding: 16px; background: #071942a8;
 }
 .sp-beta-dialog .beta-win-card {
-  position: relative; width: min(100%, 30rem); max-height: 100%; overflow-y: auto; padding: clamp(23px,3.1vw,45px) clamp(16px,2.8vw,39px);
+  position: relative; width: min(100%, 30rem); max-height: 100%; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; padding: clamp(23px,3.1vw,45px) clamp(16px,2.8vw,39px);
   border-top: 5px solid #7fd2ff; border-radius: 4px; background: #f4f9ff; color: #12234b;
   box-shadow: 0 18px 54px #00113f66; text-align: center; animation: beta-prize-arrives .28s ease-out both;
 }
@@ -857,21 +873,20 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
   .sp-beta-dialog .beta-header { flex-wrap: wrap; justify-content: flex-start; gap: 4px 12px; min-height: 56px; padding: 12px 54px 12px 15px; }
   .sp-program .sp-beta-dialog .beta-header h2 { font-size: clamp(19px,4.4vw,25px); }
   .sp-beta-dialog .beta-layout { grid-template-columns: 1fr; align-content: start; }
-  .sp-beta-dialog .beta-stage { padding: 16px 18px 12px; }
-  .sp-beta-dialog .beta-wheel-mount { width: min(84%, 31dvh, 295px); }
+  .sp-beta-dialog .beta-stage { gap: 15px; padding: 16px 18px 12px; }
+  .sp-beta-dialog .beta-wheel-mount { width: min(84%, 29dvh, 275px); }
   .sp-beta-dialog .beta-prizes { padding: 10px 15px 18px; }
   .sp-beta-dialog .beta-list-heading { margin-bottom: 8px; }
   .sp-beta-dialog .beta-list-heading h3 { font-size: 19px; }
   .sp-beta-dialog .beta-list li { padding: 6px 9px; gap: 8px; }
   .sp-beta-dialog .beta-row-rank { padding-block: .34em; }
-  .sp-program .sp-beta-dialog .beta-spin { margin-top: 11px; }
 }
 @media (min-width: 480px) and (max-height: 540px) and (orientation: landscape) {
   .sp-beta-dialog .beta-header { min-height: 56px; padding-block: 10px; }
-  .sp-beta-dialog .beta-wheel-mount { width: min(100%, 50dvh); }
+  .sp-beta-dialog .beta-stage { padding-block: 10px; gap: 12px; }
+  .sp-beta-dialog .beta-wheel-mount { width: min(100%, 43dvh); }
   .sp-beta-dialog .beta-prizes { padding: 12px 17px; }
   .sp-beta-dialog .beta-list li { padding-block: 5px; }
-  .sp-program .sp-beta-dialog .beta-spin { margin-top: 9px; }
 }
 
 /* The copy on the white face stays aligned with the label below it as the edge travels. */
@@ -3620,16 +3635,21 @@ window.turnoutQR = value => {
         <span class="beta-state" data-beta-state role="status">추첨 대기</span>
       </header>
       <div class="beta-layout">
-        <div class="beta-stage"><div class="beta-wheel-mount">
-          ${window.turnRankedWheel(prizes)}
-          <button type="button" class="beta-wheel-target" data-beta-wheel aria-label="룰렛판을 눌러 돌리기"></button>
-        </div></div>
+        <div class="beta-stage">
+          <div class="beta-wheel-mount">
+            ${window.turnRankedWheel(prizes)}
+            <button type="button" class="beta-wheel-target" data-beta-wheel aria-label="룰렛판을 눌러 돌리기"></button>
+          </div>
+          <button type="button" class="beta-spin" data-beta-spin>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19.5 10a7.5 7.5 0 1 0-.9 6.2M20 4.8v5.8h-5.8"/>
+            </svg>
+            <span data-beta-spin-label>룰렛 돌리기</span>
+          </button>
+        </div>
         <section class="beta-prizes" aria-labelledby="beta-prizes-heading">
           <div class="beta-list-heading"><h3 id="beta-prizes-heading">샘플 경품</h3><span>당첨 인원</span></div>
           <ol class="beta-list"></ol>
-          <button type="button" class="sp-pill beta-spin" data-beta-spin>
-            <span data-beta-spin-label>룰렛 돌리기</span><span aria-hidden="true">↻</span>
-          </button>
         </section>
       </div>
       <div class="beta-announcement" data-beta-announcement hidden>
@@ -3659,7 +3679,6 @@ window.turnoutQR = value => {
       row.append(rank, label, count); list.appendChild(row);
       return row;
     });
-    window.mountButtonFills?.(panel);
     const button = panel.querySelector('[data-beta-spin]');
     const wheelButton = panel.querySelector('[data-beta-wheel]');
     const layout = panel.querySelector('.beta-layout');
@@ -3668,14 +3687,14 @@ window.turnoutQR = value => {
     const dismiss = panel.querySelector('[data-beta-dismiss]');
     const displayRank = panel.querySelector('[data-beta-rank]'), displayName = panel.querySelector('[data-beta-name]');
     const total = prizes.reduce((sum, prize) => sum + quantityOf(prize), 0);
-    const labels = button.querySelectorAll('[data-beta-spin-label]');
+    const spinLabel = button.querySelector('[data-beta-spin-label]');
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
     let restingAngle = 0, pending = null, winningRow = null, active = true;
     const quiet = () => media.matches || document.documentElement.classList.contains('motion-off');
 
     function setBusy(busy, caption) {
       button.disabled = wheelButton.disabled = busy;
-      for (const label of labels) label.textContent = caption;
+      spinLabel.textContent = caption;
     }
     function stopAnimation(job) {
       if (!job?.animation) return;
@@ -3731,7 +3750,6 @@ window.turnoutQR = value => {
       winningRow?.removeAttribute('tabindex');
       winningRow = null;
       hideAnnouncement();
-      layout.scrollTop = 0;
       state.textContent = '추첨 중';
       displayRank.textContent = '';
       displayName.textContent = '';
@@ -3824,7 +3842,7 @@ window.turnoutQR = value => {
     <header class="sp-draw-hero" data-sp-stage>
       <div class="sp-draw-title">
         <p class="sp-label">이벤트 프로그램</p>
-        <h1 class="sp-type sp-draw-head" aria-label="Lucky Draw">
+        <h1 class="sp-type sp-draw-head" data-sp-wave-title aria-label="Lucky Draw">
           <span>Lucky</span><span>Draw<i>.</i></span>
         </h1>
         <h2>행사장 모니터가 룰렛이 됩니다.</h2>
@@ -3850,7 +3868,7 @@ window.turnoutQR = value => {
   const peoplePage = () => shell('people', `
     <header class="sp-cast-head" data-sp-stage>
       <p class="sp-label">프로모터 · 행사 MC</p>
-      <h1 class="sp-type sp-stage-title" aria-label="On Stage"><span>On</span><span>Stage<i>.</i></span></h1>
+      <h1 class="sp-type sp-stage-title" data-sp-wave-title aria-label="On Stage"><span>On</span><span>Stage<i>.</i></span></h1>
       <div class="sp-cast-intro"><h2>무대를 이끄는 사람들.</h2><p>진행 분야와 활동 지역을 살펴보고,<br>현장에 어울리는 사람을 선택하세요.</p></div>
     </header>
     <section class="sp-directory sp-cast-list" data-sp-stage><div class="sp-directory-top"><div class="sp-filters" aria-label="진행 분야">${filterBar(['전체','행사 MC','브랜드 프로모터'])}</div><span data-sp-people-count aria-live="polite"></span></div><div class="sp-people-grid" data-sp-people></div></section>`
@@ -3858,7 +3876,7 @@ window.turnoutQR = value => {
   const rentalPage = () => shell('rental', `
     <header class="sp-cast-head" data-sp-stage>
       <p class="sp-label">물품 렌탈</p>
-      <h1 class="sp-type sp-stage-title" aria-label="On Site"><span>On</span><span>Site<i>.</i></span></h1>
+      <h1 class="sp-type sp-stage-title" data-sp-wave-title aria-label="On Site"><span>On</span><span>Site<i>.</i></span></h1>
       <div class="sp-cast-intro"><h2>현장에 필요한 장비와 가구.</h2><p>행사에 필요한 품목을 살펴보고,<br>수량을 정해 렌탈을 문의하세요.</p></div>
     </header>
     <section class="sp-directory" data-sp-stage id="sp-rental-list">
@@ -4057,7 +4075,7 @@ window.turnoutQR = value => {
     const isProgram = page.matches?.('.sp-program');
     const wheelStage = isProgram ? page.querySelector('.sp-wheel-stage') : null;
     const releaseWheel = wheelStage ? mountProgramWheel(page, wheelStage, media) : null;
-    const releaseTitle = isProgram ? window.mountDrawTitle?.(root) : null;
+    const releaseTitle = window.mountDrawTitle?.(page);
     let raf = 0;
     const releaseGuide = isProgram ? window.mountProgramGuide(page) : null;
     const limit = value => Math.max(0, Math.min(1, value));
@@ -4991,7 +5009,7 @@ window.turnoutQR = value => {
   }
 
   window.mountDrawTitle = root => {
-    const title = root.querySelector('.sp-program .sp-draw-head');
+    const title = root.querySelector('[data-sp-wave-title]');
     if (!title) return () => {};
     if (mounted.has(title)) return mounted.get(title);
     prepareLetters(title);
