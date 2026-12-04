@@ -29,7 +29,7 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 .j-copy h2,.contact-stage h2{margin:0;font-weight:820;letter-spacing:-.075em;line-height:.99;font-size:clamp(42px,min(6.1vw,9.3vh),116px)}
 .j-copy h2{transform:translate3d(0,calc((1 - var(--enter,1))*8px - var(--j)*4px),0)}.j-copy h2 em{font-style:normal}.j-copy h2 em{color:#91a9ff}
 .j-steps{display:grid;gap:5px;list-style:none;padding:0;margin:clamp(18px,3.6vh,42px) 0 clamp(17px,2.8vh,35px);max-width:640px}
-.j-steps li{position:relative;background:#14213b;--panel-start:var(--ticket-sweep,0%);--panel-end:0%;--panel:#a9caff;--panel-heading:#0a1b39;--panel-body:#173251}
+.j-steps li{position:relative;background:#14213b;--panel-start:var(--ticket-sweep,0%);--panel-end:0%;--panel:#fff;--panel-heading:#0b1830;--panel-body:#273d5a}
 .j-steps li:nth-child(2){--panel-start:var(--record-sweep,0%);--panel-end:calc(100% - var(--ticket-sweep,0%));--panel:#294bd8;--panel-heading:#fff;--panel-body:#f7faff}
 .j-steps li:nth-child(3){--panel-start:0%;--panel-end:calc(100% - var(--record-sweep,0%));--panel:#fff;--panel-heading:#0b1830;--panel-body:#273d5a}
 .j-step-face{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:baseline;gap:clamp(11px,1.35vw,23px);padding:clamp(10px,1.4vh,18px) clamp(15px,1.55vw,25px);color:#f1f6ff}
@@ -139,6 +139,25 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 .site-foot .admin-access{color:inherit;white-space:nowrap;text-underline-offset:4px;font-size:13px}
 .site-foot .admin-access:hover,.site-foot .admin-access:focus-visible{text-decoration:underline}
 @media(max-width:650px){.site-foot{flex-wrap:wrap}.site-foot .admin-access{margin-left:auto}}
+
+/* The lower tip matches the fixed pointer at twelve o'clock on the prize wheel. */
+@media (any-hover: hover) and (any-pointer: fine) and (forced-colors: none) {
+  :root {
+    --roulette-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='26' viewBox='0 0 20 26'%3E%3Cpath d='M2 2H18L10 24Z' fill='%230b1325' stroke='white' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") 10 24;
+    --roulette-action-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='26' viewBox='0 0 20 26'%3E%3Cpath d='M2 2H18L10 24Z' fill='%23264bff' stroke='white' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") 10 24;
+    cursor: var(--roulette-cursor), default;
+  }
+  .ep-hero .th-name.th-tactile-ready:not([data-turn-dragging="true"]) {
+    cursor: var(--roulette-cursor), default;
+  }
+  :root :is(a[href], button:enabled, select:enabled, summary, input[type="checkbox"]:enabled, input[type="radio"]:enabled) {
+    cursor: var(--roulette-action-cursor), pointer;
+  }
+  :where(input:not([type]), input[type="text"], input[type="password"], input[type="email"], input[type="tel"], input[type="url"], input[type="search"], input[type="number"], textarea):enabled,
+  [contenteditable="true"], [contenteditable="plaintext-only"] {
+    cursor: text;
+  }
+}
 
 .ep-hero{
   --turn-blue:#2849ff;--turn-ink:#121318;--px:0px;--py:0px;--sp:0;--scrollpx:0px;
