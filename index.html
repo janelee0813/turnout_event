@@ -317,21 +317,60 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 .subpage .sp-band{margin:0 var(--sp-pad);border-top:1px solid var(--sp-ink);display:grid;grid-template-columns:1fr 1.14fr;gap:clamp(28px,7vw,130px);padding:clamp(40px,5.8vw,86px) 0}
 .subpage .sp-section-heading h2,.subpage .sp-price h2{font-size:clamp(34px,3.9vw,69px);font-weight:800;letter-spacing:-.075em;line-height:1.13;margin:19px 0}
 .subpage .sp-section-heading>p:last-child,.subpage .sp-price p:not(.sp-label){font-size:15px;line-height:1.7;color:#47546a;max-width:32em;letter-spacing:-.025em}
-.subpage .sp-ledger{background:#eef3fb;padding:clamp(18px,2.8vw,40px);align-self:start}
-.subpage .sp-ledger-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;gap:10px}
-.subpage .sp-ledger-h h3{font-weight:750;font-size:22px;letter-spacing:-.055em}
-.subpage .sp-ledger-h span,.subpage .sp-directory-top>span{font-size:11px;color:#4c586d;font-weight:600}
-.subpage .sp-ledger table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;border-top:1px solid var(--sp-ink);font-variant-numeric:tabular-nums}
-.subpage .sp-ledger th,.subpage .sp-ledger td{padding:13px 2px;border-bottom:1px solid #c5cedb}
-.subpage .sp-ledger th{font-weight:600;font-size:12px;color:#48576e}
-.subpage .sp-ledger>p{font-size:12px;line-height:1.6;color:#48546b;margin-top:16px}
+.subpage .sp-ledger{
+  --ledger-pad:clamp(12px,1.7vw,28px);
+  align-self:center;min-width:0;background:#fff;border:1px solid #283b60;border-radius:9px;
+  box-shadow:3px 4px 0 #cbdcf7,4px 5px 0 #798fb2,7px 9px 0 #e8effa;overflow:hidden;
+}
+.subpage .sp-ledger-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px var(--ledger-pad);background:#11254b;color:#fff}
+.subpage .sp-ledger-h h3{display:flex;align-items:center;gap:10px;margin:0;font-weight:760;font-size:clamp(20px,1.7vw,28px);letter-spacing:-.055em}
+.subpage .sp-ledger-h h3::before{content:"";width:9px;height:9px;flex:none;border-radius:50%;background:#9bbdff}
+.subpage .sp-ledger-h span{font-size:12px;font-weight:600;color:#d7e4ff}
+.subpage .sp-directory-top>span{font-size:11px;color:#4c586d;font-weight:600}
+.subpage .sp-ledger table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+.subpage .sp-ledger th,.subpage .sp-ledger td{padding:clamp(12px,1.2vw,20px) 5px;border-bottom:1px solid #d8e2f1;overflow-wrap:anywhere}
+.subpage .sp-ledger :is(th,td):first-child{width:25%;padding-left:var(--ledger-pad)}
+.subpage .sp-ledger :is(th,td):last-child{width:45%;padding-right:var(--ledger-pad)}
+.subpage .sp-ledger th{padding-block:10px;background:#edf3fb;color:#3c506d;font-size:12px;font-weight:650}
+.subpage .sp-ledger td{color:#354965;font-size:clamp(13px,1.02vw,17px);line-height:1.5}
+.subpage .sp-ledger td:first-child{font-weight:760;color:#142642}
+.sp-ledger-prize{display:inline-block;max-width:100%;padding:.34em .65em .34em 1.1em;border:1px solid #bfcef4;border-radius:4px;color:#163da9;font-weight:760;
+  background:repeating-linear-gradient(to bottom,#8daae9 0 3px,transparent 3px 6px) .42em center / 1px 100% no-repeat,#ebf2ff}
+.subpage .sp-ledger>p{margin:0;padding:13px var(--ledger-pad);background:#f7faff;color:#4b5b71;font-size:12px;line-height:1.6}
 .subpage .sp-price{margin-bottom:0;background:#1643e9;color:white;display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:24px;padding:clamp(40px,6vw,100px) var(--sp-pad)}
 .subpage .sp-price h2{margin-top:18px;margin-bottom:14px}
 .subpage .sp-price p:not(.sp-label){color:#e8eeff}
 .subpage .sp-price>div:last-child{display:flex;flex-direction:column;align-items:flex-start}
-.subpage .sp-price strong{font-family:"Turn Mono",monospace;color:#fff;font-size:clamp(52px,6.8vw,102px);font-weight:600;letter-spacing:-.075em;line-height:1}
-.subpage .sp-price strong span{font-family:inherit;font-size:.37em;margin-left:6px}
-.subpage .sp-price small{font-size:12px;line-height:1.5;color:#e8eeff;margin:8px 0 22px}
+.sp-fare-ticket{
+  --stub:clamp(22px,3.2vw,52px);position:relative;isolation:isolate;container-type:inline-size;width:100%;
+  padding:clamp(20px,2.4vw,42px) calc(var(--stub) + 15px) clamp(18px,2vw,32px) clamp(16px,2.3vw,38px);
+  border-radius:8px;color:#11254b;background:#eff5ff;box-shadow:0 6px 0 #1032ae;margin-bottom:22px;
+}
+.sp-fare-ticket::before{content:"";position:absolute;inset:0 0 0 auto;width:var(--stub);border-left:2px dashed #9db4dc;
+  background:repeating-linear-gradient(0deg,#24416b 0 2px,transparent 2px 5px,#24416b 5px 6px,transparent 6px 10px) center / 38% 62% no-repeat}
+.sp-fare-ticket::after{content:"";position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(circle at top,#1643e9 7px,transparent 7.5px) calc(100% - var(--stub) + 7px) top / 16px 9px no-repeat,
+  radial-gradient(circle at bottom,#1643e9 7px,transparent 7.5px) calc(100% - var(--stub) + 7px) bottom / 16px 9px no-repeat}
+.subpage .sp-price strong{position:relative;isolation:isolate;display:inline-block;white-space:nowrap;color:#122950;
+  font:700 min(24cqi,146px)/1 "Turn Mono",monospace;letter-spacing:-.085em;transform-origin:12% 82%}
+.subpage .sp-price strong span{margin-left:.17em;font:750 .34em/1 var(--type);letter-spacing:-.045em}
+.subpage .sp-price strong::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:.15em;background:#9ccaff;transform-origin:left}
+.subpage .sp-price small{display:block;font-size:clamp(12px,.94vw,15px);line-height:1.55;color:#415779;margin-top:14px}
+@media screen and (prefers-reduced-motion:no-preference){
+  html:not(.motion-off) .sp-fare-ticket[data-in-view] strong{animation:sp-fare-stamp 5.8s infinite}
+  html:not(.motion-off) .sp-fare-ticket[data-in-view] strong::after{animation:sp-fare-mark 5.8s infinite}
+}
+@keyframes sp-fare-stamp{
+  0%{transform:translateY(-.1em) rotate(-2deg) scale(1.05)}
+  7%{transform:translateY(.024em) scale(.985)}
+  14%,91%{transform:none}
+  100%{transform:translateY(-.1em) rotate(-2deg) scale(1.05)}
+}
+@keyframes sp-fare-mark{
+  0%,5%{transform:scaleX(0)}
+  18%,87%{transform:scaleX(1)}
+  100%{transform:scaleX(0)}
+}
 .subpage .sp-invert{background:var(--sp-paper);border-color:var(--sp-paper);color:#0c1323}
 .subpage .sp-directory{margin:0 var(--sp-pad);padding:0 0 clamp(50px,7vw,110px)}
 .subpage .sp-directory-top{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--sp-ink);padding:16px 0 20px}
@@ -405,11 +444,9 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 .subpage .sp-stage-top>span{font-size:11px;letter-spacing:.035em;font-weight:500}
 .subpage .sp-band{grid-template-columns:.87fr 1.13fr;gap:clamp(26px,6.6vw,125px);padding:clamp(48px,6vw,100px) 0}
 .subpage .sp-section-heading h2,.subpage .sp-price h2{font-size:clamp(34px,4vw,78px);letter-spacing:-.085em}
-.subpage .sp-ledger{background:#edf3ff;transform:translateY(calc((1 - var(--open)) * 38px));border-top:3px solid var(--sp-blue)}
+.subpage .sp-ledger{transform:translateY(calc((1 - var(--open)) * 20px))}
 .subpage .sp-price{background:#1643e9}
 .subpage .sp-price .sp-label{color:#fff}
-.subpage .sp-price strong{font-size:clamp(56px,7.9vw,144px);font-weight:500;letter-spacing:-.09em}
-.subpage .sp-price strong span{font-family:"Turn Korean",sans-serif;letter-spacing:-.035em}
 .subpage .sp-invert:hover{background:#d1e1ff;border-color:#d1e1ff;color:#0c1323}
 
 /* Cast directory. Images begin on individual axes and settle into a common line. */
@@ -481,7 +518,7 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
  .subpage .sp-section-heading h2,.subpage .sp-price h2{margin:13px 0;font-size:34px}
  .subpage .sp-section-heading>p:not(.sp-label){font-size:14px}
  .subpage .sp-price{gap:20px;padding:35px var(--sp-pad)}
- .subpage .sp-ledger-h{margin-bottom:12px}
+ .subpage .sp-ledger-h{padding-block:14px}
  .subpage .sp-cast-head{padding:28px 0 23px;gap:17px}
  .subpage .sp-cast-head>.sp-label{grid-column:1}
  .subpage .sp-stage-title{font-size:clamp(56px,17.7vw,105px)}
@@ -3960,10 +3997,10 @@ window.turnoutQR = value => {
     ${window.turnProgramGuide()}
     <section class="sp-band sp-data" data-sp-stage>
       <div class="sp-section-heading"><p class="sp-label">행사 데이터</p><h2>누가 어떤 경품을<br>받았는지, 한눈에.</h2><p>참여자 정보, 설문 응답과 당첨 경품을 한 건으로 저장합니다. 행사 후 참여 기록을 내려받아 경품 발송과 결과 정리에 활용하세요.</p></div>
-      <div class="sp-ledger"><div class="sp-ledger-h"><h3>참여 기록</h3><span>샘플 데이터</span></div><table><thead><tr><th>참여자</th><th>설문 응답</th><th>당첨 경품</th></tr></thead><tbody data-sp-records></tbody></table><p>룰렛을 돌려보면 체험 결과가 이 표에 추가돼요.</p></div>
+      <div class="sp-ledger"><div class="sp-ledger-h"><h3 id="sp-ledger-title">참여 기록</h3><span>샘플 데이터</span></div><table aria-labelledby="sp-ledger-title"><thead><tr><th scope="col">참여자</th><th scope="col">설문 응답</th><th scope="col">당첨 경품</th></tr></thead><tbody data-sp-records></tbody></table><p>룰렛을 돌려보면 체험 결과가 이 표에 추가돼요.</p></div>
     </section>
     <section class="sp-price" id="sp-price" data-sp-stage><div><p class="sp-label">프로그램 대여 요금</p><h2>설문 연동 룰렛</h2><p>설문 구성 · 룰렛 세팅 · 응모권 발급<br>참여 결과 관리 및 DB 다운로드</p></div>
-      <div><strong>49,000<span>원</span></strong><small>기존 사이트 기준 예시 요금 · 최종 대여 조건은 상담 시 안내</small><a class="sp-pill sp-invert" href="#agency" data-sp-request="이벤트 프로그램">프로그램 대여 문의 ${arrow}</a></div>
+      <div><div class="sp-fare-ticket"><strong>49,000<span>원</span></strong><small>기존 사이트 기준 예시 요금 · 최종 대여 조건은 상담 시 안내</small></div><a class="sp-pill sp-invert" href="#agency" data-sp-request="이벤트 프로그램">프로그램 대여 문의 ${arrow}</a></div>
     </section>`
   );
   const filterBar = list => list.map((f,i)=>`<button data-sp-filter="${f}" aria-pressed="${i===0}">${f}</button>`).join('');
@@ -4004,7 +4041,9 @@ window.turnoutQR = value => {
   }
   function renderRecords(page){
     const el=page.querySelector('[data-sp-records]');
-    if(el) el.innerHTML=[...demoRecords,...sampleRows].slice(0,5).map(row=>'<tr>'+row.map(col=>'<td>'+escapeText(col)+'</td>').join('')+'</tr>').join('');
+    if(el) el.innerHTML=[...demoRecords,...sampleRows].slice(0,5).map(([person,answer,prize]) =>
+      '<tr><td>'+escapeText(person)+'</td><td>'+escapeText(answer)+'</td><td><span class="sp-ledger-prize">'+escapeText(prize)+'</span></td></tr>'
+    ).join('');
   }
   function paintDirectory(page,key,filter) {
     if(key==='people'){
@@ -4176,6 +4215,11 @@ window.turnoutQR = value => {
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
     const isProgram = page.matches?.('.sp-program');
     const wheelStage = isProgram ? page.querySelector('.sp-wheel-stage') : null;
+    const ticket = page.querySelector('.sp-fare-ticket');
+    const fareObserver = ticket && new IntersectionObserver(([entry]) => {
+      ticket.toggleAttribute('data-in-view',entry.isIntersecting);
+    });
+    if (ticket) fareObserver.observe(ticket);
     const releaseWheel = wheelStage ? mountProgramWheel(page, wheelStage, media) : null;
     const releaseTitle = window.mountDrawTitle?.(page);
     let raf = 0;
@@ -4208,6 +4252,7 @@ window.turnoutQR = value => {
     update();
     return () => {
       if (isProgram) window.disposeProgramDemo(page);
+      fareObserver?.disconnect();
       releaseGuide?.();
       releaseWheel?.();
       releaseTitle?.();
