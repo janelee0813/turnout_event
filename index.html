@@ -718,14 +718,46 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 .tg-guide[data-guide-mode=paged] .tg-page.tg-current { opacity:1; z-index:1; pointer-events:auto; }
 .tg-guide[data-guide-mode=paged] .tg-page.tg-current .tg-description { animation:tg-page-copy .50s both; }
 .tg-guide[data-guide-mode=paged] .tg-page.tg-current .tg-illustration { animation:tg-page-art .53s both; }
-.tg-guide[data-guide-mode=paged] .tg-page-2.tg-current .tg-ticket { animation:tg-ticket-enter .68s both; }
-.tg-guide[data-guide-mode=paged] .tg-page-3.tg-current .tg-wheel-face { animation:tg-draw-turn .86s cubic-bezier(.22,.7,.22,1) both; }
-.tg-guide[data-guide-mode=paged] .tg-page-4.tg-current .tg-record-row { animation:tg-record-enter .38s both; animation-delay:calc(.12s + var(--row)*.06s); }
+/* Loop only the illustrated action on visible slides. The reader controls the step. */
+.tg-scan-beam { opacity:0; }
+@media screen and (prefers-reduced-motion:no-preference) {
+  html:not(.motion-off) .tg-page[data-art-visible]:not([aria-hidden="true"]) {
+    .tg-scan-beam { animation:tg-scan 3.4s ease-in-out infinite; }
+    .tg-scan-corners { transform-box:fill-box; transform-origin:center; animation:tg-lock 3.4s ease-in-out infinite; }
+    .tg-ticket { animation:tg-issue 4.8s ease-in-out infinite; }
+    .tg-submit { transform-box:fill-box; transform-origin:center; animation:tg-submit 4.8s ease-in-out infinite; }
+    .tg-wheel-face { transform-box:fill-box; transform-origin:center; animation:tg-spin 5.2s infinite; }
+    .tg-record-row { animation:tg-file 4.6s ease-out infinite; animation-delay:calc(var(--row) * .24s); }
+  }
+}
+@keyframes tg-scan {
+  0%, 9% { opacity:0; transform:translateY(0); }
+  18% { opacity:1; }
+  67% { opacity:1; transform:translateY(62px); }
+  77%, 100% { opacity:0; transform:translateY(62px); }
+}
+@keyframes tg-lock {
+  0%, 22%, 100% { transform:scale(1.05); }
+  66%, 81% { transform:scale(.93); }
+}
+@keyframes tg-submit {
+  0%, 12%, 31%, 100% { transform:scale(1); }
+  21% { transform:scale(.91); }
+}
+@keyframes tg-issue {
+  0%, 19%, 100% { opacity:.24; transform:translate(-32px,10px); }
+  47%, 84% { opacity:1; transform:translate(0,0); }
+}
+@keyframes tg-spin {
+  0% { transform:rotate(0); animation-timing-function:cubic-bezier(.40,0,.10,1); }
+  74%, 100% { transform:rotate(720deg); }
+}
+@keyframes tg-file {
+  0%, 94%, 100% { opacity:.3; transform:translateX(13px); }
+  17%, 77% { opacity:1; transform:translateX(0); }
+}
 @keyframes tg-page-copy { from {opacity:0;transform:translateY(10px)} to {opacity:1;transform:none} }
 @keyframes tg-page-art { from {opacity:.25;transform:translateY(15px)} to {opacity:1;transform:none} }
-@keyframes tg-ticket-enter { from {opacity:0;transform:translate(-25px,6px)} to {opacity:1;transform:none} }
-@keyframes tg-draw-turn { from {transform:rotate(-72deg)} to {transform:rotate(0)} }
-@keyframes tg-record-enter { from {opacity:0;transform:translateX(12px)} to {opacity:1;transform:none} }
 @media (min-width:900px) and (min-height:650px) {
   .tg-guide:not([data-guide-mode=paged]) .tg-intro { position:sticky; top:calc(var(--tg-top) + 32px); }
 }
@@ -3473,7 +3505,7 @@ window.turnoutQR = value => {
       wheel(320,128,60)+'</g>' +
       '<g transform="translate(369 100) rotate(8 61 87)"><path d="M17 11H104L133 153H37Z" fill="#8baaf3" stroke="'+ink+'" stroke-width="2.4"/>' +
       '<path d="M13 9H103L102 154H0Z" fill="'+paper+'" stroke="'+ink+'" stroke-width="2.4"/>' +
-      '<g transform="translate(24 35)">'+qr(66,ink)+'</g><path d="M22 116h61" stroke="#a9bad7"/><text x="52" y="136" text-anchor="middle" '+label+' font-size="10" fill="'+ink+'">현장 QR 예시</text></g>' +
+      '<g transform="translate(24 35)">'+qr(66,ink)+'<g class="tg-scan-beam"><path d="M-3 2h72" stroke="#fff" stroke-width="6"/><path d="M-3 2h72" stroke="#2451ff" stroke-width="3"/></g></g><path d="M22 116h61" stroke="#a9bad7"/><text x="52" y="136" text-anchor="middle" '+label+' font-size="10" fill="'+ink+'">현장 QR 예시</text></g>' +
       '<g class="tg-scan-corners" fill="none" stroke="'+blue+'" stroke-width="4" stroke-linecap="round"><path d="M376 117v-14h16m86 9h15v14m-6 75v14h-15m-93-14h-15v-14"/></g></g>';
   }
 
@@ -3485,7 +3517,7 @@ window.turnoutQR = value => {
       '<text x="149" y="97" '+label+' fill="'+ink+'" font-size="10">관심 있는 분야는?</text>' +
       '<rect x="148" y="109" width="105" height="32" rx="4" fill="#eaf1ff"/><circle cx="160" cy="125" r="5" fill="'+blue+'"/><path d="m157 125 2 2 4-4" fill="none" stroke="white" stroke-width="1.6"/>' +
       '<text x="172" y="129" '+label+' font-size="10" fill="'+ink+'">제품 체험</text><circle cx="160" cy="157" r="4.5" fill="none" stroke="#98a8c2"/><text x="172" y="161" '+label+' font-size="10" fill="#64748c">브랜드 소식</text>' +
-      '<path d="M150 184h98" stroke="#d4dfef"/><rect x="148" y="202" width="105" height="25" rx="12.5" fill="'+blue+'"/><text x="200" y="218" text-anchor="middle" '+label+' font-size="10" fill="white">설문 제출</text></g>' +
+      '<path d="M150 184h98" stroke="#d4dfef"/><g class="tg-submit"><rect x="148" y="202" width="105" height="25" rx="12.5" fill="'+blue+'"/><text x="200" y="218" text-anchor="middle" '+label+' font-size="10" fill="white">설문 제출</text></g></g>' +
       '<g transform="translate(261 115) rotate(8 102 60)"><g class="tg-ticket">' +
       '<path d="M1 1H224V47a11 11 0 0 0 0 22v46H1V69a11 11 0 0 0 0-22z" fill="#0a256e" opacity=".28" transform="translate(4 6)"/>' +
       '<path d="M1 1H224V47a11 11 0 0 0 0 22v46H1V69a11 11 0 0 0 0-22z" fill="#dce8ff" stroke="'+ink+'" stroke-width="2"/>' +
@@ -3610,6 +3642,12 @@ window.turnoutQR = value => {
       update();
     }
 
+    const artObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        entry.target.toggleAttribute('data-art-visible', entry.isIntersecting);
+      }
+    });
+    pages.forEach(page => artObserver.observe(page));
     guide.setAttribute('data-guide-ready','');
     guide.addEventListener('click',jump);
     window.addEventListener('scroll',schedule,{passive:true});
@@ -3622,6 +3660,7 @@ window.turnoutQR = value => {
     measure();update();
     return ()=>{
       disposed=true;
+      artObserver.disconnect();
       if(raf)window.cancelAnimationFrame(raf);
       guide.removeEventListener('click',jump);
       window.removeEventListener('scroll',schedule);
@@ -3632,7 +3671,7 @@ window.turnoutQR = value => {
       guide.removeAttribute('data-guide-ready');
       guide.removeAttribute('data-guide-mode');
       guide.removeAttribute('data-guide-active');
-      pages.forEach(page=>{page.removeAttribute('aria-hidden');page.classList.remove('tg-current');});
+      pages.forEach(page=>{page.removeAttribute('data-art-visible');page.removeAttribute('aria-hidden');page.classList.remove('tg-current');});
       controls.forEach(button=>button.removeAttribute('aria-current'));
     };
   };
