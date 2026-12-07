@@ -334,6 +334,7 @@
   function buildHome() {
     main.appendChild(document.querySelector('#home-layout').content.cloneNode(true));
     releaseHero=window.mountEventHero(main.querySelector('#event-hero'));
+    releasePage=window.mountServiceOverview(main.querySelector('.home-services'));
     const steps=main.querySelectorAll('.j-steps li');
     steps.forEach(step=>{
       const ink=step.querySelector('.j-step-face').cloneNode(true);

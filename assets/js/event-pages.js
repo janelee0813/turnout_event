@@ -1711,6 +1711,15 @@ function turnoutInquiryFields(i) {
     return '<svg viewBox="35 1 500 280" aria-hidden="true" focusable="false" class="tg-illustration">'+defs+art+'</svg>';
   }
 
+  window.mountServiceOverview = section => {
+    section.querySelector('.service-art-program').innerHTML = illustration(0);
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) entry.target.toggleAttribute('data-art-visible', entry.isIntersecting);
+    });
+    section.querySelectorAll('.service-art').forEach(art => observer.observe(art));
+    return () => observer.disconnect();
+  };
+
   window.turnProgramGuide = () => {
     const titles = steps.map((step,i) => '<li><button type="button" data-guide-go="'+i+'" aria-label="'+(i+1)+'단계, '+step.name+'" aria-controls="tg-page-'+(i+1)+'"><span class="tg-nav-index">0'+(i+1)+'</span><span class="tg-nav-name">'+step.name+'</span><span class="tg-nav-short" aria-hidden="true">'+step.short+'</span><i aria-hidden="true">↗</i></button></li>').join('');
     const panels = steps.map((step,i) => '<article class="tg-page tg-page-'+(i+1)+'" data-guide-page="'+i+'" id="tg-page-'+(i+1)+'" aria-labelledby="tg-heading-'+(i+1)+'"><div class="tg-visual">'+illustration(i)+'</div><div class="tg-description"><p class="tg-step-label">0'+(i+1)+' / 04</p><h3 id="tg-heading-'+(i+1)+'">'+step.title+'</h3><p>'+step.description+'</p></div></article>').join('');

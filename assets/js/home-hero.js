@@ -18,66 +18,12 @@ window.epAssets={
 
 (function () {
   'use strict';
-  const sheets = {
-  "07": "assets/images/spin-07.webp",
-  "24": "assets/images/spin-24.webp",
-  "12": "assets/images/spin-12.webp"
-};
-  const spinSpeed = 3;
   const cueList = [
-    { number: '07', start: 1400, duration: 1500 / spinSpeed, direction: 1 },
-    { number: '24', start: 4000, duration: 1400 / spinSpeed, direction: -1 },
-    { number: '12', start: 6500, duration: 1550 / spinSpeed, direction: 1 }
+    { word: 'PLAY', start: 1400, duration: 500, direction: 1 },
+    { word: 'WIN', start: 4000, duration: 1400 / 3, direction: -1 },
+    { word: 'JOY', start: 6500, duration: 1550 / 3, direction: 1 }
   ];
-  const atlasImages = new Map();
   let instructionNumber = 0;
-  function atlasFor(number) {
-    if (!atlasImages.has(number)) {
-      const image = new Image();
-      image.src = sheets[number];
-      atlasImages.set(number, image);
-    }
-    return atlasImages.get(number);
-  }
-  function makeBall(el, cue) {
-    const image = el.querySelector('.th-' + cue.number + ' .th-ball-intro img');
-    if (!image) return null;
-    const body = document.createElement('span');
-    const canvas = document.createElement('canvas');
-    canvas.width = canvas.height = 192;
-    body.className = 'th-yaw-body';
-    canvas.className = 'th-yaw-canvas';
-    const context = canvas.getContext('2d');
-    if (!context) return null;
-    image.parentNode.insertBefore(body, image);
-    body.appendChild(image);
-    body.appendChild(canvas);
-    let atlas, last = -1;
-    function rest() {
-      if (last === -1) return;
-      body.removeAttribute('data-turn-spinning');
-      canvas.removeAttribute('data-turn-frame');
-      last = -1;
-    }
-    return {
-      ...cue,
-      prepare() { atlas = atlasFor(cue.number); },
-      paint(phase) {
-        if (!atlas || !atlas.complete || !atlas.naturalWidth) return;
-        // The plate carries the same print on opposite faces. Each sheet contains half a turn.
-        const smooth = phase * phase * (3 - 2 * phase);
-        const index = ((Math.round(smooth * 40) * cue.direction) % 40 + 40) % 40;
-        if (index === last) return;
-        context.clearRect(0, 0, 192, 192);
-        context.drawImage(atlas, (index % 8) * 192, Math.floor(index / 8) * 192, 192, 192, 0, 0, 192, 192);
-        last = index;
-        canvas.setAttribute('data-turn-frame', String(index));
-        body.setAttribute('data-turn-spinning', 'true');
-      },
-      rest,
-      remove() { body.parentNode.insertBefore(image, body); body.remove(); }
-    };
-  }
   window.mountTurnTactile = function (el) {
     const title = el?.querySelector('.th-name');
     if (!title || document.documentElement.hasAttribute('data-touch-layout')) return () => {};
@@ -88,7 +34,9 @@ window.epAssets={
       ink.appendChild(glyph);
       return { ink, glyph, weight: 0, hoverX: 0, hoverY: 0, x: 0, y: 0, vx: 0, vy: 0 };
     });
-    const balls = cueList.map(cue => makeBall(el, cue)).filter(Boolean);
+    const balls = cueList.map(cue => ({
+      ...cue, drum: el.querySelector('[data-ball-word="' + cue.word + '"] .th-word-drum')
+    }));
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     const previousTab = title.getAttribute('tabindex');
     const previousHelp = title.getAttribute('aria-describedby');
@@ -263,8 +211,15 @@ window.epAssets={
       let next = cycle - t + balls[0].start, active = false;
       for (const ball of balls) {
         const age = t - ball.start;
-        if (age >= 0 && age < ball.duration) { ball.paint(age / ball.duration); active = true; }
-        else { ball.rest(); if (age < 0) next = Math.min(next, -age); }
+        if (age >= 0 && age < ball.duration) {
+          const phase = age / ball.duration;
+          const angle = 180 * ball.direction * phase * phase * (3 - 2 * phase);
+          ball.drum.style.transform = 'rotateY(' + angle.toFixed(2) + 'deg)';
+          active = true;
+        } else {
+          ball.drum.style.removeProperty('transform');
+          if (age < 0) next = Math.min(next, -age);
+        }
       }
       if (active) yawFrame = requestAnimationFrame(yawTick);
       else yawTimer = setTimeout(() => { yawFrame = requestAnimationFrame(yawTick); }, Math.max(1, Math.ceil(next)));
@@ -277,13 +232,12 @@ window.epAssets={
         title.classList.add('th-tactile-ready');
         title.setAttribute('tabindex', previousTab ?? '0');
         title.setAttribute('aria-describedby', [previousHelp, help.id].filter(Boolean).join(' '));
-        balls.forEach(ball => ball.prepare());
         clockStart = performance.now(); yawTick(clockStart);
       } else {
         title.classList.remove('th-tactile-ready');
         restore('tabindex', previousTab); restore('aria-describedby', previousHelp);
         resetSpring(); cancelAnimationFrame(yawFrame); clearTimeout(yawTimer);
-        yawFrame = yawTimer = 0; balls.forEach(ball => ball.rest());
+        yawFrame = yawTimer = 0; balls.forEach(ball => ball.drum.style.removeProperty('transform'));
       }
     }
     on(window, 'turnmotionchange', sync);
@@ -306,21 +260,23 @@ window.epAssets={
         while (glyph.firstChild) ink.insertBefore(glyph.firstChild, glyph);
         glyph.remove();
       }
-      help.remove(); balls.forEach(ball => ball.remove());
+      help.remove();
     };
   };
 })();
 
 (function () {
   "use strict";
-  const art = {
-  "drawball-07": "assets/images/drawball-07.webp",
-  "drawball-12": "assets/images/drawball-12.webp",
-  "drawball-24": "assets/images/drawball-24.webp"
-};
   let releasePrevious = () => {};
   const nameLine = (name, row) => '<span class="th-line" style="--line-delay:'+row*65+'ms;--dir:'+(row ? -1:1)+'"><span class="th-line-inner">'+Array.from(name,(letter,i)=>'<span class="th-letter" style="--i:'+i+';--wave:'+([-.45,.7,.25,-.55][(i+row)%4])+'"><span class="th-ink">'+letter+'</span></span>').join('')+'</span></span>';
-  const ball = (num) => '<span class="th-item th-'+num+'" aria-hidden="true"><span class="th-ball-intro"><img draggable="false" alt="" src="'+art['drawball-'+num]+'"></span></span>';
+  function ball(slot, word) {
+    // Two identical prints meet at the same resting angle after each half-turn.
+    const print = [0, 180].map(side => Array.from(word, (letter, i) => {
+      const angle = side + (i - (word.length - 1) / 2) * 24;
+      return '<span class="th-ball-letter" style="--longitude:' + angle + 'deg">' + letter + '</span>';
+    }).join('')).join('');
+    return '<span class="th-item th-' + slot + '" data-ball-word="' + word + '" role="img" aria-label="' + word + '"><span class="th-ball-intro" aria-hidden="true"><span class="th-yaw-body"><span class="th-word-drum">' + print + '</span></span></span></span>';
+  }
   function wheel() {
     return '<div class="th-art" role="img" aria-label="여섯 가지 경품이 적힌 이벤트 프로그램 룰렛"><div class="th-wheel">'+window.turnPrizeWheel()+'</div></div>';
   }
@@ -367,7 +323,7 @@ window.epAssets={
     releasePrevious();
     element.classList.add('ep-hero');
     element.setAttribute('aria-label','TURN OUT 현장 이벤트 서비스');
-    element.innerHTML = '<div class="th-copy"><h1 class="th-name" aria-label="TURN OUT"><span aria-hidden="true">'+nameLine('TURN',0)+nameLine('OUT',1)+'</span></h1><p class="th-lead"><strong>행사가 편해지는 플랫폼, 턴아웃</strong><span>돌리는 순간 모두가 참여한다!</span></p><div class="th-actions"><a class="th-link" href="#program">이벤트 프로그램 보기 <b aria-hidden="true">↗</b></a><a class="th-link th-brochure" href="turn-out-services.pdf" type="application/pdf" download="TURN OUT 서비스 소개서.pdf" aria-label="서비스 소개서 다운로드">서비스 소개서</a></div></div>'+wheel()+ball('12')+ball('07')+ball('24');
+    element.innerHTML = '<div class="th-copy"><h1 class="th-name" aria-label="TURN OUT"><span aria-hidden="true">'+nameLine('TURN',0)+nameLine('OUT',1)+'</span></h1><p class="th-lead"><strong>행사가 편해지는 플랫폼, 턴아웃</strong><span>돌리는 순간 모두가 참여한다!</span></p><div class="th-actions"><a class="th-link" href="#program">이벤트 프로그램 보기 <b aria-hidden="true">↗</b></a><a class="th-link th-brochure" href="turn-out-services.pdf" type="application/pdf" download="TURN OUT 서비스 소개서.pdf" aria-label="서비스 소개서 다운로드">서비스 소개서</a></div></div>'+wheel()+ball('12','JOY')+ball('07','PLAY')+ball('24','WIN');
     const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
     const releaseWheel=mountWheelCycle(element,reduce);
     const releaseTactile=window.mountTurnTactile(element);
