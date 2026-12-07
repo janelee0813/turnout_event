@@ -19,6 +19,45 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 .menu-toggle{display:none}.page-progress{position:absolute;bottom:-1px;left:0;width:100%;height:2px;transform:scaleX(var(--page-ratio,0));transform-origin:left;background:var(--blue);pointer-events:none}
 .site-foot{display:flex;align-items:center;gap:22px;padding:28px var(--shell-pad);background:#fff;border-top:1px solid #cbd2de}.site-foot p{margin:0 0 0 auto;color:#525c71;font-size:12px}.site-foot button{font-size:13px;background:none;border:none;padding:8px 0}
 .section-name{font:700 11px/1 var(--mono);letter-spacing:.075em;margin:0}
+.home-services {
+  background:#f5f7fc;
+  border-top:1px solid #dbe1ec;
+}
+.home-services-inner {
+  display:grid;
+  grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);
+  align-items:start;
+  gap:clamp(24px,5vw,88px);
+  max-width:1760px;
+  margin:auto;
+  padding:clamp(48px,6vw,96px) var(--shell-pad);
+}
+.home-services h2 { margin:0;font-size:clamp(36px,4.6vw,76px);font-weight:820;letter-spacing:-.07em;line-height:1.08;text-wrap:balance; }
+.home-services ul { list-style:none;padding:0;margin:0;border-top:2px solid var(--ink); }
+.home-services li { border-bottom:1px solid #c7d0df; }
+.home-services a {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:clamp(12px,1.6vw,28px);
+  padding:clamp(12px,1.3vw,22px) 2px;
+}
+.home-services img {
+  width:clamp(56px,5.5vw,88px);
+  aspect-ratio:1;
+  object-fit:cover;
+  object-position:center 30%;
+  background:#e4eaf4;
+  border-radius:6px;
+}
+.home-services .service-ball { object-fit:contain;padding:8%;background:#e2e9ff; }
+.home-services strong { display:block;font-size:clamp(20px,2vw,31px);letter-spacing:-.045em;line-height:1.25; }
+.home-services small { display:block;margin-top:5px;font-size:clamp(14px,1.1vw,17px);line-height:1.5;color:#48556b; }
+.home-services .service-arrow { font-size:clamp(22px,2vw,30px);line-height:1;color:var(--blue); }
+.home-services a:is(:hover,:focus-visible) strong { color:var(--blue);text-decoration:underline;text-underline-offset:.16em; }
+@media(max-width:800px) {
+  .home-services-inner { grid-template-columns:1fr;gap:24px; }
+}
 .action-link,.g-link{display:inline-flex;gap:clamp(16px,2vw,30px);align-items:center;justify-content:space-between;font-size:14px;font-weight:720;line-height:1.1}.action-link{padding:15px 19px;border:1px solid currentColor;border-radius:3px}.action-link.light{color:#fff}.action-link.dark{color:#071026;background:#fff;border-color:#fff}.action-link span[aria-hidden]:not(.wipe-face),.g-link span{transition:transform .23s}.action-link:hover span[aria-hidden]:not(.wipe-face),.g-link:hover span{transform:translate(3px,-3px)}
 .journey{--read-hold:clamp(300px,60svh,640px);position:relative;background:#091127;color:#fff;height:calc(210svh + var(--read-hold));--j:0;--mid:0;--fin:0}
 .journey-pin{position:sticky;top:min(var(--bar),calc(100svh - var(--story-panel,calc(100svh - var(--bar)))));min-height:calc(100svh - var(--bar));overflow:clip}
@@ -215,6 +254,8 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 .ep-hero .th-letter{transform:translateY(calc(var(--sp) * var(--wave) * 22px));animation:th-wipe-in .89s cubic-bezier(.15,.80,.15,1) backwards;animation-delay:calc(var(--i) * 37ms + var(--line-delay))}
 .ep-hero .th-ink{animation:th-inkwave 5.9s ease-in-out infinite;animation-delay:calc(var(--i) * -200ms + var(--line-delay));font:inherit}
 .ep-hero .th-lead{margin:clamp(20px,3.8cqh,37px) 0 0;font-family:'Turn Korean',sans-serif;font-size:clamp(22px,2.2cqw,39px);font-weight:800;line-height:1.28;letter-spacing:-.055em;color:#18191d;word-break:keep-all;animation:th-detail-in .72s .16s both}
+.ep-hero .th-lead strong{display:block;font-weight:800}
+.ep-hero .th-lead span{display:block;margin-top:.34em;font-size:max(14px,.74em);font-weight:550;letter-spacing:-.035em;color:#45536a}
 .ep-hero .th-actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px;margin-top:clamp(18px,3.6cqh,34px)}
 .ep-hero .th-link{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;gap:17px;padding:13px 17px 13px 20px;background:#16171b;color:#fff;border:none;border-radius:999px;text-decoration:none;white-space:nowrap;font-family:'Turn Korean',sans-serif;font-weight:650;font-size:clamp(13px,1.12cqw,17px);line-height:1.4;animation:th-detail-in .72s .24s backwards;transition:background .2s ease,transform .2s ease}
 .ep-hero .th-link.th-brochure{background:#2145ed}
@@ -1491,6 +1532,28 @@ html:has(.sp-beta-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
 <footer class="site-foot"><a class="wordmark" href="#home" lang="en">TURN OUT</a><p>디자인 시안 · 샘플 인물 및 품목</p><a class="admin-access" href="#admin">테스트 관리자</a><button type="button" id="to-top">맨 위로 ↑</button></footer>
 <template id="home-layout">
 <section id="event-hero"></section>
+<section class="home-services" aria-labelledby="home-services-title">
+  <div class="home-services-inner">
+    <h2 id="home-services-title">서비스 한눈에 보기</h2>
+    <ul role="list">
+      <li><a href="#program">
+        <img class="service-ball" src="assets/images/drawball-07.webp" alt="" loading="lazy">
+        <span><strong>이벤트 프로그램</strong><small>휴대폰으로 설문에 참여하고 현장 모니터로 경품을 추첨해요.</small></span>
+        <span class="service-arrow" aria-hidden="true">↗</span>
+      </a></li>
+      <li><a href="#rental">
+        <img src="assets/images/rent1.webp" alt="" loading="lazy">
+        <span><strong>물품렌탈</strong><small>모니터부터 행사 가구까지, 필요한 품목과 수량을 골라 문의하세요.</small></span>
+        <span class="service-arrow" aria-hidden="true">↗</span>
+      </a></li>
+      <li><a href="#people">
+        <img src="assets/images/portrait1.webp" alt="" loading="lazy">
+        <span><strong>프로모터·행사 MC</strong><small>프로필을 보고 행사에 어울리는 프로모터와 진행자를 찾아보세요.</small></span>
+        <span class="service-arrow" aria-hidden="true">↗</span>
+      </a></li>
+    </ul>
+  </div>
+</section>
 <section class="journey" aria-labelledby="journey-title">
   <div class="journey-pin">
     <div class="j-head"><p class="section-name" lang="en">FIELD PROGRAM</p><span class="j-counter" aria-hidden="true"><b>01</b> / 03</span></div>

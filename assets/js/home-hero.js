@@ -367,7 +367,7 @@ window.epAssets={
     releasePrevious();
     element.classList.add('ep-hero');
     element.setAttribute('aria-label','TURN OUT 현장 이벤트 서비스');
-    element.innerHTML = '<div class="th-copy"><h1 class="th-name" aria-label="TURN OUT"><span aria-hidden="true">'+nameLine('TURN',0)+nameLine('OUT',1)+'</span></h1><p class="th-lead">돌리는 순간, 모두가 참여한다</p><div class="th-actions"><a class="th-link" href="#program">이벤트 프로그램 보기 <b aria-hidden="true">↗</b></a><a class="th-link th-brochure" href="turn-out-services.pdf" type="application/pdf" download="TURN OUT 서비스 소개서.pdf" aria-label="서비스 소개서 다운로드">서비스 소개서</a></div></div>'+wheel()+ball('12')+ball('07')+ball('24');
+    element.innerHTML = '<div class="th-copy"><h1 class="th-name" aria-label="TURN OUT"><span aria-hidden="true">'+nameLine('TURN',0)+nameLine('OUT',1)+'</span></h1><p class="th-lead"><strong>행사가 편해지는 플랫폼, 턴아웃</strong><span>돌리는 순간 모두가 참여한다!</span></p><div class="th-actions"><a class="th-link" href="#program">이벤트 프로그램 보기 <b aria-hidden="true">↗</b></a><a class="th-link th-brochure" href="turn-out-services.pdf" type="application/pdf" download="TURN OUT 서비스 소개서.pdf" aria-label="서비스 소개서 다운로드">서비스 소개서</a></div></div>'+wheel()+ball('12')+ball('07')+ball('24');
     const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
     const releaseWheel=mountWheelCycle(element,reduce);
     const releaseTactile=window.mountTurnTactile(element);
