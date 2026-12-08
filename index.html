@@ -17,7 +17,7 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 #site-nav .nav-agency{background:var(--ink);color:#fff;border-radius:4px;padding:12px 15px;display:inline-flex;align-items:center;justify-content:center;gap:14px}#site-nav .nav-agency[aria-current]{background:var(--blue)}
 .motion-toggle,.menu-toggle{background:transparent;border:0}.motion-toggle{width:31px;height:31px;display:grid;place-items:center;border:1px solid #aeb6c6;border-radius:50%;font:700 13px var(--mono);flex-shrink:0}
 .menu-toggle{display:none}.page-progress{position:absolute;bottom:-1px;left:0;width:100%;height:2px;transform:scaleX(var(--page-ratio,0));transform-origin:left;background:var(--blue);pointer-events:none}
-.site-foot{display:flex;align-items:center;gap:22px;padding:28px var(--shell-pad);background:#fff;border-top:1px solid #cbd2de}.site-foot button{font-size:13px;background:none;border:none;padding:8px 0}
+.site-foot{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:22px;padding:28px var(--shell-pad);background:#fff;border-top:1px solid #cbd2de}.site-foot button{font-size:13px;background:none;border:none;padding:8px 0}
 .section-name{font:700 11px/1 var(--mono);letter-spacing:.075em;margin:0}
 .home-services { background:#f5f7fc;border-top:1px solid #dbe1ec; }
 .home-services-inner { max-width:1760px;margin:auto;padding:clamp(45px,6vw,96px) var(--shell-pad); }
@@ -215,7 +215,7 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 .contact-pin:has(a:focus-visible) .contact-fill .action-link{outline:3px solid #6685ff;outline-offset:4px}
 @media(min-width:1700px){#site-nav a{font-size:15px}}
 @media(max-width:850px){:root{--bar:56px}.menu-toggle{display:flex;align-items:center;gap:8px;margin-left:auto;padding:9px 0;font-size:13px;font-weight:700}.burger{width:15px;height:9px;border-top:2px solid;border-bottom:2px solid}#site-nav{display:none;position:absolute;top:calc(var(--bar) - 1px);left:0;right:0;background:#fff;margin:0;padding:12px var(--shell-pad) 23px;border-bottom:1px solid #b7c4d6;box-shadow:0 14px 24px #12254215}#site-nav.is-open{display:flex;align-items:stretch;flex-direction:column;gap:4px}#site-nav a{font-size:15px;padding:12px}#site-nav .nav-agency{align-self:flex-start}.site-bar{gap:14px}}
-@media(max-width:650px){.contact-arrow{font-size:25vw;right:3%;top:45%}.site-foot{gap:10px;flex-wrap:wrap;font-size:10px}.site-foot button{font-size:11px}}
+@media(max-width:650px){.contact-arrow{font-size:25vw;right:3%;top:45%}.site-foot{gap:10px;font-size:10px}.site-foot button{font-size:11px}}
 .motion-off .page-progress{display:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
 @media print{.site-bar,.site-foot,.action-link,.g-actions{display:none}.hp-agency{break-inside:avoid}}
@@ -226,10 +226,14 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 .motion-off .hp-agency::after{display:none}
 .motion-off .contact-pin{position:relative;top:auto;min-height:min(75svh,680px)}.motion-off .contact-fill{clip-path:none}
 @media print{.contact-pin{position:static;min-height:0}.contact-fill,.hp-agency::after{display:none}}
-.site-foot .maker-credit{display:flex;align-items:center;gap:clamp(12px,1.5vw,22px);padding-left:clamp(12px,1.5vw,22px);border-left:1px solid #d3d9e3}
+.site-foot .wordmark{justify-self:start}
+.site-foot .maker-credit,.site-foot .foot-actions{display:flex;align-items:center;gap:clamp(12px,1.5vw,22px)}
+.site-foot .maker-credit{justify-content:center;text-align:center}
+.site-foot .foot-actions{justify-self:end}
 .site-foot .maker-credit img{display:block;width:clamp(76px,7.5vw,108px);height:auto}
 .site-foot .maker-credit small{display:block;color:#596579;font-size:11px;line-height:1.5}
-@media(max-width:800px){.site-foot{flex-wrap:wrap}.site-foot .maker-credit{order:1;width:100%;padding:12px 0 0;border-left:0;border-top:1px solid #d3d9e3}}
+@media(max-width:800px){.site-foot{grid-template-columns:1fr auto}.site-foot .maker-credit{grid-column:1/-1;grid-row:2;padding-top:12px;border-top:1px solid #d3d9e3}}
+@media(max-width:440px){.site-foot .maker-credit{flex-direction:column;gap:5px}}
 .site-foot .admin-access{margin-left:auto;color:inherit;white-space:nowrap;text-underline-offset:4px;font-size:13px}
 .site-foot .admin-access:hover,.site-foot .admin-access:focus-visible{text-decoration:underline}
 
@@ -1670,7 +1674,7 @@ html:has(.sp-beta-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
   <div class="maker-credit"><img src="assets/images/makerz-logo.png" alt="마커즈" width="1672" height="279">
     <small lang="en">Copyright © 2026 MAKREZ. All rights reserved.</small>
   </div>
-  <a class="admin-access" href="#admin" lang="en">ADMIN</a><button type="button" id="to-top">맨 위로 ↑</button>
+  <div class="foot-actions"><a class="admin-access" href="#admin" lang="en">ADMIN</a><button type="button" id="to-top">맨 위로 ↑</button></div>
 </footer>
 <template id="home-layout">
 <section id="event-hero"></section>
