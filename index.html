@@ -284,10 +284,9 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 .ep-hero .th-lead strong{display:block;font-weight:800}
 .ep-hero .th-lead span{display:block;margin-top:.34em;font-size:max(14px,.74em);font-weight:550;letter-spacing:-.035em;color:#45536a}
 .ep-hero .th-actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px;margin-top:clamp(18px,3.6cqh,34px)}
-.ep-hero .th-link{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;gap:17px;padding:13px 17px 13px 20px;background:#16171b;color:#fff;border:none;border-radius:999px;text-decoration:none;white-space:nowrap;font-family:'Turn Korean',sans-serif;font-weight:650;font-size:clamp(13px,1.12cqw,17px);line-height:1.4;animation:th-detail-in .72s .24s backwards;transition:background .2s ease,transform .2s ease}
+.ep-hero .th-link{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;gap:17px;padding:13px 17px 13px 20px;background:#16171b;color:#fff;border:none;border-radius:999px;text-decoration:none;white-space:nowrap;font-family:'Turn Korean',sans-serif;font-weight:650;font-size:clamp(13px,1.12cqw,17px);line-height:1.4;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;transition:background .2s ease}
 .ep-hero .th-link.th-brochure{background:#2145ed}
 .ep-hero .th-link b{font-family:'Turn Mono',monospace;font-weight:700;color:inherit}
-.ep-hero .th-link:hover,.ep-hero .th-link:focus-visible{transform:translateY(-2px)}
 .ep-hero .th-art{--leave:var(--sp);position:absolute;left:72.8%;top:49.5%;width:min(44cqw,76cqh);aspect-ratio:1;z-index:2;pointer-events:none;transform:translate3d(calc(-50% + var(--px)*.27),calc(-50% + var(--py)*.29 + var(--scrollpx)*-.075),0)}
 .ep-hero .th-wheel{position:absolute;inset:0;animation:th-wheel-in .65s cubic-bezier(.14,.76,.23,1) both}
 .ep-hero .th-wheel .sp-wheel-wrap{width:100%;height:100%;margin:0;font-family:var(--type)}
@@ -327,13 +326,12 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 
 @media(min-width:761px){
   .ep-hero .th-lead{transform:translateY(calc(var(--scrollpx)*-.065))}
-  .ep-hero .th-link{transform:translateY(calc(var(--scrollpx)*-.095))}
 }
 @media(max-width:760px){
   .ep-hero .th-name>span{display:flex;align-items:baseline;gap:.15em}
   .ep-hero .th-line+.th-line{margin:0}
 }
-.motion-off .ep-hero .th-lead,.motion-off .ep-hero .th-link{transform:none}
+.motion-off .ep-hero .th-lead{transform:none}
 
 .ep-hero .th-name.th-tactile-ready {
   pointer-events: auto;
@@ -788,6 +786,52 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
   }
 }
 
+/* The program page previews the same actions that visitors can explore below. */
+.sp-program .sp-wheel-stage {
+  border-radius:14px;background:radial-gradient(ellipse at 24% 18%,#426afe 0%,#204bd5 51%,#102a85 100%);
+  color:white;
+}
+.sp-program .sp-wheel-stage::before,.sp-program .sp-wheel-stage::after { border-color:#d0deff50; }
+.sp-program .sp-stage-top > span { font:650 clamp(11px,.95vw,15px)/1.3 var(--type);letter-spacing:-.01em; }
+.sp-program .sp-stage-foot { justify-content:flex-end;color:#f5f8ff; }
+.sp-program .sp-live-dot { background:#b8ccff; }
+.sp-program .sp-hero-ticket {
+  position:absolute;left:5%;bottom:9%;z-index:3;display:grid;gap:.18em;
+  min-width:7.4em;padding:.5em 1.45em .5em .75em;transform:rotate(-8deg);
+  border-radius:.26em;border:1px solid #101c36;background:#edf3ff;color:#101c36;
+  box-shadow:.15em .22em 0 #0c1d5670;font-size:clamp(18px,2.05vw,32px);pointer-events:none;
+}
+.sp-hero-ticket::after { content:"";position:absolute;inset:7% .85em 7% auto;border-left:1px dashed #788ba9; }
+.sp-hero-ticket small { font-size:.52em;font-weight:680; }
+.sp-hero-ticket b { font:700 1em/1.08 var(--mono);letter-spacing:-.06em; }
+.sp-program .sp-draw-title h2 { font-size:clamp(24px,2.65vw,47px);letter-spacing:-.065em; }
+.sp-program .sp-draw-title .sp-lead { max-width:29em;font-size:clamp(14px,1.12vw,19px); }
+.sp-program .sp-quick-fare { display:inline-flex;align-items:baseline;gap:.45em;min-height:44px;padding:8px 0;color:#173aba; }
+.sp-program .sp-quick-fare strong { font-size:1.35em;letter-spacing:-.055em; }
+.sp-program .sp-flow { padding:clamp(30px,4.2vw,72px) var(--sp-pad);background:#f5f7fc; }
+.sp-program .sp-flow h2 { margin:0 0 clamp(18px,2.2vw,36px);font-size:clamp(29px,3.2vw,57px);letter-spacing:-.065em; }
+.sp-flow-list { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.45vw,24px);list-style:none;padding:0; }
+.sp-flow-list li { min-width:0;display:flex; }
+.sp-program .sp-flow-card {
+  width:100%;display:flex;flex-direction:column;justify-content:space-between;gap:12px;
+  padding:clamp(16px,1.8vw,32px);text-align:left;border:0;border-radius:12px;
+  background:#e6efff;color:#101c36;
+}
+.sp-program .sp-flow-draw { background:#244edb;color:white; }
+.sp-program .sp-flow-records { background:#0b1b46;color:white; }
+.sp-flow-art { display:block;width:100%;margin:auto; }
+.sp-flow-art .tg-illustration { width:100%;height:clamp(125px,13vw,240px);max-height:none; }
+.sp-flow-card .service-caption { width:100%;border-color:currentColor;border-color:color-mix(in srgb,currentColor 35%,transparent); }
+.sp-flow-card:is(:hover,:focus-visible) .service-arrow { background:#101c36;color:white; }
+.sp-flow-draw:is(:hover,:focus-visible) .service-arrow,.sp-flow-records:is(:hover,:focus-visible) .service-arrow { background:white;color:#1939a7; }
+@media(max-width:679px) {
+  .sp-program .sp-flow-list {
+    grid-template-columns:repeat(3,84%);overflow-x:auto;scroll-snap-type:x mandatory;
+    margin-inline:calc(-1 * var(--sp-pad));padding:5px var(--sp-pad) 12px;
+    scroll-padding-inline:var(--sp-pad);scrollbar-width:thin;scrollbar-color:#aab9d2 transparent;
+  }
+  .sp-flow-list li { scroll-snap-align:start; }
+}
 /* The static document is the baseline. When all four plates fit, the
    enhanced desktop layout holds one composition while the page scrolls. */
 .subpage .tg-guide {
@@ -881,7 +925,7 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 /* Loop only the illustrated action on visible slides. The reader controls the step. */
 .tg-scan-beam { opacity:0; }
 @media screen and (prefers-reduced-motion:no-preference) {
-  html:not(.motion-off) :is(.tg-page[data-art-visible]:not([aria-hidden="true"]), .service-art-program[data-art-visible]) {
+  html:not(.motion-off) :is(.tg-page[data-art-visible]:not([aria-hidden="true"]), .service-art-program[data-art-visible], .sp-flow-art[data-art-visible]) {
     .tg-scan-beam { animation:tg-scan 3.4s ease-in-out infinite; }
     .tg-scan-corners { transform-box:fill-box; transform-origin:center; animation:tg-lock 3.4s ease-in-out infinite; }
     .tg-ticket { animation:tg-issue 4.8s ease-in-out infinite; }

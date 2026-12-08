@@ -1720,10 +1720,25 @@ function turnoutInquiryFields(i) {
     return () => observer.disconnect();
   };
 
+  function programOverview() {
+    const cards = [
+      { art:1, style:'survey', title:'QR로 참여', text:'휴대폰으로 설문을 마치면 나만의 응모권이 생겨요.', action:'data-sp-jump="sp-guide"', label:'QR 설문 참여 방법 보기' },
+      { art:2, style:'draw', title:'룰렛으로 추첨', text:'응모권 한 장으로 한 번. 직접 룰렛을 돌려 보세요.', action:'data-sp-demo aria-haspopup="dialog"', label:'룰렛 추첨 체험하기' },
+      { art:3, style:'records', title:'당첨 기록 확인', text:'누가 어떤 경품을 받았는지 기록 예시를 살펴보세요.', action:'data-sp-jump="sp-records"', label:'참여자별 당첨 기록 확인' }
+    ];
+    return `<section class="sp-flow" aria-labelledby="sp-flow-title">
+      <h2 id="sp-flow-title">참여부터 당첨 기록까지.</h2>
+      <ol role="list" class="sp-flow-list">${cards.map(card => `<li><button type="button" class="sp-flow-card sp-flow-${card.style}" ${card.action} aria-label="${card.label}">
+        <span class="sp-flow-art" aria-hidden="true">${illustration(card.art)}</span>
+        <span class="service-caption"><strong>${card.title}</strong><span class="service-arrow" aria-hidden="true">↗</span><small>${card.text}</small></span>
+      </button></li>`).join('')}</ol>
+    </section>`;
+  }
+
   window.turnProgramGuide = () => {
     const titles = steps.map((step,i) => '<li><button type="button" data-guide-go="'+i+'" aria-label="'+(i+1)+'단계, '+step.name+'" aria-controls="tg-page-'+(i+1)+'"><span class="tg-nav-index">0'+(i+1)+'</span><span class="tg-nav-name">'+step.name+'</span><span class="tg-nav-short" aria-hidden="true">'+step.short+'</span><i aria-hidden="true">↗</i></button></li>').join('');
     const panels = steps.map((step,i) => '<article class="tg-page tg-page-'+(i+1)+'" data-guide-page="'+i+'" id="tg-page-'+(i+1)+'" aria-labelledby="tg-heading-'+(i+1)+'"><div class="tg-visual">'+illustration(i)+'</div><div class="tg-description"><p class="tg-step-label">0'+(i+1)+' / 04</p><h3 id="tg-heading-'+(i+1)+'">'+step.title+'</h3><p>'+step.description+'</p></div></article>').join('');
-    return '<section class="tg-guide" data-turn-guide aria-labelledby="tg-title"><div class="tg-layout"><div class="tg-intro"><p class="sp-label">현장 이용 방법</p><h2 id="tg-title">참여는 휴대폰에서,<br> 추첨은 현장 화면에서.</h2><nav aria-label="현장 이용 단계" class="tg-nav"><ol>'+titles+'</ol></nav></div><div class="tg-pages">'+panels+'</div></div></section>';
+    return programOverview() + '<section class="tg-guide" id="sp-guide" tabindex="-1" data-turn-guide aria-labelledby="tg-title"><div class="tg-layout"><div class="tg-intro"><p class="sp-label">현장 이용 방법</p><h2 id="tg-title">참여는 휴대폰에서,<br> 추첨은 현장 화면에서.</h2><nav aria-label="현장 이용 단계" class="tg-nav"><ol>'+titles+'</ol></nav></div><div class="tg-pages">'+panels+'</div></div></section>';
   };
 
   window.mountProgramGuide = (root=document) => {
@@ -1805,6 +1820,7 @@ function turnoutInquiryFields(i) {
       }
     });
     pages.forEach(page => artObserver.observe(page));
+    root.querySelectorAll('.sp-flow-art').forEach(art => artObserver.observe(art));
     guide.setAttribute('data-guide-ready','');
     guide.addEventListener('click',jump);
     window.addEventListener('scroll',schedule,{passive:true});
@@ -2110,23 +2126,24 @@ function turnoutInquiryFields(i) {
         <h1 class="sp-type sp-draw-head" data-sp-wave-title aria-label="Lucky Draw">
           <span>Lucky</span><span>Draw<i>.</i></span>
         </h1>
-        <h2>행사장 모니터가 룰렛이 됩니다.</h2>
-        <p class="sp-lead">사용 중인 모니터에 웹 룰렛을 띄우세요. 전용 추첨 장비 없이 설문부터 경품 추첨까지 직접 진행합니다.</p>
-        <div class="sp-actions"><button class="sp-pill" type="button" data-sp-demo aria-haspopup="dialog">룰렛 돌려보기 ${direction}</button><button class="sp-text-btn" data-sp-jump="sp-price">대여 요금 ↓</button></div>
+        <h2>지금 쓰는 모니터로,<br>현장 경품 추첨을.</h2>
+        <p class="sp-lead">행사장 모니터에서 웹 룰렛을 여세요. 참가자는 휴대폰으로 QR 설문에 응답하고, 발급받은 응모권으로 경품을 추첨합니다.</p>
+        <div class="sp-actions"><button class="sp-pill" type="button" data-sp-demo aria-haspopup="dialog">룰렛 돌려보기 ${direction}</button><button class="sp-text-btn sp-quick-fare" type="button" data-sp-jump="sp-price"><span>예시 대여료</span> <strong>49,000원</strong> ↓</button></div>
       </div>
       <div class="sp-wheel-stage" data-sp-wheel-mode="preview">
-        <div class="sp-stage-top"><span>TURN OUT / ROULETTE</span></div>
+        <div class="sp-stage-top"><span>현장 모니터 미리보기</span></div>
         ${turnPrizeWheel()}
+        <span class="sp-hero-ticket" aria-hidden="true"><small>응모권 번호</small><b>TO-027</b></span>
         <div class="sp-stage-foot"><span class="sp-live-dot"></span><span>샘플 룰렛</span></div>
       </div>
     </header>
     ${window.turnProgramGuide()}
-    <section class="sp-band sp-data" data-sp-stage>
-      <div class="sp-section-heading"><p class="sp-label">행사 데이터</p><h2>누가 어떤 경품을<br>받았는지, 한눈에.</h2><p>참여자 정보, 설문 응답과 당첨 경품을 한 건으로 저장합니다. 행사 후 참여 기록을 내려받아 경품 발송과 결과 정리에 활용하세요.</p></div>
+    <section class="sp-band sp-data" id="sp-records" tabindex="-1" data-sp-stage aria-labelledby="sp-records-heading">
+      <div class="sp-section-heading"><p class="sp-label">행사 데이터</p><h2 id="sp-records-heading">누가 어떤 경품을<br>받았는지, 한눈에.</h2><p>참여자 정보, 설문 응답과 당첨 경품을 한 건으로 저장합니다. 행사 후 참여 기록을 내려받아 경품 발송과 결과 정리에 활용하세요.</p></div>
       <div class="sp-ledger"><div class="sp-ledger-h"><h3 id="sp-ledger-title">참여 기록</h3><span>샘플 데이터</span></div><table aria-labelledby="sp-ledger-title"><thead><tr><th scope="col">참여자</th><th scope="col">설문 응답</th><th scope="col">당첨 경품</th></tr></thead><tbody data-sp-records></tbody></table><p>룰렛을 돌려보면 체험 결과가 이 표에 추가돼요.</p></div>
     </section>
-    <section class="sp-price" id="sp-price" data-sp-stage><div><p class="sp-label">프로그램 대여 요금</p><h2>설문 연동 룰렛</h2><p>설문 구성 · 룰렛 세팅 · 응모권 발급<br>참여 결과 관리 및 DB 다운로드</p></div>
-      <div><div class="sp-fare-ticket"><strong>49,000<span>원</span></strong><small>기존 사이트 기준 예시 요금 · 최종 대여 조건은 상담 시 안내</small></div><a class="sp-pill sp-invert" href="#agency" data-sp-request="이벤트 프로그램">프로그램 대여 문의 ${arrow}</a></div>
+    <section class="sp-price" id="sp-price" tabindex="-1" data-sp-stage aria-labelledby="sp-price-heading"><div><p class="sp-label">프로그램 대여 요금</p><h2 id="sp-price-heading">설문 연동 룰렛</h2><p>QR 설문 구성 · 응모권 발급 · 룰렛 설정<br>참여자별 당첨 기록 확인 및 다운로드</p></div>
+      <div><div class="sp-fare-ticket"><strong>49,000<span>원</span></strong><small>예시 요금이며, 최종 대여 조건은 상담 시 안내합니다.</small></div><a class="sp-pill sp-invert" href="#agency" data-sp-request="이벤트 프로그램">프로그램 대여 문의 ${arrow}</a></div>
     </section>`
   );
   const filterBar = list => list.map((f,i)=>`<button data-sp-filter="${f}" aria-pressed="${i===0}">${f}</button>`).join('');
@@ -2290,19 +2307,18 @@ function turnoutInquiryFields(i) {
       const query=window.location.hash.split('?')[1];
       return query ? new URLSearchParams(query).get('preview') : null;
     }
-    async function openDemo(){
+    async function openDemo(trigger = page.querySelector('[data-sp-demo]')){
       const id=previewId();
       if(!id) {startDemo(window.TurnoutStore.demoPrizes);return;}
       if(openingPreview)return;
       openingPreview=true;
-      const trigger=page.querySelector('[data-sp-demo]');
-      trigger.disabled=true;
+      trigger.setAttribute('aria-busy','true');
       try {
         const event=await window.TurnoutStore.getEvent(id);
         if(page.isConnected)startDemo(event.prizes);
       }catch(error){
         if(page.isConnected) showDialog(page,'<h2 id="sp-dlg-title">행사 룰렛 미리보기</h2><p>'+escapeText(error.message)+'</p><button class="sp-pill" data-sp-close>닫기</button>');
-      }finally{openingPreview=false;trigger.disabled=false;}
+      }finally{openingPreview=false;trigger.removeAttribute('aria-busy');}
     }
     if(key==='program') {
       renderRecords(page);
@@ -2344,7 +2360,7 @@ function turnoutInquiryFields(i) {
       if(!b) return;
       if(b.hasAttribute('data-sp-close')){dlg.close();return;}
       if(b.hasAttribute('data-sp-demo')){
-        openDemo();
+        openDemo(b);
         return;
       }
       if(b.hasAttribute('data-sp-inquiry-send') && inquiryDraft){
@@ -2361,7 +2377,12 @@ function turnoutInquiryFields(i) {
         }).catch(error=>{if(b.isConnected){note.textContent=error.message;b.disabled=false;}});
         return;
       }
-      if(b.hasAttribute('data-sp-jump')){page.querySelector('#'+b.dataset.spJump)?.scrollIntoView({block:'start'});return;}
+      if(b.hasAttribute('data-sp-jump')){
+        const target=page.querySelector('#'+b.dataset.spJump);
+        target?.scrollIntoView({block:'start'});
+        if(target?.hasAttribute('tabindex')) target.focus({preventScroll:true});
+        return;
+      }
       if(b.hasAttribute('data-sp-request')){requestContext=b.dataset.spRequest; if(dlg.open)dlg.close(); return;}
       if(b.hasAttribute('data-sp-filter')){
         currentFilter=b.dataset.spFilter;
