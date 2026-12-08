@@ -2215,7 +2215,11 @@ function turnoutInquiryFields(i) {
     if(key==='people'){
       const profiles = Array.from(people.entries()).filter(([, person]) => filter==='전체' || person.job===filter);
       page.querySelector('[data-sp-people-count]').textContent=profiles.length+'명 · 가상 프로필 · AI 이미지';
-      page.querySelector('[data-sp-people]').innerHTML=profiles.map(([i,p])=>'<button class="sp-person" data-sp-profile="'+i+'"><div class="sp-portrait"><img draggable="false" alt="'+p.name+' 샘플 프로필" src="'+window.epAssets[p.asset]+'"><span>'+arrow+'</span></div><div class="sp-person-name"><h2>'+p.name+'</h2><b>'+p.job+'</b></div><p>'+p.tags.join(' · ')+'</p></button>').join('');
+      page.querySelector('[data-sp-people]').innerHTML = profiles.map(([i,p]) => `
+        <button class="sp-person" data-sp-profile="${i}" ${p.featured ? 'data-featured' : ''}>
+          <div class="sp-portrait"><img draggable="false" alt="${p.name} 샘플 프로필" src="${window.turnoutProfiles.studioSrc(p)}"><span>${arrow}</span></div>
+          <div class="sp-person-name"><h2>${p.name}</h2><b>${p.job}</b></div><p>${p.tags.join(' · ')}</p>
+        </button>`).join('');
     }else{
       const products = Array.from(equipment.entries()).filter(([, item]) => filter==='전체' || item.group===filter);
       page.querySelector('[data-sp-rental-count]').textContent = products.length+'개 품목 · 샘플 카탈로그';

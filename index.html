@@ -649,6 +649,9 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
  .subpage .sp-directory-top{align-items:flex-start;flex-direction:column;gap:9px;padding:11px 0 15px}
  .subpage .sp-filters{gap:4px}.subpage .sp-filters button{font-size:11px;padding:7px 9px}
  .subpage .sp-people-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
+ .sp-people [data-sp-people]{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .sp-people .sp-person{grid-column:span 3}
+ .sp-people .sp-person[data-featured]{grid-column:span 2}
  .subpage .sp-person-name{flex-wrap:wrap;gap:4px;padding:9px 0 7px}
  .subpage .sp-person-name b{font-size:10px}.subpage .sp-person-name h2{font-size:22px}.subpage :is(.sp-person,.sp-product)>p{font-size:11px}
  .subpage .sp-portrait>span{width:28px;height:28px;font-size:16px}
