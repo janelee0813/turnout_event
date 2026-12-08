@@ -482,8 +482,10 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 .subpage .sp-portrait{position:relative;aspect-ratio:4/5;overflow:hidden;background:#e9edf4}
 .subpage .sp-portrait img{width:100%;height:100%;object-fit:cover;object-position:center 26%;transition:transform .45s cubic-bezier(.25,.8,.25,1)}
 .subpage .sp-portrait>span{position:absolute;bottom:12px;right:12px;display:grid;place-items:center;width:34px;height:34px;background:white;color:var(--sp-ink);border-radius:50%;font-size:20px;transition:transform .3s}
+.sp-people .sp-person .sp-portrait { user-select:none;-webkit-user-select:none; }
 @media screen and (prefers-reduced-motion:no-preference) {
-  html:not(.motion-off) .sp-people .sp-person img { transition:opacity .4s ease-out; }
+  html:not(.motion-off) .sp-people .sp-person img { transition:opacity .4s ease-out,transform .2s ease-out; }
+  html:not(.motion-off) .sp-people .sp-person[data-portrait-zoom] img { transform:scale(1.045); }
   html:not(.motion-off) .sp-people .sp-person:not(:focus-visible) img[data-fade-pending] { opacity:.45;transition:none; }
 }
 .subpage .sp-person-name{border-bottom:1px solid var(--sp-hair);display:flex;align-items:center;justify-content:space-between;gap:6px;padding:15px 0 10px}

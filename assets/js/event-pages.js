@@ -2215,7 +2215,7 @@ function turnoutInquiryFields(i) {
     if(key==='people'){
       const profiles = Array.from(people.entries()).filter(([, person]) => filter==='전체' || person.job===filter);
       page.querySelector('[data-sp-people-count]').textContent=profiles.length+'명 · 가상 프로필 · AI 이미지';
-      page.querySelector('[data-sp-people]').innerHTML=profiles.map(([i,p])=>'<button class="sp-person" data-sp-profile="'+i+'"><div class="sp-portrait"><img alt="'+p.name+' 샘플 프로필" src="'+window.epAssets[p.asset]+'"><span>'+arrow+'</span></div><div class="sp-person-name"><h2>'+p.name+'</h2><b>'+p.job+'</b></div><p>'+p.tags.join(' · ')+'</p></button>').join('');
+      page.querySelector('[data-sp-people]').innerHTML=profiles.map(([i,p])=>'<button class="sp-person" data-sp-profile="'+i+'"><div class="sp-portrait"><img draggable="false" alt="'+p.name+' 샘플 프로필" src="'+window.epAssets[p.asset]+'"><span>'+arrow+'</span></div><div class="sp-person-name"><h2>'+p.name+'</h2><b>'+p.job+'</b></div><p>'+p.tags.join(' · ')+'</p></button>').join('');
     }else{
       const products = Array.from(equipment.entries()).filter(([, item]) => filter==='전체' || item.group===filter);
       page.querySelector('[data-sp-rental-count]').textContent = products.length+'개 품목 · 샘플 카탈로그';
@@ -2440,6 +2440,53 @@ function turnoutInquiryFields(i) {
     });
   };
 
+  function mountPortraitDrag(grid) {
+    const listeners = new AbortController();
+    const options = { signal: listeners.signal };
+    let press = null;
+    let draggedCard = null;
+
+    function release() {
+      if (!press) return;
+      const { card, id } = press;
+      press = null;
+      card.removeAttribute('data-portrait-zoom');
+      if (card.hasPointerCapture(id)) card.releasePointerCapture(id);
+    }
+
+    grid.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || event.button !== 0) return;
+      draggedCard = null;
+      const card = event.target.closest('.sp-portrait')?.closest('[data-sp-profile]');
+      if (!card || event.pointerType !== 'mouse') return;
+      press = { card, id: event.pointerId, x: event.clientX, y: event.clientY };
+      card.setPointerCapture(event.pointerId);
+    }, options);
+    grid.addEventListener('pointermove', event => {
+      if (!press || event.pointerId !== press.id || draggedCard) return;
+      if (Math.hypot(event.clientX - press.x, event.clientY - press.y) < 5) return;
+      draggedCard = press.card;
+      draggedCard.setAttribute('data-portrait-zoom', '');
+    }, options);
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+      grid.addEventListener(type, event => {
+        if (event.pointerId === press?.id) release();
+      }, options);
+    }
+    window.addEventListener('blur', release, options);
+    grid.addEventListener('click', event => {
+      // A completed drag can also dispatch a card click. Keyboard activation has detail zero.
+      if (event.detail && draggedCard?.contains(event.target)) {
+        event.stopPropagation();
+        draggedCard = null;
+      }
+    }, options);
+    return () => {
+      release();
+      listeners.abort();
+    };
+  }
+
   window.bindEpMotion = (root = document) => {
     const page = root.matches?.('.subpage') ? root : root.querySelector('.subpage');
     if (!page) return () => {};
@@ -2449,6 +2496,7 @@ function turnoutInquiryFields(i) {
     const wheelStage = isProgram ? page.querySelector('.sp-wheel-stage') : null;
     const rentalGrid = page.querySelector('[data-sp-rentals]');
     const portraits = page.querySelector('[data-sp-people]');
+    const releasePortraitDrag = portraits && mountPortraitDrag(portraits);
     const siteBar = document.querySelector('.site-bar');
     const ticket = page.querySelector('.sp-fare-ticket');
     const fareObserver = ticket && new IntersectionObserver(([entry]) => {
@@ -2516,6 +2564,7 @@ function turnoutInquiryFields(i) {
       if (isProgram) window.disposeProgramDemo(page);
       fareObserver?.disconnect();
       reveal?.disconnect();
+      releasePortraitDrag?.();
       releaseGuide?.();
       releaseWheel?.();
       releaseTitle?.();
