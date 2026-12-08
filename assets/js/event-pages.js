@@ -2533,12 +2533,18 @@ function turnoutInquiryFields(i) {
     const schedule = () => { if (!raf) raf = window.requestAnimationFrame(update); };
     const reveal = portraits && 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
       for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
+        if (!entry.isIntersecting || entry.intersectionRatio < .16) continue;
         const img = entry.target;
         reveal.unobserve(img);
-        img.decode().catch(() => {}).then(() => img.removeAttribute('data-fade-pending'));
+        img.decode().catch(() => {}).then(() => {
+          img.removeAttribute('data-fade-pending');
+          if (!media.matches && !document.documentElement.classList.contains('motion-off')) {
+            img.setAttribute('data-fade-in', '');
+            img.addEventListener('animationend', () => img.removeAttribute('data-fade-in'), {once:true});
+          }
+        });
       }
-    }) : null;
+    }, {threshold:.16}) : null;
     const watchPortraits = () => {
       reveal.disconnect();
       for (const img of portraits.querySelectorAll('.sp-portrait img')) {

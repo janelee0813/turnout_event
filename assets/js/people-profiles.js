@@ -171,6 +171,82 @@
       look: "한국어 응대 · 활동하기 편한 복장 또는 제공 유니폼",
       work: [["가족 체험 행사","체험 회차를 배정하고 보호자에게 대기 순서와 장소를 안내했어요."],["주말 참여형 팝업","체험 도구 사용법을 보여주고 방문객의 다음 이동을 도왔어요."]],
       shots: [["체험 접수","가족 행사 접수대에서 방문객을 맞이하는 모습"],["체험 동선 안내","체험 공간에서 방문객에게 활동 방법을 보여주는 모습"]]
+    },
+    {
+      name: "유나",
+      job: "브랜드 프로모터",
+      area: "서울·경기",
+      tags: ["문구 팝업","꾸미기 체험","체험 테이블 운영"],
+      desc: "어떤 도안부터 고를지 망설이는 손님에게 견본을 보여드려요. 첫 도장은 함께 찍고, 그다음은 직접 꾸며볼 수 있게 돕습니다.",
+      asset: "portrait10",
+      base: "서울 전역 · 고양 · 부천",
+      travel: "인천·수원 당일 이동, 그 외 지역은 일정 협의",
+      expenses: "서울 시내 교통비 포함. 시외 교통비와 숙박비는 사전 협의.",
+      fee: 350000,
+      hours: 7,
+      overtime: 30000,
+      included: "체험 견본 준비, 도구 사용 시연, 회차별 재료 수량 확인",
+      prep: "도안 종류와 체험 시간, 한 사람이 사용할 수 있는 재료 수량을 알려 주세요.",
+      look: "한국어 응대 · 셔츠 또는 브랜드 앞치마",
+      work: [["문구 브랜드 팝업","카드에 도장을 찍는 순서를 보여드리고 테이블마다 잉크와 시험지를 채워 두었어요."],["종이 소품 체험전","완성 견본을 색상별로 진열해 방문객이 원하는 조합을 고를 수 있게 했어요."]],
+      shots: [["도장 체험 시연","문구 팝업에서 방문객에게 도장 체험을 안내하는 모습"],["색상 견본 안내","종이 견본을 보여주며 색상을 안내하는 모습"]]
+    },
+    {
+      name: "채원",
+      job: "브랜드 프로모터",
+      area: "대전·충청",
+      tags: ["오디오 기기","청음 체험","전시 부스"],
+      desc: "같은 곡을 두 기기로 들어보며 착용감과 소리의 차이를 비교할 수 있도록 청음 부스를 운영합니다.",
+      asset: "portrait11",
+      base: "대전 전역 · 세종 · 청주",
+      travel: "천안·아산 당일 이동, 수도권 전시는 연속 일정 협의",
+      expenses: "대전 시내 교통비 포함. 타 지역은 왕복 교통비와 숙박 여부 사전 협의.",
+      fee: 350000,
+      hours: 7,
+      overtime: 30000,
+      included: "시연 기기 연결 확인, 청음 안내, 모델별 현장 질문 정리",
+      prep: "기기별 사용 설명서와 시연 음원, 제품 문의를 받을 담당자를 알려 주세요.",
+      look: "한국어 응대 · 셔츠 재킷 또는 제공 유니폼",
+      work: [["휴대용 오디오 체험전","방문객이 직접 재생과 볼륨 조절을 해볼 수 있게 기기 조작을 안내했어요."],["헤드폰 비교 청음회","두 모델을 번갈아 들려드리고 착용감과 기능에 관한 질문을 모아 전달했어요."]],
+      shots: [["오디오 기기 시연","전시 부스에서 방문객에게 오디오 기기를 설명하는 모습"],["청음 상담","헤드폰 체험대에서 방문객의 질문을 듣는 모습"]]
+    },
+    {
+      name: "서진",
+      job: "브랜드 프로모터",
+      area: "서울·인천",
+      tags: ["컨퍼런스 등록","명찰 배부","세션 안내"],
+      desc: "등록대에서 예약 명단을 확인하고 명찰과 첫 세션 위치를 함께 안내해요. 현장 등록 손님은 별도 창구로 연결합니다.",
+      asset: "portrait12",
+      base: "서울 전역 · 인천 · 광명",
+      travel: "경기 서부 당일 이동, 이른 집결이나 타 권역 일정은 협의",
+      expenses: "서울·인천 대중교통비 포함. 조조 이동과 숙박은 사전 협의.",
+      fee: 350000,
+      hours: 7,
+      overtime: 30000,
+      included: "등록 명단 대조, 명찰 배부, 세션별 입장 동선 안내",
+      prep: "명찰 구분 기준과 등록 예외 처리 절차, 세션별 장소를 공유해 주세요.",
+      look: "한국어 응대 · 비즈니스 캐주얼 또는 행사 지정 재킷",
+      work: [["파트너 컨퍼런스","동명이인은 소속을 확인한 뒤 명찰을 전달하고 강연장 위치를 안내했어요."],["세미나 입장 운영","입장 시간이 겹치는 두 세션의 대기 줄을 구분하고 현장 등록자를 접수대로 연결했어요."]],
+      shots: [["명찰 배부","컨퍼런스 등록대에서 방문객에게 명찰을 전달하는 모습"],["강연장 안내","참석자에게 강연장 입구를 안내하는 모습"]]
+    },
+    {
+      name: "예린",
+      job: "브랜드 프로모터",
+      area: "부산·경남",
+      tags: ["북페스티벌","스탬프 투어","기념품 교환"],
+      desc: "축제 지도를 함께 펴고 남은 시간에 들를 수 있는 코스를 짚어드려요. 마지막 도장을 받은 분께는 기념품 교환까지 안내합니다.",
+      asset: "portrait13",
+      base: "부산 전역 · 김해 · 양산",
+      travel: "창원·울산 당일 이동, 그 외 지역은 운영 시간에 따라 협의",
+      expenses: "부산 시내 교통비 포함. 시외 이동비와 숙박비는 별도 협의.",
+      fee: 350000,
+      hours: 7,
+      overtime: 30000,
+      included: "투어 코스 숙지, 참여 카드 안내, 기념품 지급 수량 기록",
+      prep: "최신 행사 지도와 교환 조건, 품절 시 대체 안내 문구를 보내 주세요.",
+      look: "한국어 응대 · 단정한 재킷 또는 축제 운영복",
+      work: [["가족 북페스티벌","어린이 동반 방문객에게 지도에서 가까운 체험 부스를 짚어드렸어요."],["독서 문화 스탬프 투어","완주 카드를 확인하고 시간대별 기념품 지급 수량을 운영팀에 전달했어요."]],
+      shots: [["축제 지도 안내","가족 방문객에게 지도를 펼쳐 투어 코스를 보여주는 모습"],["완주 기념품 교환","스탬프 카드를 확인하고 기념품을 건네는 모습"]]
     }
   ];
 
@@ -213,7 +289,7 @@
               <button type="button" data-pf-step="1" aria-label="다음 사진" aria-controls="pf-featured">›</button>
             </div>
           </div>
-          <figure id="pf-featured" style="--pf-backdrop:url('${window.epAssets[p.asset]}')"><img src="${photos[0].src}" alt="${photos[0].alt}"><figcaption aria-live="polite">${photos[0].title}</figcaption></figure>
+          <figure id="pf-featured"><img src="${photos[0].src}" alt="${photos[0].alt}"><figcaption aria-live="polite">${photos[0].title}</figcaption></figure>
           <div class="pf-choices" role="group" aria-label="포트폴리오 사진 선택">${thumbs}</div>
         </section>
         <div class="pf-terms">
@@ -243,13 +319,8 @@
     const photo = photos[index];
     const figure = root.querySelector('#pf-featured');
     const image = figure.querySelector('img');
-    figure.classList.remove('pf-studio');
-    image.onload = photo.studio ? () => {
-      figure.style.setProperty('--pf-ratio', image.naturalWidth / image.naturalHeight);
-      figure.classList.add('pf-studio');
-    } : null;
+    figure.classList.toggle('pf-studio', !!photo.studio);
     image.src = photo.src;
-    if (image.onload && image.complete && image.naturalWidth) image.onload();
     image.alt = photo.alt;
     figure.querySelector('figcaption').textContent = photo.title;
     root.querySelector('[data-pf-counter]').textContent = (index + 1) + ' / ' + photos.length;
