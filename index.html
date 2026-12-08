@@ -226,9 +226,14 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 .motion-off .hp-agency::after{display:none}
 .motion-off .contact-pin{position:relative;top:auto;min-height:min(75svh,680px)}.motion-off .contact-fill{clip-path:none}
 @media print{.contact-pin{position:static;min-height:0}.contact-fill,.hp-agency::after{display:none}}
+.site-foot .maker-credit{display:flex;align-items:center;gap:clamp(12px,1.5vw,22px);padding-left:clamp(12px,1.5vw,22px);border-left:1px solid #d3d9e3}
+.site-foot .maker-credit img{display:block;width:clamp(76px,7.5vw,108px);height:auto}
+.site-foot .maker-credit p{margin:0;color:#29344a;font-size:12px;line-height:1.5}
+.site-foot .maker-credit small{display:block;color:#596579;font-size:11px;line-height:1.5}
+@media(max-width:800px){.site-foot{flex-wrap:wrap}.site-foot .maker-credit{order:1;width:100%;padding:12px 0 0;border-left:0;border-top:1px solid #d3d9e3}}
 .site-foot .admin-access{color:inherit;white-space:nowrap;text-underline-offset:4px;font-size:13px}
 .site-foot .admin-access:hover,.site-foot .admin-access:focus-visible{text-decoration:underline}
-@media(max-width:650px){.site-foot{flex-wrap:wrap}.site-foot .admin-access{margin-left:auto}}
+@media(max-width:650px){.site-foot{flex-wrap:wrap}.site-foot .admin-access{margin-left:auto}.site-foot>p{order:2;margin:0}}
 
 /* The cursor hotspot sits at the tip, 26 degrees left of vertical. */
 @media (any-hover: hover) and (any-pointer: fine) and (forced-colors: none) {
@@ -252,7 +257,10 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 .ep-hero{
   --turn-blue:#2849ff;--turn-ink:#121318;--px:0px;--py:0px;--sp:0;--scrollpx:0px;
   position:relative;isolation:isolate;container-type:size;overflow:hidden;display:block;
-  height:clamp(610px,calc(100svh - var(--bar,64px)),900px);background:#fff;color:var(--turn-ink)
+  height:clamp(610px,calc(100svh - var(--bar,64px)),900px);color:var(--turn-ink);
+  background:
+    radial-gradient(ellipse 63% 46% at 54% 39%,#fff 28%,transparent 100%),
+    linear-gradient(180deg,#fff 32%,#fcfdfe 54%,#f4f6f8 72%,#edf0f4 81%,#f5f7f9 91%,#fff 100%)
 }
 .ep-hero *{box-sizing:border-box}
 .ep-hero .th-copy{position:absolute;left:5.1%;top:48.8%;transform:translateY(-50%);z-index:1;width:43%;pointer-events:none}
@@ -1659,7 +1667,13 @@ html:has(.sp-beta-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
   <button id="motion" class="motion-toggle" type="button" aria-pressed="false" aria-label="모션 일시정지" title="모션 일시정지"><span aria-hidden="true">Ⅱ</span></button><i class="page-progress" aria-hidden="true"></i>
 </header>
 <main id="main" tabindex="-1"></main>
-<footer class="site-foot"><a class="wordmark" href="#home" lang="en">TURN OUT</a><p>디자인 시안 · 샘플 인물 및 품목</p><a class="admin-access" href="#admin">테스트 관리자</a><button type="button" id="to-top">맨 위로 ↑</button></footer>
+<footer class="site-foot">
+  <a class="wordmark" href="#home" lang="en">TURN OUT</a>
+  <div class="maker-credit"><img src="assets/images/makerz-logo.png" alt="마커즈" width="1672" height="279">
+    <div><p>TURN OUT은 주식회사 마커즈(MAKREZ)가 제작했습니다.</p><small>© 2026 주식회사 마커즈</small></div>
+  </div>
+  <p>디자인 시안 · 샘플 인물 및 품목</p><a class="admin-access" href="#admin" lang="en">ADMIN</a><button type="button" id="to-top">맨 위로 ↑</button>
+</footer>
 <template id="home-layout">
 <section id="event-hero"></section>
 <section class="home-services" aria-labelledby="home-services-title">
@@ -1673,8 +1687,8 @@ html:has(.sp-beta-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
       </a></li>
       <li><a class="service-card service-card-people" href="#people">
         <span class="service-art service-art-people" aria-hidden="true">
-          <span class="cast-pass cast-pass-back"><img src="assets/images/portrait2.webp" alt="" loading="lazy"><b>프로모터 · 하윤</b></span>
-          <span class="cast-pass cast-pass-front"><img src="assets/images/portrait1.webp" alt="" loading="lazy"><b>행사 MC · 서윤</b></span>
+          <span class="cast-pass cast-pass-back"><img src="assets/images/portrait2.webp" alt="" loading="lazy"><b>프로모터 · 윤하윤</b></span>
+          <span class="cast-pass cast-pass-front"><img src="assets/images/portrait1.webp" alt="" loading="lazy"><b>행사 MC · 김서윤</b></span>
         </span>
         <span class="service-caption"><strong>프로모터·행사 MC</strong><span class="service-arrow" aria-hidden="true">↗</span>
           <small>프로필을 보고 행사에 어울리는 프로모터, 행사mc를 쉽게 섭외할 수 있습니다.</small></span>

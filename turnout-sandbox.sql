@@ -102,6 +102,67 @@ begin
     'replyMethod',method,'phone',case when method<>'이메일' then p->>'phone' end,'email',case when method='이메일' then p->>'email' end));
 end $$;
 
+create table turnout_test.sales_leads (
+  workspace_id uuid not null references turnout_test.workspaces(id),
+  id bigint generated always as identity primary key,
+  match_key bytea not null,
+  details jsonb not null,
+  source_file text not null,
+  imported_at timestamptz not null default now(),
+  unique(workspace_id,match_key)
+);
+create index turnout_test_leads_recent on turnout_test.sales_leads(workspace_id,imported_at desc,id);
+alter table turnout_test.sales_leads enable row level security;
+revoke all on table turnout_test.sales_leads from public, anon, authenticated;
+revoke all on sequence turnout_test.sales_leads_id_seq from public, anon, authenticated;
+
+-- Only workspace_api calls this helper after resolving the browser's private workspace.
+create function turnout_test.sales_api(wid uuid, action text, p jsonb) returns jsonb
+language plpgsql security invoker set search_path='' as $$
+declare
+  inserted integer;
+  result jsonb;
+  needle text := lower(trim(coalesce(p->>'query','')));
+  start_at integer;
+begin
+  if action='salesLeads' then
+    start_at := greatest(coalesce((p->>'offset')::integer,0),0);
+    with matches as (
+      select id,details,source_file,imported_at from turnout_test.sales_leads
+      where workspace_id=wid and (needle='' or strpos(lower(concat_ws(' ',details->>'brand',
+        details->>'event',details->>'venue',details->>'status')),needle)>0)
+    ), page as (
+      select * from matches order by imported_at desc,id limit 30 offset start_at
+    )
+    select jsonb_build_object('total',(select count(*) from matches),'rows',
+      coalesce((select jsonb_agg(details || jsonb_build_object('id',id::text,'source',source_file)
+        order by imported_at desc,id) from page),'[]'::jsonb)) into result;
+    return result;
+  end if;
+  if action<>'importSalesLeads' or jsonb_typeof(p->'rows') is distinct from 'array'
+      or nullif(trim(p->>'source'),'') is null then
+    raise exception '업로드할 파일을 확인해 주세요.';
+  end if;
+  if exists (select 1 from jsonb_array_elements(p->'rows') rowdata
+    where jsonb_typeof(rowdata) <> 'object'
+      or jsonb_typeof(rowdata->'brand') is distinct from 'string'
+      or jsonb_typeof(rowdata->'event') is distinct from 'string'
+      or trim(rowdata->>'brand')='' or trim(rowdata->>'event')='') then
+    raise exception '모든 행에 기업·브랜드와 행사명이 필요합니다.';
+  end if;
+  insert into turnout_test.sales_leads(workspace_id,match_key,details,source_file)
+    select wid,sha256(convert_to(jsonb_build_array(
+      lower(regexp_replace(rowdata->>'brand','[[:space:]]+','','g')),
+      lower(regexp_replace(rowdata->>'event','[[:space:]]+','','g')),
+      trim(coalesce(rowdata->>'start','')))::text,'UTF8')),
+      rowdata - array['id','source'],p->>'source'
+    from jsonb_array_elements(p->'rows') with ordinality as imported(rowdata,n)
+    order by n on conflict(workspace_id,match_key) do nothing;
+  get diagnostics inserted = row_count;
+  return jsonb_build_object('added',inserted,'duplicates',jsonb_array_length(p->'rows')-inserted);
+end $$;
+revoke all on function turnout_test.sales_api(uuid,text,jsonb) from public,anon,authenticated;
+
 create function turnout_test.workspace_api(action text, payload jsonb, credential text) returns jsonb
 language plpgsql security definer set search_path='' as $$
 declare eid uuid; wid uuid; cfg jsonb; oldcfg jsonb; result jsonb; prior record; prize jsonb; capability bytea;
@@ -124,6 +185,7 @@ from (select gen_random_uuid() as id) seed;
   end if;
   if wid is null then raise exception '이 브라우저의 테스트 공간을 먼저 열어 줘.'; end if;
   case action
+    when 'salesLeads', 'importSalesLeads' then return turnout_test.sales_api(wid,action,payload);
     when 'events' then select coalesce(jsonb_agg(config order by created_at desc,id),'[]') into result from turnout_test.events where workspace_id=wid;
     when 'saveEvent' then
       cfg:=turnout_test.event_config(payload); eid:=(cfg->>'id')::uuid;

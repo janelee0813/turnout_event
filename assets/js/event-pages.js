@@ -1579,6 +1579,8 @@ function turnoutInquiryFields(i) {
     logout() { storage('sessionStorage').removeItem(loginKey); },
     listEvents:()=>manage('events'), saveEvent:p=>manage('saveEvent',p),
     listEntries:id=>manage('entries',{id}), deliver:(id,ticket)=>manage('deliver',{id,ticket}),
+    listSalesLeads:(offset,query)=>manage('salesLeads',{offset,query}),
+    importSalesLeads:(source,rows)=>manage('importSalesLeads',{source,rows}),
     listInquiries:()=>manage('inquiries'), saveInquiry:p=>manage('saveInquiry',p),
     convertInquiry:p=>manage('convertInquiry',p),
     getEvent:id=>publicCall('event',{id}),
@@ -2632,7 +2634,7 @@ function turnoutInquiryFields(i) {
 
 (() => {
   'use strict';
-  const tabs = [['dashboard','운영 대시보드'],['events','행사·룰렛'],['entries','참여·경품 기록'],['inquiries','문의·견적'],['schedule','섭외·렌탈 일정']];
+  const tabs = [['dashboard','운영 대시보드'],['events','행사·룰렛'],['entries','참여·경품 기록'],['inquiries','문의·견적'],['schedule','섭외·렌탈 일정'],['leads','영업대상']];
   const statuses = ['준비','진행','종료'];
   const inquiryStates = ['접수','상담 중','확정','행사 전환','종료'];
   const elide = value => String(value ?? '').trim();
@@ -2675,6 +2677,7 @@ function turnoutInquiryFields(i) {
     let events=[], inquiries=[], entries=[], draft=null, chosen='', section='dashboard', mode='list';
     let entryFilter='', eventFilter='전체', requestFilter='전체', scheduleView='전체', dateFilter='';
     let notice='', problem='';
+    let leadPage={total:0,rows:[]}, leadOffset=0, leadQuery='';
     const event=()=>events.find(e=>e.id===chosen);
     const authorize=()=>{try{return Boolean(db?.isLoggedIn());}catch{return false;}};
     function period(e) {
@@ -2727,7 +2730,7 @@ function turnoutInquiryFields(i) {
       `<form class="ta-form" data-ta-form="event">${panel('기본 정보',`<div class="ta-fields">${group('행사명',input('title',e.title,'maxlength="120" required'),true)}${group('주최·고객사',input('client',e.client,'maxlength="120" placeholder="예시 브랜드"'))}${group('운영 상태','<select name="status">'+options(statuses,e.status)+'</select>')}${group('대여 시작일',input('startDate',e.startDate,'type="date"'))}${group('대여 종료일',input('endDate',e.endDate,'type="date"'))}<label class="ta-check ta-wide"><input type="checkbox" name="paid" ${e.paid?'checked':''}> 프로그램 대여료 결제 확인</label></div>`)}
       ${panel('설문 문항',`<div class="ta-dyn" data-ta-questions>${(e.questions||[]).map(q=>questionRow(q,e._locked)).join('')}</div>`,e._locked?chip('참여가 시작되어 문항 고정'):button('add-question','＋ 문항 추가','','ta-link'))}
       ${panel('등수별 경품과 당첨 인원',`<div class="ta-dyn" data-ta-prizes>${(e.prizes||[]).map(prizeRow).join('')}</div>`)}
-      ${panel('섭외·렌탈 배정',`<div class="ta-fields">${group('섭외 인력',input('crew',e.crew,'maxlength="1800" placeholder="예시 · 민재 MC, 수빈 프로모터"'))}${group('렌탈 물품',input('equipment',e.equipment,'maxlength="1800" placeholder="예시 · 모니터 1대, 테이블 2개"'))}</div>`)}<div class="ta-cardfoot">${button('cancel-edit','취소')}<button type="submit" class="ta-btn ta-primary">행사 저장 →</button></div></form>`;
+      ${panel('섭외·렌탈 배정',`<div class="ta-fields">${group('섭외 인력',input('crew',e.crew,'maxlength="1800" placeholder="예시 · 강민재 MC, 최수빈 프로모터"'))}${group('렌탈 물품',input('equipment',e.equipment,'maxlength="1800" placeholder="예시 · 모니터 1대, 테이블 2개"'))}</div>`)}<div class="ta-cardfoot">${button('cancel-edit','취소')}<button type="submit" class="ta-btn ta-primary">행사 저장 →</button></div></form>`;
     }
 
     const prizeText=r=>elide(r.prizeName)?(r.prizeRank?String(r.prizeRank)+'등 · ':'')+r.prizeName:'추첨 대기';
@@ -2750,6 +2753,47 @@ function turnoutInquiryFields(i) {
        `<div class="ta-tabs" aria-label="문의 상태">${['전체',...inquiryStates].map(s=>`<button data-ta="request-filter" data-id="${s}" aria-pressed="${requestFilter===s}">${s}</button>`).join('')}</div>`+
        panel('접수 목록',shown.length?shown.map(i=>`<div class="ta-eventrow"><div class="ta-row-copy"><strong>${esc(i.title||'행사 문의')}</strong><small>${esc(inquirySummary(i))}</small></div>${chip(i.status||'접수',i.status==='확정'?'green':'gray')}${button('inquiry','문의 보기',i.id,'ta-link')}</div>`).join(''):empty('이 상태의 문의가 없습니다.'));
     }
+    function salesLeads() {
+      const upload=button('choose-leads','엑셀 파일 추가','','ta-primary')+
+        '<input type="file" data-ta-lead-files accept=".xlsx" multiple hidden>';
+      const search=`<form class="ta-tools" data-ta-form="lead-search">${group('영업대상 검색',input('query',leadQuery,'type="search" placeholder="기업·브랜드 또는 행사명"'))}<button type="submit" class="ta-btn">검색</button>${leadQuery?button('clear-leads','전체 보기'):''}</form>`;
+      const {rows,total}=leadPage;
+      const body=rows.length?`<div class="ta-table-scroll" tabindex="0" aria-label="영업대상 목록"><table><thead><tr><th>우선순위</th><th>기업·브랜드</th><th>행사명 / 일정</th><th>접촉 상태</th><th>상세</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${chip(r.priority||'—',r.priority==='A'?'blue':'gray')}</td><td>${esc(r.brand)}</td><td><strong>${esc(r.event)}</strong><small>${esc([r.start,r.end!==r.start?r.end:''].filter(Boolean).join(' – '))}</small></td><td>${esc(r.status||'—')}</td><td>${button('lead','보기',r.id,'ta-link')}</td></tr>`).join('')}</tbody></table></div>`:empty(leadQuery?'검색 결과가 없습니다.':'엑셀 파일을 추가하면 영업 후보가 여기에 표시됩니다.');
+      const pager=`<div class="ta-cardfoot">${leadOffset?button('lead-prev','이전'):''}${total?`<span>${leadOffset+1}–${leadOffset+rows.length} / ${total}건</span>`:''}${leadOffset+rows.length<total?button('lead-next','다음'):''}</div>`;
+      return head('SALES','영업대상','엑셀(.xlsx) 파일을 여러 개 추가할 수 있습니다. 기업·브랜드, 행사명, 시작일이 같은 후보는 한 번만 추가됩니다.',upload)+search+panel((leadQuery?'검색 결과 ':'영업대상 목록 ')+total+'건',body+(total?pager:''));
+    }
+    function leadDetails(id) {
+      const r=leadPage.rows.find(row=>row.id===id);
+      if(!r)return;
+      const fields=[['기업·브랜드',r.brand],['행사명',r.event],['우선순위',r.priority],['행사 역할',r.role],
+        ['시작일',r.start],['종료일',r.end],['장소·부스',r.venue],['접점 후보',r.contact],['제안 아이디어',r.idea],
+        ['접촉 상태',r.status],['행사·참여 근거',r.evidence],['공식 사이트',r.website],['요청·동의 확인 기록',r.consent],['가져온 파일',r.source]];
+      const format=v=>{
+        if(v && typeof v==='object'){
+          try{if(['http:','https:'].includes(new URL(v.url).protocol))return external(v.url,v.label||'링크 열기','ta-link');}catch{}
+          return esc(v.label||'—');
+        }
+        return esc(v||'—');
+      };
+      openDialog(r.brand,`<dl class="ta-kv">${fields.map(([label,v])=>`<div><dt>${label}</dt><dd>${format(v)}</dd></div>`).join('')}</dl>`);
+    }
+    async function importLeadFiles(files) {
+      const {readSalesWorkbook}=await import('./sales-leads.js');
+      const summary=[], failures=[];
+      for(const file of files){
+        if(!live||!authorize())return;
+        try{
+          const rows=await readSalesWorkbook(file);
+          if(!live||!authorize())return;
+          const result=await db.importSalesLeads(file.name,rows);
+          summary.push(file.name+' · 추가 '+result.added+'건, 중복 '+result.duplicates+'건');
+        }catch(err){failures.push(file.name+' · '+err.message);}
+      }
+      if(!live||!authorize())return;
+      notice=summary.join(' / '); leadOffset=0;leadQuery='';
+      await reload();
+      if(live&&failures.length)noteError(Error([problem,...failures].filter(Boolean).join(' / ')));
+    }
     function schedule() {
       const shown=events.filter(e=>(scheduleView==='전체'?e.crew||e.equipment:scheduleView==='섭외 인력'?e.crew:e.equipment)&&(!dateFilter||(e.startDate&&e.startDate<=dateFilter&&(e.endDate||e.startDate)>=dateFilter))).sort((a,b)=>(a.startDate||'9999').localeCompare(b.startDate||'9999'));
       return head('BOOKINGS','섭외·렌탈 일정','행사에 배정한 진행 인력과 장비를 날짜별로 확인합니다.',button('new','＋ 행사 만들기','','ta-primary'))+
@@ -2763,8 +2807,13 @@ function turnoutInquiryFields(i) {
     function paint() {
       if(!live)return;
       if(!authorize()){host.innerHTML=loginView();return;}
-      const renderer=section==='events'?(mode==='edit'?editor:mode==='detail'?detail:eventList):({entries:records,inquiries:inquiryList,schedule,dashboard:dash}[section]||dash);
-      host.innerHTML=shell(loading&&!events.length&&!inquiries.length?'<p class="ta-loader" role="status">운영 정보를 불러오는 중…</p>':renderer());
+      const renderer=section==='events'?(mode==='edit'?editor:mode==='detail'?detail:eventList):({entries:records,inquiries:inquiryList,schedule,leads:salesLeads,dashboard:dash}[section]||dash);
+      host.innerHTML=shell(loading&&(section==='leads'||!events.length&&!inquiries.length)?'<p class="ta-loader" role="status">운영 정보를 불러오는 중…</p>':renderer());
+      const nav=host.querySelector('.ta-nav');
+      if(nav && nav.scrollWidth>nav.clientWidth){
+        const active=nav.querySelector('[aria-current=page]'),view=nav.getBoundingClientRect(),tab=active?.getBoundingClientRect();
+        if(tab && (tab.left<view.left || tab.right>view.right)) nav.scrollLeft+=tab.left-view.left;
+      }
     }
     function noteError(error) {
       problem=error?.message||'작업을 완료할 수 없습니다. 다시 시도해 주세요.';
@@ -2777,6 +2826,11 @@ function turnoutInquiryFields(i) {
       if(!live||!authorize())return;
       const token=++generation;
       try {
+        if(section==='leads'){
+          const page=await db.listSalesLeads(leadOffset,leadQuery);
+          if(!live||token!==generation||!authorize())return;
+          leadPage=page;loading=false;problem='';paint();return;
+        }
         const [newEvents,newInquiries]=await Promise.all([db.listEvents(),db.listInquiries()]);
         if(!live||token!==generation||!authorize())return;
         events=newEvents||[];inquiries=newInquiries||[];
@@ -2792,6 +2846,7 @@ function turnoutInquiryFields(i) {
       if(eventId)chosen=eventId;
       ++generation;
       if(key==='entries')entries=[];
+      if(key==='leads'){leadOffset=0;leadQuery='';leadPage={total:0,rows:[]};loading=true;}else loading=false;
       paint();reload();
     }
     function newEvent(source,duplicate=false,previousEntries=[]) {
@@ -2905,6 +2960,13 @@ function turnoutInquiryFields(i) {
         if(action==='logout'){
           closeDialog();db.logout();generation++;events=[];entries=[];inquiries=[];draft=null;chosen='';section='dashboard';mode='list';problem='';notice='';paint();return;
         }
+        if(action==='choose-leads'){host.querySelector('[data-ta-lead-files]')?.click();return;}
+        if(action==='lead'){leadDetails(id);return;}
+        if(action==='clear-leads'||action==='lead-prev'||action==='lead-next'){
+          if(action==='clear-leads'){leadQuery='';leadOffset=0;}
+          else leadOffset=Math.max(0,leadOffset+(action==='lead-prev'?-30:30));
+          loading=true;paint();reload();return;
+        }
         if(action==='new'){newEvent();return;}
         if(action==='edit'&&item){mutation(async()=>{const rows=await db.listEntries(item.id);if(live)newEvent(item,false,rows||[]);});return;}
         if(action==='copy'&&item){newEvent(item,true);return;}
@@ -2975,6 +3037,10 @@ function turnoutInquiryFields(i) {
         return;
       }
       if(!authorize()){paint();return;}
+      if(form.dataset.taForm==='lead-search'){
+        if(busy)return;
+        leadQuery=elide(new FormData(form).get('query'));leadOffset=0;loading=true;paint();await reload();return;
+      }
       if(form.dataset.taForm==='event'){await mutation(()=>saveEditor(form));return;}
       if(form.dataset.taForm==='inquiry'){
         const i=inquiries.find(x=>x.id===form.dataset.id);if(!i)return;
@@ -2987,6 +3053,12 @@ function turnoutInquiryFields(i) {
     }
     function changed(e) {
       const target=e.target;
+      if(target.matches?.('[data-ta-lead-files]')){
+        const files=Array.from(target.files);target.value='';
+        if(!files.length||busy||!authorize())return;
+        notice='엑셀 파일을 가져오는 중입니다.';problem='';paint();
+        mutation(()=>importLeadFiles(files));return;
+      }
       if(target.matches?.('[data-ta-event-select]')){navigate('entries',target.value);return;}
       if(target.matches?.('[data-ta-schedule-date]')){dateFilter=target.value;paint();return;}
       if(target.matches?.('[data-ta-schedule-kind]')){scheduleView=target.value;paint();}
