@@ -521,12 +521,6 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
 .subpage .sp-review dt,.subpage .sp-review dd{padding:9px 12px}
 .subpage .sp-review dt{background:#edf3fb;color:#304766;font-weight:650}
 .subpage .sp-review dd{margin:0;color:#142642;overflow-wrap:anywhere;white-space:pre-line}
-.subpage .sp-bio{margin:20px 0;display:flex;align-items:center;gap:24px}
-.subpage .sp-bio img{width:45%;aspect-ratio:4/5;object-fit:cover;object-position:center 30%}
-.subpage .sp-bio h2{margin:0 0 8px}
-.subpage .sp-bio strong{font-size:14px}
-.subpage .sp-bio p{font-size:13px;color:#49566b;margin-top:5px}
-.subpage .sp-dialog-body>.sp-profile-tags{border-top:1px solid var(--sp-hair);padding-top:12px;font-size:12px}
 .motion-off .subpage *{transition-duration:.001s!important;animation-duration:.001s!important;scroll-behavior:auto!important}
 
 /* Editorial type and movement are shared. Each surface below has its own composition. */
@@ -786,6 +780,69 @@ button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{c
   }
 }
 
+/* People directory: the sheet scrolls independently while its actions remain available. */
+html:has(.sp-people .sp-dialog[open]) { overflow:hidden;scrollbar-gutter:stable; }
+.sp-people .sp-dialog {
+  width:min(980px,calc(100vw - 40px));max-width:none;max-height:calc(100dvh - 32px);
+  padding:0;overflow:hidden;border:0;border-radius:14px;
+}
+.sp-people .sp-dialog-body { display:flex;flex-direction:column;max-height:calc(100dvh - 32px); }
+.sp-people .sp-close {
+  z-index:2;top:12px;right:14px;background:white;color:#14213a;border:1px solid #b8c5db;border-radius:50%;
+  width:44px;height:44px;display:grid;place-items:center;font-size:25px;
+}
+.pf-scroll { min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:clamp(20px,3vw,40px); }
+.pf-head { padding-right:44px; }
+.pf-sample { color:#244ba8;font-size:12px;font-weight:700; }
+.pf-name { display:flex;align-items:baseline;gap:12px;margin:9px 0; }
+.sp-people .pf-name h2 { margin:0;font-size:clamp(32px,4.2vw,58px);line-height:1.1; }
+.pf-name span { color:#324765;font-size:clamp(14px,1.5vw,21px);font-weight:700; }
+.pf-intro { max-width:46em;font-size:15px;line-height:1.5;color:#43516a; }
+.pf-facts { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:20px 0 24px; }
+.pf-facts > div { background:#e6efff;border-radius:8px;padding:13px clamp(12px,2vw,22px); }
+.pf-facts > div+div { color:white;background:#244edb; }
+.pf-facts dt { font-size:12px;font-weight:650; }
+.pf-facts dd { margin:5px 0 0;font-size:clamp(19px,2.2vw,31px);font-weight:800;letter-spacing:-.055em;line-height:1.2; }
+.pf-facts small { display:inline-block;font-size:13px;font-weight:550;letter-spacing:0; }
+.pf-grid { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start;gap:clamp(20px,3vw,36px); }
+.pf-scroll h3 { margin:0 0 13px;font-size:clamp(19px,1.55vw,25px);font-weight:770;letter-spacing:-.045em; }
+.pf-gallery-head { display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-8px 0 5px; }
+.pf-gallery-head h3 { margin:0; }
+.pf-photo-nav { display:flex;align-items:center;gap:1px;color:#243853; }
+.pf-photo-nav button { width:44px;height:44px;background:transparent;border:0;font:500 25px/1 var(--type); }
+.pf-photo-nav button:is(:hover,:focus-visible) { background:#e6efff;border-radius:9px;color:#244edb; }
+.pf-photo-nav span { font:600 12px/1 var(--mono);white-space:nowrap; }
+.pf-gallery figure { position:relative;margin:0; }
+.pf-gallery figure img { display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#eaf0f7;border-radius:8px; }
+.pf-gallery figcaption { position:absolute;left:10px;bottom:10px;padding:5px 10px;color:white;background:#0b1b46e8;border-radius:3px;font-size:12px;font-weight:650; }
+.pf-choices { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px; }
+.pf-thumb { min-width:0;display:grid;align-content:start;gap:5px;text-align:left;background:white;border:1px solid #c3cedd;padding:4px;border-radius:5px; }
+.pf-thumb img { width:100%;height:clamp(42px,5vw,60px);object-fit:cover;object-position:50% 31%;border-radius:2px; }
+.pf-thumb span { padding:0 2px 2px;font-size:12px;line-height:1.3; }
+.pf-thumb[aria-pressed="true"] { border-color:#244edb;box-shadow:inset 0 0 0 1px #244edb;color:#173eaf; }
+.pf-terms { display:grid;gap:22px; }
+.pf-terms dl { margin:0;border-top:2px solid #162444; }
+.pf-terms dl > div { display:grid;grid-template-columns:5.3em 1fr;gap:10px;padding:9px 0;border-bottom:1px solid #d9e0ec;font-size:14px;line-height:1.5; }
+.pf-terms dt { color:#43516a;font-weight:650; }
+.pf-terms dd { margin:0; }
+.pf-work { margin-top:26px; }
+.pf-work ul { list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px; }
+.pf-work li { border-radius:8px;background:#f0f4fa;padding:15px; }
+.pf-work .pf-specialties { margin:-6px 0 10px;font-size:13px;color:#495972; }
+.pf-work strong { font-size:15px; }
+.pf-work p { margin-top:5px;font-size:14px;color:#41516b;line-height:1.55; }
+.pf-foot { flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border-top:1px solid #cfdaeb;padding:12px clamp(20px,3vw,40px); }
+.pf-foot small { color:#495972;font-size:12px;line-height:1.5; }
+.sp-people .pf-foot .sp-pill { flex:none;color:white;background:#0b1b46; }
+@media(max-width:699px) {
+  .sp-people .sp-dialog { width:calc(100vw - 16px);max-height:calc(100dvh - 16px);border-radius:10px; }
+  .sp-people .sp-dialog-body { max-height:calc(100dvh - 16px); }
+  .pf-scroll { scrollbar-gutter:auto;padding:20px 16px; }
+  .pf-head { padding-right:36px; }
+  .pf-grid,.pf-work ul { grid-template-columns:minmax(0,1fr); }
+  .pf-foot { align-items:stretch;flex-direction:column;gap:6px;padding:10px 16px max(10px,env(safe-area-inset-bottom)); }
+  .pf-foot small { font-size:11px; }
+}
 /* The program page previews the same actions that visitors can explore below. */
 .sp-program .sp-wheel-stage {
   border-radius:14px;background:radial-gradient(ellipse at 24% 18%,#426afe 0%,#204bd5 51%,#102a85 100%);
@@ -1687,6 +1744,7 @@ html:has(.sp-beta-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
 </section>
 </template>
 <script defer src="assets/js/home-hero.js"></script>
+<script defer src="assets/js/people-profiles.js"></script>
 <script defer src="assets/js/event-pages.js"></script>
 <script defer src="assets/js/site.js"></script>
 </body></html>

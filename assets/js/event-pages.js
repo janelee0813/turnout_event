@@ -2076,17 +2076,7 @@ function turnoutInquiryFields(i) {
 })();
 
 (() => {
-  const people = [
-    { name:'서윤', job:'행사 MC', area:'서울·경기', tags:['기업 행사','신제품 론칭','전시·박람회'], desc:'신제품의 첫 공개부터 기업 행사까지, 브랜드의 이야기를 관객에게 전하는 진행.', asset:'portrait1' },
-    { name:'하윤', job:'브랜드 프로모터', area:'서울·경기', tags:['팝업스토어','제품 체험','고객 응대'], desc:'제품 체험과 방문객 응대를 맡아 현장에서 자연스러운 참여를 이끄는 운영.', asset:'portrait2' },
-    { name:'지원', job:'행사 MC', area:'부산·경남', tags:['컨퍼런스','시상식','전시 안내'], desc:'컨퍼런스와 시상식의 순서를 조율하고 현장 안내까지 이어가는 진행.', asset:'portrait3' },
-    { name:'민재', job:'행사 MC', area:'서울·인천', tags:['토크 콘서트','패널 토론','관객 Q&A'], desc:'패널의 답변에서 다음 질문을 끌어내고, 객석에서 받은 질문을 대화에 연결합니다.', asset:'portrait4' },
-    { name:'수빈', job:'브랜드 프로모터', area:'대전·세종', tags:['시음·시식','샘플링','신제품 안내'], desc:'시식대에서 제품별 맛의 차이를 소개하고, 방문객이 고른 샘플과 현장 반응을 기록합니다.', asset:'portrait5' },
-    { name:'도윤', job:'브랜드 프로모터', area:'서울·경기', tags:['디지털 체험','기기 시연','전시 부스'], desc:'처음 접하는 기기도 직접 써볼 수 있도록 시연하고, 체험 중 자주 나오는 질문을 정리합니다.', asset:'portrait6' },
-    { name:'시은', job:'행사 MC', area:'광주·전남', tags:['지역 축제','문화 공연','개막식'], desc:'출연팀의 이야기로 무대를 열고, 다음 공연이나 관객 참여 순서로 자연스럽게 넘어갑니다.', asset:'portrait7' },
-    { name:'현우', job:'행사 MC', area:'대구·경북', tags:['스포츠 행사','팀 레크리에이션','사내 체육대회'], desc:'경기 규칙을 짧게 설명하고 팀별 응원과 현장 중계를 맡아, 대기 중인 관객도 경기에 참여하게 합니다.', asset:'portrait8' },
-    { name:'다온', job:'브랜드 프로모터', area:'부산·울산', tags:['가족 행사','체험 접수','방문객 안내'], desc:'가족 단위 방문객에게 체험별 소요 시간과 대기 순서를 안내하고, 연령에 맞는 프로그램 접수를 돕습니다.', asset:'portrait9' }
-  ];
+  const people = window.turnoutProfiles.people;
   const equipment = [
     { name:'55인치 대형 모니터', group:'디스플레이', detail:'룰렛 화면과 행사 콘텐츠를 큰 화면으로 보여주는 디스플레이.', asset:'rent1' },
     { name:'이동형 모니터 스탠드', group:'디스플레이', detail:'행사장 동선에 따라 화면 위치를 조정하는 이동식 거치대.', asset:'rent2' },
@@ -2390,8 +2380,12 @@ function turnoutInquiryFields(i) {
         paintDirectory(page,key,currentFilter);
       }
       if(b.hasAttribute('data-sp-profile')){
-        const p=people[Number(b.dataset.spProfile)];
-        showDialog(page,'<p class="sp-label">가상 프로필 · AI 이미지</p><div class="sp-bio"><img alt="'+p.name+' 샘플 프로필" src="'+window.epAssets[p.asset]+'"><div><h2 id="sp-dlg-title">'+p.name+'</h2><strong>'+p.job+'</strong><p>'+p.area+'</p></div></div><p>'+p.desc+'</p><p class="sp-profile-tags">'+p.tags.join(' · ')+'</p><a class="sp-pill" data-sp-request="프로모터·행사 MC|'+p.name+' 섭외 문의" href="#agency">섭외 문의서 미리보기 '+arrow+'</a>');
+        showDialog(page,window.turnoutProfiles.profileHTML(Number(b.dataset.spProfile)));
+        return;
+      }
+      if(b.matches('[data-pf-photo],[data-pf-step]')){
+        window.turnoutProfiles.selectPhoto(b);
+        return;
       }
       if(b.hasAttribute('data-sp-qty')){
         const i=Number(b.dataset.spQty), d=Number(b.dataset.spDelta);
