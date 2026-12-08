@@ -2215,7 +2215,7 @@ function turnoutInquiryFields(i) {
     if(key==='people'){
       const profiles = Array.from(people.entries()).filter(([, person]) => filter==='전체' || person.job===filter);
       page.querySelector('[data-sp-people-count]').textContent=profiles.length+'명 · 가상 프로필 · AI 이미지';
-      page.querySelector('[data-sp-people]').innerHTML=profiles.map(([i,p])=>'<button class="sp-person" data-sp-profile="'+i+'"><div class="sp-fan-photo" data-studio-photo="'+p.asset+'"><div class="sp-portrait"><img alt="'+p.name+' 샘플 프로필" src="'+window.epAssets[p.asset]+'"><span>'+arrow+'</span></div></div><div class="sp-person-name"><h2>'+p.name+'</h2><b>'+p.job+'</b></div><p>'+p.tags.join(' · ')+'</p></button>').join('');
+      page.querySelector('[data-sp-people]').innerHTML=profiles.map(([i,p])=>'<button class="sp-person" data-sp-profile="'+i+'"><div class="sp-portrait"><img alt="'+p.name+' 샘플 프로필" src="'+window.epAssets[p.asset]+'"><span>'+arrow+'</span></div><div class="sp-person-name"><h2>'+p.name+'</h2><b>'+p.job+'</b></div><p>'+p.tags.join(' · ')+'</p></button>').join('');
     }else{
       const products = Array.from(equipment.entries()).filter(([, item]) => filter==='전체' || item.group===filter);
       page.querySelector('[data-sp-rental-count]').textContent = products.length+'개 품목 · 샘플 카탈로그';
@@ -2240,7 +2240,8 @@ function turnoutInquiryFields(i) {
       page.querySelector('[data-sp-selection]').textContent=entries.length ? entries.map(([i,n])=>equipment[i].name+' '+n+'개').join(' · ') : '아직 선택한 품목이 없어요.';
       page.querySelector('[data-sp-rent-inquire]').disabled=!entries.length;
     }
-    // At fan-enabled widths both directories have three columns. Centre a partial row on its own slots.
+    if (key !== 'rental') return;
+    // Centre a partial rental row on its own slots.
     const cards = page.querySelector('.sp-people-grid').children;
     for (let i = 0; i < cards.length; i++) {
       const column = i % 3;
@@ -2446,7 +2447,8 @@ function turnoutInquiryFields(i) {
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
     const isProgram = page.matches?.('.sp-program');
     const wheelStage = isProgram ? page.querySelector('.sp-wheel-stage') : null;
-    const directoryGrid = page.querySelector('.sp-people-grid');
+    const rentalGrid = page.querySelector('[data-sp-rentals]');
+    const portraits = page.querySelector('[data-sp-people]');
     const siteBar = document.querySelector('.site-bar');
     const ticket = page.querySelector('.sp-fare-ticket');
     const fareObserver = ticket && new IntersectionObserver(([entry]) => {
@@ -2473,17 +2475,39 @@ function turnoutInquiryFields(i) {
         if (stage.style.getPropertyValue('--leave') !== exit) stage.style.setProperty('--leave', exit);
         if (stage.style.getPropertyValue('--open') !== enter) stage.style.setProperty('--open', enter);
       });
-      if (directoryGrid && !quiet && window.innerWidth > 760) {
+      if (rentalGrid && !quiet && window.innerWidth > 760) {
         const remaining = document.documentElement.scrollHeight - height - window.scrollY;
-        window.updatePrintFan(directoryGrid, 3, height, siteBar.offsetHeight, remaining);
+        window.updatePrintFan(rentalGrid, 3, height, siteBar.offsetHeight, remaining);
       }
       if (quiet) page.setAttribute('data-sp-quiet', '');
       else page.removeAttribute('data-sp-quiet');
     };
     const schedule = () => { if (!raf) raf = window.requestAnimationFrame(update); };
-    const observer = new MutationObserver(schedule);
+    const reveal = portraits && 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const img = entry.target;
+        reveal.unobserve(img);
+        img.decode().catch(() => {}).then(() => img.removeAttribute('data-fade-pending'));
+      }
+    }) : null;
+    const watchPortraits = () => {
+      reveal.disconnect();
+      for (const img of portraits.querySelectorAll('.sp-portrait img')) {
+        img.setAttribute('data-fade-pending', '');
+        reveal.observe(img);
+      }
+    };
+    const observer = new MutationObserver(records => {
+      if (reveal && records.some(record => record.target === portraits)) watchPortraits();
+      schedule();
+    });
     observer.observe(document.documentElement, {attributes:true, attributeFilter:['class']});
-    if (directoryGrid) observer.observe(directoryGrid, {childList:true});
+    if (rentalGrid) observer.observe(rentalGrid, {childList:true});
+    if (reveal) {
+      watchPortraits();
+      observer.observe(portraits, {childList:true});
+    }
     window.addEventListener('scroll', schedule, {passive:true});
     window.addEventListener('resize', schedule, {passive:true});
     media.addEventListener('change', schedule);
@@ -2491,6 +2515,7 @@ function turnoutInquiryFields(i) {
     return () => {
       if (isProgram) window.disposeProgramDemo(page);
       fareObserver?.disconnect();
+      reveal?.disconnect();
       releaseGuide?.();
       releaseWheel?.();
       releaseTitle?.();
