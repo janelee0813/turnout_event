@@ -1720,6 +1720,49 @@ function turnoutInquiryFields(i) {
     return () => observer.disconnect();
   };
 
+  window.mountRouletteStory = section => {
+    const pin = section.querySelector('.journey-pin');
+    const steps = [...section.querySelectorAll('.j-steps li')];
+    const buttons = [...section.querySelectorAll('.j-controls button')];
+    let selected = 0;
+    steps.forEach((step, i) => {
+      step.querySelector('.j-art').innerHTML = illustration(i + 1);
+    });
+
+    function select(i) {
+      if (i === selected) return;
+      selected = i;
+      steps.forEach((step, n) => {
+        step.hidden = n !== i;
+        buttons[n].setAttribute('aria-pressed', String(n === i));
+      });
+    }
+
+    function travel() {
+      return section.offsetHeight - pin.offsetHeight;
+    }
+
+    function update(bar) {
+      // When the section is unpinned (short screens or reduced motion), the buttons own the step.
+      const span = travel();
+      if (span <= 1) return;
+      const progress = (bar - section.getBoundingClientRect().top) / span;
+      select(Math.max(0, Math.min(steps.length - 1, Math.floor(progress * steps.length))));
+    }
+
+    buttons.forEach((button, i) => button.addEventListener('click', () => {
+      const span = travel();
+      if (span > 1) {
+        const start = window.scrollY + section.getBoundingClientRect().top - document.querySelector('.site-bar').offsetHeight;
+        window.scrollTo({top:start + span * (i + .5) / steps.length, behavior:'instant'});
+      }
+      select(i);
+    }));
+    const observer = new IntersectionObserver(([entry]) => section.toggleAttribute('data-art-visible', entry.isIntersecting));
+    observer.observe(section);
+    return {update, dispose:() => observer.disconnect()};
+  };
+
   function programOverview() {
     const cards = [
       { art:1, style:'survey', title:'QR로 참여', text:'휴대폰으로 설문을 마치면 나만의 응모권이 생겨요.', action:'data-sp-jump="sp-guide"', label:'QR 설문 참여 방법 보기' },

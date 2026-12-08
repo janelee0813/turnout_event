@@ -251,15 +251,9 @@
   const pageProgress = document.querySelector('.page-progress');
   const motionPref = window.matchMedia('(prefers-reduced-motion: reduce)');
   const names = {home:'홈',program:'이벤트 프로그램',agency:'이벤트대행 접수',people:'프로모터·행사 MC',rental:'물품렌탈',admin:'테스트 관리자',survey:'현장 설문',monitor:'현장 룰렛'};
-  const items = [
-    ['portrait1','people','서윤 · 행사 MC'],
-    ['portrait2','people','하윤 · 프로모터'],
-    ['portrait3','people','지원 · 행사 MC'],
-    ['portrait4','people','민재 · 행사 MC'],
-    ['rent1','rental','현장 모니터'],
-    ['rent4','rental','설문용 태블릿'],
-    ['rent5','rental','행사 테이블'],
-    ['rent6','rental','현장 의자']
+  const rentalGallery = [
+    ['rent1','현장 모니터'], ['rent4','설문용 태블릿'],
+    ['rent5','행사 테이블'], ['rent6','현장 의자']
   ];
   const clamp = x => Math.max(0,Math.min(1,x));
   const smooth = x => {const v=clamp(x);return v*v*(3-2*v)};
@@ -279,11 +273,6 @@
   function setMenu(open) {
     nav.classList.toggle('is-open',open);menu.setAttribute('aria-expanded',String(open));
   }
-  function progress(section,h,bar,hold=0) {
-    const rect=section.getBoundingClientRect();
-    const travel=rect.height-h+bar-hold;
-    return travel>32 ? clamp((bar-rect.top)/travel) : clamp((h-rect.top)/(h+rect.height));
-  }
   function update() {
     const h=window.innerHeight;
     const scrollTop=window.scrollY||0;
@@ -291,33 +280,7 @@
     pageProgress.style.setProperty('--page-ratio',scrollable>0?String(clamp(scrollTop/scrollable)):'0');
     if(!home || current!=='home')return;
     const bar=nav.parentElement.offsetHeight;
-    const storyHeight=home.storyPin.offsetHeight;
-    if(home.storyHeight!==storyHeight){
-      home.storyHeight=storyHeight;
-      home.story.style.setProperty('--story-panel',storyHeight+'px');
-    }
-    const stickyTop=Math.min(bar,h-storyHeight);
-    const j=motionOff?1:progress(home.story,h,stickyTop,home.dwell.offsetHeight);
-    const mid=motionOff?1:smooth((j-.05)/.49);
-    const fin=motionOff?1:smooth((j-.59)/.30);
-    const storyTop=home.story.getBoundingClientRect().top;
-    const stageProgress=motionOff?clamp((h-storyTop)/(h+storyHeight)):j;
-    const stage=stageProgress<.29?0:stageProgress<.67?1:2;
-    for (const [key,value] of [['--j',j],['--mid',mid],['--fin',fin],['--enter',motionOff?1:smooth((h-storyTop)/(h*.65))]]) {
-      home.story.style.setProperty(key,value.toFixed(3));
-    }
-    if(home.stage!==stage){
-      home.stage=stage;home.counter.textContent='0'+(stage+1);
-      home.steps.forEach((item,i)=>{
-        const active=i===stage;
-        item.classList.toggle('is-active',active);
-        if(active)item.setAttribute('aria-current','step');
-        else item.removeAttribute('aria-current');
-      });
-    }
-    if (!motionOff && window.innerWidth > 760) {
-      window.updatePrintFan(home.grid, 4, h, bar, scrollable - scrollTop);
-    }
+    home.story.update(bar);
     const panel=home.contactPin.getBoundingClientRect();
     const inquiry=home.agency.getBoundingClientRect();
     // The short-screen layout scrolls naturally and can reach the footer sooner.
@@ -334,25 +297,36 @@
   function buildHome() {
     main.appendChild(document.querySelector('#home-layout').content.cloneNode(true));
     releaseHero=window.mountEventHero(main.querySelector('#event-hero'));
-    releasePage=window.mountServiceOverview(main.querySelector('.home-services'));
-    const steps=main.querySelectorAll('.j-steps li');
-    steps.forEach(step=>{
-      const ink=step.querySelector('.j-step-face').cloneNode(true);
-      ink.classList.add('j-step-ink');
-      ink.setAttribute('aria-hidden','true');
-      step.appendChild(ink);
-    });
+    const releaseServices=window.mountServiceOverview(main.querySelector('.home-services'));
+    const story=window.mountRouletteStory(main.querySelector('.journey'));
     const grid=main.querySelector('.visual-grid');
-    items.forEach(([asset,route,label],index)=>{
+    const gallery=[
+      ...window.turnoutProfiles.people.slice(0,4).map(person => ({
+        route:'people', label:person.name+' · '+person.job, src:window.turnoutProfiles.studioSrc(person)
+      })),
+      ...rentalGallery.map(([asset,label]) => ({route:'rental', label, src:window.epAssets[asset]}))
+    ];
+    const fade = new IntersectionObserver(entries => {
+      for(const entry of entries){
+        if(!entry.isIntersecting || entry.intersectionRatio < .12) continue;
+        const img=entry.target;
+        fade.unobserve(img);
+        img.decode().catch(() => {}).then(() => img.removeAttribute('data-fade-pending'));
+      }
+    }, {threshold:.12});
+    gallery.forEach(({route,label,src},index)=>{
       const link=document.createElement('a'),photo=document.createElement('span'),img=document.createElement('img');
       const caption=document.createElement('span'),number=document.createElement('b');
       link.className='gl-item';link.href='#'+route;link.setAttribute('aria-label',label+' · '+names[route]+' 목록 보기');
       if(route==='people')link.setAttribute('data-cast','');
-      photo.className='gl-photo';photo.dataset.studioPhoto=asset;img.alt='';img.loading=touchLayout?'lazy':'eager';img.decoding=touchLayout?'async':'sync';img.src=window.epAssets[asset];photo.appendChild(img);
+      photo.className='gl-photo';img.alt='';img.loading=touchLayout?'lazy':'eager';img.decoding='async';img.src=src;
+      img.setAttribute('data-fade-pending','');photo.appendChild(img);
       caption.className='gl-cap';number.textContent='0'+(index+1);caption.append(number,document.createTextNode(label));link.append(photo,caption);grid.appendChild(link);
+      fade.observe(img);
     });
     if(!touchLayout)releaseWake=window.mountHomeWake(main);
-    home={dwell:main.querySelector('.j-dwell'),contactPin:main.querySelector('.contact-pin'),story:main.querySelector('.journey'),storyPin:main.querySelector('.journey-pin'),grid,agency:main.querySelector('.hp-agency'),steps,counter:main.querySelector('.j-counter b'),stage:-1};
+    home={story,contactPin:main.querySelector('.contact-pin'),agency:main.querySelector('.hp-agency')};
+    releasePage=() => {releaseServices();story.dispose();fade.disconnect()};
   }
   function render() {
     const wanted=location.hash.slice(1).split('?')[0]||'home';
