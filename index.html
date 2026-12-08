@@ -813,6 +813,17 @@ html:has(.sp-people .sp-dialog[open]) { overflow:hidden;scrollbar-gutter:stable;
 .pf-photo-nav button:is(:hover,:focus-visible) { background:#e6efff;border-radius:9px;color:#244edb; }
 .pf-photo-nav span { font:600 12px/1 var(--mono);white-space:nowrap; }
 .pf-gallery figure { position:relative;margin:0; }
+/* Widen the studio backdrop while keeping the center at its native aspect ratio. */
+.pf-gallery .pf-studio {
+  --pf-slice:4%;--pf-wing:calc(50% - (50% - var(--pf-slice)) * var(--pf-ratio));
+  overflow:hidden;border-radius:8px;background:var(--pf-backdrop) center / 100% 100%;
+}
+.pf-studio::before {
+  content:"";position:absolute;inset:0;
+  border-image-source:var(--pf-backdrop);border-image-slice:0 var(--pf-slice) fill;
+  border-image-width:0 var(--pf-wing);border-image-repeat:stretch;
+}
+.pf-gallery .pf-studio img { opacity:0; }
 .pf-gallery figure img { display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#eaf0f7;border-radius:8px; }
 .pf-gallery figcaption { position:absolute;left:10px;bottom:10px;padding:5px 10px;color:white;background:#0b1b46e8;border-radius:3px;font-size:12px;font-weight:650; }
 .pf-choices { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px; }

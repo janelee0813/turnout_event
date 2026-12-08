@@ -11,9 +11,9 @@
       base: "서울 전역 · 고양 · 성남 · 수원",
       travel: "인천·충청권 당일 출장, 그 외 지역은 숙박 일정 협의",
       expenses: "기본 지역 교통비 포함. 그 외 지역은 왕복 교통비 별도.",
-      fee: 450000,
+      fee: 350000,
       hours: 3,
-      overtime: 100000,
+      overtime: 30000,
       included: "사전 미팅 1회, 진행 대본 검토, 당일 리허설 30분",
       prep: "행사 순서표와 발표자 이름·직함을 사전에 공유해 주세요.",
       look: "한국어 진행 · 정장 또는 브랜드 컬러 재킷",
@@ -30,7 +30,7 @@
       base: "서울 전역 · 성남 · 하남 · 고양",
       travel: "인천·경기 전역 당일 이동, 충청권은 연속 일정 협의",
       expenses: "서울 시내 교통비 포함. 시외 이동과 숙박은 사전 협의.",
-      fee: 190000,
+      fee: 350000,
       hours: 6,
       overtime: 30000,
       included: "제품 브리핑 30분, 방문객 안내, 체험 인원 집계",
@@ -49,9 +49,9 @@
       base: "부산 전역 · 창원 · 김해 · 양산",
       travel: "울산·경남 당일 출장, 수도권은 전날 이동 협의",
       expenses: "부산 교통비 포함. 장거리 철도·숙박비 별도.",
-      fee: 520000,
+      fee: 350000,
       hours: 3,
-      overtime: 120000,
+      overtime: 30000,
       included: "발표자 사전 브리핑, 큐시트 점검, 리허설 40분",
       prep: "발표 자료와 수상자 명단, 이름 발음을 확인할 수 있게 공유해 주세요.",
       look: "한국어 진행 · 영어 발표자 소개 가능 · 포멀 정장",
@@ -68,9 +68,9 @@
       base: "서울 전역 · 인천 · 부천",
       travel: "경기 서부 당일 출장, 전국 토크 행사는 일정 협의",
       expenses: "기본 지역 교통비 포함. 원거리 이동비는 견적에 별도 표시.",
-      fee: 480000,
+      fee: 350000,
       hours: 3,
-      overtime: 110000,
+      overtime: 30000,
       included: "패널 사전 통화, 질문지 구성, 음향 리허설 30분",
       prep: "패널 소개와 토론 주제, 객석 질문 접수 방식을 알려 주세요.",
       look: "한국어 진행 · 비즈니스 캐주얼 또는 정장",
@@ -87,9 +87,9 @@
       base: "대전 전역 · 세종 · 공주",
       travel: "청주·천안·아산 당일 이동, 타 권역은 연속 행사 협의",
       expenses: "대전·세종 교통비 포함. 타 지역은 이동 거리 기준 협의.",
-      fee: 180000,
+      fee: 350000,
       hours: 6,
-      overtime: 28000,
+      overtime: 30000,
       included: "제품 교육 30분, 시음 운영, 샘플 수량 기록",
       prep: "원재료·알레르기 안내와 보관 온도, 배포 수량을 공유해 주세요.",
       look: "한국어 응대 · 현장 유니폼 및 위생 복장 협의",
@@ -106,9 +106,9 @@
       base: "서울 전역 · 성남 · 수원 · 용인",
       travel: "수도권 당일 이동, 전국 전시장은 설치 일정과 함께 협의",
       expenses: "기본 지역 교통비 포함. 장거리 교통·숙박비 별도.",
-      fee: 230000,
+      fee: 350000,
       hours: 6,
-      overtime: 35000,
+      overtime: 30000,
       included: "시연 시나리오 숙지, 기기 점검, 반복 문의 정리",
       prep: "시연 기기와 테스트 계정, 현장 네트워크 조건을 알려 주세요.",
       look: "한국어 응대 · 영어 기본 제품 안내 · 스마트 캐주얼",
@@ -125,9 +125,9 @@
       base: "광주 전역 · 나주 · 담양 · 화순",
       travel: "전남·전북 당일 출장, 도서 지역은 배편·숙박 협의",
       expenses: "광주 교통비 포함. 시외 이동·선박·숙박비는 사전 협의.",
-      fee: 500000,
+      fee: 350000,
       hours: 3,
-      overtime: 100000,
+      overtime: 30000,
       included: "공연팀 소개문 검토, 개막 순서 조율, 리허설 40분",
       prep: "공연 순서와 우천 대응 계획, 출연팀 소개 자료가 필요해요.",
       look: "한국어 진행 · 야외 행사 정장 또는 세미 정장",
@@ -144,9 +144,9 @@
       base: "대구 전역 · 경산 · 구미 · 영천",
       travel: "경북·울산 당일 출장, 전국 체육 행사는 일정 협의",
       expenses: "대구·경산 교통비 포함. 타 지역 이동비 및 숙박비 별도.",
-      fee: 420000,
+      fee: 350000,
       hours: 4,
-      overtime: 80000,
+      overtime: 30000,
       included: "팀 구성 상담, 경기 순서 조율, 음향 체크 30분",
       prep: "참여 인원과 연령대, 운동장 크기, 준비된 경기 도구를 알려 주세요.",
       look: "한국어 진행 · 야외 활동복 또는 팀 컬러 폴로셔츠",
@@ -163,9 +163,9 @@
       base: "부산 전역 · 울산 · 양산",
       travel: "김해·창원 당일 이동, 경북권은 행사 시간에 따라 협의",
       expenses: "부산 시내 교통비 포함. 이른 집결·장거리 이동은 실비 협의.",
-      fee: 185000,
+      fee: 350000,
       hours: 6,
-      overtime: 28000,
+      overtime: 30000,
       included: "운영 브리핑, 체험 접수, 회차별 인원·대기열 확인",
       prep: "연령별 참여 기준과 회차 정원, 현장 문의 담당자를 공유해 주세요.",
       look: "한국어 응대 · 활동하기 편한 복장 또는 제공 유니폼",
@@ -180,7 +180,7 @@
       src: 'assets/images/people/' + person.asset + '-field-' + (index + 1) + '.webp',
       title, alt: person.name + ' · ' + scene + ' (AI 예시)'
     }));
-    return [...field, { src: window.epAssets[person.asset], title: '스튜디오 프로필', alt: person.name + '의 스튜디오 프로필 (AI 예시)' }];
+    return [...field, { studio:true, src: window.epAssets[person.asset], title: '스튜디오 프로필', alt: person.name + '의 스튜디오 프로필 (AI 예시)' }];
   }
 
   function term(label, value) {
@@ -213,7 +213,7 @@
               <button type="button" data-pf-step="1" aria-label="다음 사진" aria-controls="pf-featured">›</button>
             </div>
           </div>
-          <figure id="pf-featured"><img src="${photos[0].src}" alt="${photos[0].alt}"><figcaption aria-live="polite">${photos[0].title}</figcaption></figure>
+          <figure id="pf-featured" style="--pf-backdrop:url('${window.epAssets[p.asset]}')"><img src="${photos[0].src}" alt="${photos[0].alt}"><figcaption aria-live="polite">${photos[0].title}</figcaption></figure>
           <div class="pf-choices" role="group" aria-label="포트폴리오 사진 선택">${thumbs}</div>
         </section>
         <div class="pf-terms">
@@ -243,7 +243,13 @@
     const photo = photos[index];
     const figure = root.querySelector('#pf-featured');
     const image = figure.querySelector('img');
+    figure.classList.remove('pf-studio');
+    image.onload = photo.studio ? () => {
+      figure.style.setProperty('--pf-ratio', image.naturalWidth / image.naturalHeight);
+      figure.classList.add('pf-studio');
+    } : null;
     image.src = photo.src;
+    if (image.onload && image.complete && image.naturalWidth) image.onload();
     image.alt = photo.alt;
     figure.querySelector('figcaption').textContent = photo.title;
     root.querySelector('[data-pf-counter]').textContent = (index + 1) + ' / ' + photos.length;
